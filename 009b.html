@@ -20,7 +20,7 @@
     .lyrics{white-space:pre-line;font-size:18px;line-height:1.85}.lyrics b{color:var(--mint)}.meter{background:#101820;border-radius:20px;height:10px;overflow:hidden;margin:16px 0}.meter>div{width:0%;height:100%;background:var(--mint);transition:width .09s linear}.note{border-left:3px solid var(--mint);padding:4px 0 4px 15px;margin:20px 0}.full{grid-column:1/-1}footer{border-top:1px solid var(--line);color:var(--muted);padding:24px 0;margin-top:30px;font-size:12px}
     @media(max-width:720px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:19px}header{align-items:start}h1{margin-top:28px}}
   
-.cue{white-space:pre-line;padding:12px;border-left:3px solid transparent;margin-bottom:10px}.cue.current{border-color:#c0ea85;background:#28352b}.lyrics{max-height:440px;overflow:auto}
+.lyrics{max-height:440px;overflow:auto}.transition-hint{margin:16px 0 10px;color:var(--mint);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -48,7 +48,7 @@
 </section>
 <section aria-label="Lyrics" class="panel">
 <div class="label">03 / Vocal guide</div><h2>Words to sing</h2>
-<div class="lyrics"><div class="cue" data-time="0">Thursday night, a pound a strip<br>Frank's got gravy on his lip<br>Seven chops beneath a light<br>Somebody's eating well tonight</div><div class="cue" data-time="9.14">Meat lottery<br>Number twenty-three<br>Half a pound of sausages<br>Coming home with me</div><div class="cue" data-time="18.28">The chairman's won the beef again<br>That's three times since the tenth of May<br>Nobody says a bloody word<br>He puts the joint of beef away</div></div>
+<div class="lyrics">Thursday night, a pound a strip<br>Frank's got gravy on his lip<br>Seven chops beneath a light<br>Somebody's eating well tonight<p class="transition-hint">Chorus coming up</p>Meat lottery<br>Number twenty-three<br>Half a pound of sausages<br>Coming home with me<p class="transition-hint">Final verse coming up</p>The chairman's won the beef again<br>That's three times since the tenth of May<br>Nobody says a bloody word<br>He puts the joint of beef away</div>
 </section>
 <section aria-label="Review recording" class="panel">
 <div class="label">04 / Review and hand-off</div><h2>Your take</h2>
@@ -71,7 +71,7 @@ const bpm=105;let audioReady=false;const audioLoad=Promise.resolve().then(()=>{b
 function diagnose(e){if(window.self!==window.top)return 'Open the standalone studio using the link above; embedded previews may block microphones.';return !window.isSecureContext?'Open the lab on HTTPS or localhost, not an embedded preview.':e.name==='NotAllowedError'?'Microphone denied or blocked. Allow microphone in site settings, then retry.':e.name==='NotFoundError'?'No microphone detected. Connect or select a microphone.':e.name==='NotReadableError'?'Microphone busy or blocked by operating system. Check system privacy settings.':e.message;}
 enable.onclick=async()=>{if(requesting||active||countTimer)return;if(micReady){stopMic();recStatus.textContent='Microphone disconnected.';return;}requesting=true;enable.disabled=true;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone API unavailable');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});visualContext=new (window.AudioContext||window.webkitAudioContext)();await visualContext.resume();analyser=visualContext.createAnalyser();analyser.fftSize=512;visualContext.createMediaStreamSource(stream).connect(analyser);updateMeter();micReady=true;recordBtn.disabled=false;enable.textContent='Disable microphone';recStatus.textContent='Microphone connected. It will stay ready between takes.';}catch(e){stopMic();recStatus.textContent=diagnose(e);}finally{requesting=false;enable.disabled=false;}};
 function clickBeat(){if(!visualContext)return;const o=visualContext.createOscillator(),g=visualContext.createGain(),t=visualContext.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(visualContext.destination);o.start(t);o.stop(t+.08);}
-const cues=[...document.querySelectorAll('.cue')];backing.addEventListener('timeupdate',()=>{let current=cues[0];for(const c of cues)if(+c.dataset.time<=backing.currentTime)current=c;for(const c of cues)c.classList.toggle('current',c===current);if(current!==window.lastCue){current.scrollIntoView({block:'nearest',behavior:'smooth'});window.lastCue=current;}});
+
 function updateMeter(){if(!analyser)return;const values=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(values);let sum=0;for(const v of values){const d=(v-128)/128;sum+=d*d}meter.style.width=Math.min(100,Math.sqrt(sum/values.length)*290)+'%';visualFrame=requestAnimationFrame(updateMeter)}
 function stopMic(){micReady=false;recordBtn.disabled=true;enable.textContent='Enable microphone';if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function resetControls(){recordBtn.disabled=!micReady;stopBtn.disabled=true;enable.disabled=false}
