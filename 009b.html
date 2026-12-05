@@ -22,7 +22,7 @@
   
 .cue{white-space:pre-line;padding:12px;border-left:3px solid transparent;margin-bottom:10px}.cue.current{border-color:#c0ea85;background:#28352b}.lyrics{max-height:440px;overflow:auto}
 </style>
-</head>
+<script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
 <main>
 <header><div class="brand">ONE TAKE / STUDIO</div><div class="chip">009B · Vocal Capture</div></header>
@@ -54,8 +54,8 @@
 <div class="label">04 / Review and hand-off</div><h2>Your take</h2>
 <audio aria-label="Your recorded vocal" controls="" id="take" preload="metadata"></audio>
 <p class="tiny" id="takeDetails">Your vocal recording appears here after you stop.</p>
-<div class="row"><button class="primary" disabled="" id="save">↓ Save vocal</button><button disabled="" id="share">↗ Share</button><button disabled="" id="discard">Discard</button></div>
-<p class="note"><b>To produce the song:</b> attach the saved vocal file to our ChatGPT conversation. I can then work from the actual performance. Some mobile devices also allow direct sharing through the Share button.</p>
+<div class="row"><button class="primary" disabled="" id="save">Save to Google Drive</button><button disabled="" id="share">↗ Share</button><button disabled="" id="discard">Discard</button></div>
+<p class="note">Save your vocal directly to Google Drive. It will appear in My Drive; no local download. Share the resulting Drive link with ChatGPT.</p>
 <p aria-live="polite" class="status" id="takeStatus">No take captured yet.</p>
 </section>
 <section class="panel full"><div class="label">The deal</div><h2>You sing. I do the fiddling.</h2><p>Once your take is attached, the production brief is to preserve its personality while editing timing, pitch, chops, harmonies, effects and the mix. Nothing about your vocal is published by this studio. Your microphone stays local until you choose to share the recording.</p></section>
@@ -88,7 +88,7 @@ recordBtn.addEventListener('click',async()=>{
      blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});chunks=[];
      if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);take.src=url;take.load();
      el('takeDetails').textContent='Vocal-only · '+Math.round(blob.size/1024)+' KB · approximately '+Math.round((Date.now()-started)/1000)+' seconds';
-     el('save').disabled=false;el('share').disabled=false;el('discard').disabled=false;takeStatus.textContent='Take ready. Listen first, then save or share it. Nothing was uploaded.';stopMic();
+     el('save').disabled=false;el('share').disabled=false;el('discard').disabled=false;takeStatus.textContent='Take ready. Click Save to Google Drive.';stopMic();
    });
    recorder.addEventListener('error',e=>{recStatus.textContent='Recorder error: '+(e.error?.message||'unknown error');stopCapture()});
    await visualContext.resume();
@@ -108,7 +108,8 @@ backing.addEventListener('play',()=>{el('backingStatus').textContent='Backing pl
 backing.addEventListener('pause',()=>{if(!backing.ended)el('backingStatus').textContent='Backing paused.'});
 backing.addEventListener('error',()=>{el('backingStatus').textContent='Backing could not load. This browser may not support embedded MP3 playback.'});
 function fileExt(){const type=blob?.type||'';return type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm'}
-el('save').addEventListener('click',()=>{if(!blob)return;const a=document.createElement('a');a.href=url;a.download='009B-vocal-take-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+fileExt();document.body.append(a);a.click();a.remove();takeStatus.textContent='Saved vocal file. Attach it to this ChatGPT conversation to start production.'});
+let uploading=false;
+el('save').addEventListener('click',()=>{if(!blob||uploading)return;if(!window.google?.accounts?.oauth2){takeStatus.textContent='Google sign-in not loaded. Try again.';return;}const captured=blob;const name='009B-vocal-take-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+fileExt();uploading=true;el('save').disabled=true;const reset=()=>{uploading=false;el('save').disabled=!blob};const client=google.accounts.oauth2.initTokenClient({client_id:'77331222837-k8fb8ivr533mlgaci94q343sv36q1hi8.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/drive.file',error_callback:e=>{takeStatus.textContent='Sign-in failed: '+e.type;reset()},callback:async t=>{try{if(t.error)throw Error(t.error);const form=new FormData();form.append('metadata',new Blob([JSON.stringify({name,mimeType:captured.type})],{type:'application/json'}));form.append('file',captured,name);const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,size,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+t.access_token},body:form});const data=await res.json();if(!res.ok||!data.id)throw Error(data.error?.message||'Upload failed');if(Number(data.size)!==captured.size)throw Error('Uploaded size mismatch');takeStatus.textContent='Saved to Google Drive: '+data.name+' ';const link=document.createElement('a');link.href='https://drive.google.com/file/d/'+encodeURIComponent(data.id)+'/view';link.target='_blank';link.rel='noopener';link.textContent='Open recording';takeStatus.append(link);}catch(e){takeStatus.textContent='Drive save failed: '+e.message+' — recording retained here. Retry Save.'}finally{reset()}}});try{client.requestAccessToken({prompt:'consent'})}catch(e){takeStatus.textContent=e.message;reset()}});
 el('share').addEventListener('click',async()=>{if(!blob)return;const f=new File([blob],'009B-vocal-take.'+fileExt(),{type:blob.type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'One Take Studio vocal take'});takeStatus.textContent='Share sheet opened.'}catch(e){takeStatus.textContent=e.name==='AbortError'?'Sharing cancelled.':'Sharing failed: '+e.message}}else takeStatus.textContent='Direct file sharing is not supported here. Use Save vocal and attach it to ChatGPT.'});
 el('discard').addEventListener('click',()=>{if(!blob||!confirm('Discard this take permanently from the studio?'))return;blob=null;if(url)URL.revokeObjectURL(url);url=null;take.removeAttribute('src');take.load();el('takeDetails').textContent='Your vocal recording appears here after you stop.';for(const id of ['save','share','discard'])el(id).disabled=true;takeStatus.textContent='Take discarded.'});
 window.addEventListener('beforeunload',e=>{if(blob||active){e.preventDefault();e.returnValue=''}});
