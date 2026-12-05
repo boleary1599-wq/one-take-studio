@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#101820" name="theme-color"/>
-<title>One Take Studio · 007B</title>
+<title>One Take Studio · 010A</title>
 <style>
     :root{color-scheme:dark;--bg:#101820;--card:#1a2731;--line:#3e5360;--type:#f6f2e9;--muted:#c6cbd0;--mint:#bcf19c;--pink:#ff8b9c}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#2c4454,transparent 33%),var(--bg);color:var(--type);font:16px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
@@ -25,14 +25,14 @@
 </head>
 <body>
 <main>
-<header><div class="brand">ONE TAKE / STUDIO</div><div class="chip">007 · Vocal Capture</div></header>
+<header><div class="brand">ONE TAKE / STUDIO</div><div class="chip">010A · Backing sources</div></header>
 <h1>Your voice.<br/>Our record.</h1>
-<p class="lead">The actual instrumental from Experiment 006, ready for your rough vocal. Play it, sing one take, then pass the recording back for chopping, tuning and production.</p>
+<p class="lead">Choose a backing track, rehearse, and record your vocal.</p>
 <p><a target="_blank" rel="noopener" href="https://boleary1599-wq.github.io/one-take-studio/">Open Studio in Browser</a></p><div class="grid">
 <section aria-label="Backing track" class="panel">
-<div class="label">01 / The backing track</div><h2>The Machinery of Doubt</h2>
-<p>Original 181-second backing, rebuilt from the bass, drums, guitar and synth stems. The synthetic spoken vocal has been removed.</p>
-<span class="pill">118 BPM</span><span class="pill">3:01</span><span class="pill">Instrumental</span>
+<div class="label">01 / The backing track</div><h2 id="trackTitle">The Machinery of Doubt</h2><div class="row"><button id="generateSource">Generated backing</button><button id="uploadSource">Upload MP3</button><button id="sunoSource">Import from Suno</button></div><p id="sourceHelp" class="tiny">Use the existing generated backing, or choose your own audio.</p><input id="sourceFile" type="file" accept="audio/*,.mp3,.wav,.m4a" hidden><label class="tiny">Count-in BPM <input id="sourceBpm" type="number" min="30" max="300" value="118"></label>
+<p id="originalDescription">Original 181-second backing, rebuilt from the bass, drums, guitar and synth stems. The synthetic spoken vocal has been removed.</p>
+<div id="originalPills"><span class="pill">118 BPM</span><span class="pill">3:01</span><span class="pill">Instrumental</span></div>
 <audio aria-label="Play backing track" controls="" id="backing" preload="metadata" ></audio>
 <p class="tiny">Wear headphones while recording. Play with the controls above to rehearse; Record automatically starts the song from the beginning after a four-beat count-in.</p>
 <p aria-live="polite" class="status" id="backingStatus">Backing ready.</p>
@@ -102,18 +102,20 @@ Let the machinery run down</div></div>
 </section>
 <section class="panel full"><div class="label">The deal</div><h2>You sing. I do the fiddling.</h2><p>Once your take is attached, the production brief is to preserve its personality while editing timing, pitch, chops, harmonies, effects and the mix. Nothing about your vocal is published by this studio. Your microphone stays local until you choose to share the recording.</p></section>
 </div>
-<footer>One Take Studio · Experiment 007 · No tracking, backend, or automatic microphone upload · Browser recording requires HTTPS or localhost</footer>
+<footer>One Take Studio · Experiment 010A · No tracking, backend, or automatic microphone upload · Browser recording requires HTTPS or localhost</footer>
 </main>
 <script>
 (()=>{
 'use strict';
 const el=id=>document.getElementById(id),backing=el('backing'),recordBtn=el('record'),stopBtn=el('stop'),countEl=el('countdown'),recStatus=el('recordStatus'),take=el('take'),takeStatus=el('takeStatus'),meter=el('meter');
 let stream=null,recorder=null,chunks=[],blob=null,url=null,analyser=null,visualContext=null,visualFrame=null,countTimer=null,active=false,started=0;
-const bpm=118;let audioReady=false;const audioLoad=Promise.all(Array.from({length:17},(_,i)=>fetch('audio/part-'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('Audio segment unavailable');return r.text()}))).then(parts=>{const raw=atob(parts.join('').replace(/\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));backing.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));audioReady=true;el('backingStatus').textContent='Backing ready.'}).catch(e=>{el('backingStatus').textContent=e.message});let micReady=false,requesting=false;const enable=el('enableMic');
+let bpm=118,sourceMode="generated",originalUrl=null,importUrl=null;let audioReady=false;const audioLoad=Promise.all(Array.from({length:17},(_,i)=>fetch('audio/part-'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('Audio segment unavailable');return r.text()}))).then(parts=>{const raw=atob(parts.join('').replace(/\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));originalUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));if(sourceMode==='generated'){backing.src=originalUrl;audioReady=true;el('backingStatus').textContent='Backing ready.'}}).catch(e=>{el('backingStatus').textContent=e.message});let micReady=false,requesting=false;
+const sourceFile=el('sourceFile');function chooseSource(mode){if(active||countTimer||requesting)return;sourceMode=mode;backing.pause();audioReady=false;backing.removeAttribute('src');backing.load();if(importUrl){URL.revokeObjectURL(importUrl);importUrl=null;}const generated=mode==='generated';el('originalDescription').hidden=!generated;el('originalPills').hidden=!generated;document.querySelector('.lyrics').hidden=!generated;sourceFile.hidden=generated;sourceFile.value='';el('trackTitle').textContent=generated?'The Machinery of Doubt':mode==='suno'?'Suno backing':'Your backing track';el('sourceHelp').textContent=generated?'Existing generated backing. New generation is not yet connected.':mode==='suno'?'Export your audio from Suno, then select the downloaded file here.':'Select an audio file from your device.';el('backingStatus').textContent=generated?'Loading generated backing…':'Choose an audio file.';if(generated){el('sourceBpm').value=118;if(originalUrl){backing.src=originalUrl;audioReady=true;}}}el('generateSource').onclick=()=>chooseSource('generated');el('uploadSource').onclick=()=>chooseSource('upload');el('sunoSource').onclick=()=>chooseSource('suno');sourceFile.onchange=()=>{if(active||countTimer||sourceMode==='generated')return;const f=sourceFile.files[0];if(!f)return;backing.pause();audioReady=false;if(importUrl)URL.revokeObjectURL(importUrl);importUrl=URL.createObjectURL(f);backing.src=importUrl;el('trackTitle').textContent=f.name;el('backingStatus').textContent='Loading audio…';};backing.addEventListener('canplay',()=>{audioReady=true;el('backingStatus').textContent='Backing ready.'});
+const enable=el('enableMic');
 function diagnose(e){if(window.self!==window.top)return 'Open the standalone studio using the link above; embedded previews may block microphones.';return !window.isSecureContext?'Open the lab on HTTPS or localhost, not an embedded preview.':e.name==='NotAllowedError'?'Microphone denied or blocked. Allow microphone in site settings, then retry.':e.name==='NotFoundError'?'No microphone detected. Connect or select a microphone.':e.name==='NotReadableError'?'Microphone busy or blocked by operating system. Check system privacy settings.':e.message;}
 enable.onclick=async()=>{if(requesting||active||countTimer)return;requesting=true;enable.disabled=true;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone API unavailable');stopMic();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});visualContext=new (window.AudioContext||window.webkitAudioContext)();await visualContext.resume();analyser=visualContext.createAnalyser();analyser.fftSize=512;visualContext.createMediaStreamSource(stream).connect(analyser);updateMeter();micReady=true;recordBtn.disabled=false;recStatus.textContent='Microphone enabled. Speak or sing to test the meter.';}catch(e){stopMic();recStatus.textContent=diagnose(e);}finally{requesting=false;enable.disabled=false;}};
 function clickBeat(){if(!visualContext)return;const o=visualContext.createOscillator(),g=visualContext.createGain(),t=visualContext.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(visualContext.destination);o.start(t);o.stop(t+.08);}
-const cues=[...document.querySelectorAll('.cue')];backing.addEventListener('timeupdate',()=>{let current=cues[0];for(const c of cues)if(+c.dataset.time<=backing.currentTime)current=c;for(const c of cues)c.classList.toggle('current',c===current);if(current!==window.lastCue){current.scrollIntoView({block:'nearest',behavior:'smooth'});window.lastCue=current;}});
+const cues=[...document.querySelectorAll('.cue')];backing.addEventListener('timeupdate',()=>{if(sourceMode!=='generated')return;let current=cues[0];for(const c of cues)if(+c.dataset.time<=backing.currentTime)current=c;for(const c of cues)c.classList.toggle('current',c===current);if(current!==window.lastCue){current.scrollIntoView({block:'nearest',behavior:'smooth'});window.lastCue=current;}});
 function updateMeter(){if(!analyser)return;const values=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(values);let sum=0;for(const v of values){const d=(v-128)/128;sum+=d*d}meter.style.width=Math.min(100,Math.sqrt(sum/values.length)*290)+'%';visualFrame=requestAnimationFrame(updateMeter)}
 function stopMic(){micReady=false;recordBtn.disabled=true;if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function resetControls(){recordBtn.disabled=!micReady;stopBtn.disabled=true;enable.disabled=false}
@@ -121,7 +123,7 @@ function stopCapture(){if(countTimer){clearInterval(countTimer);countTimer=null;
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
  if(blob&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
- if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream)return;enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
+ bpm=Number(el('sourceBpm').value);if(!Number.isFinite(bpm)||bpm<30||bpm>300){recStatus.textContent='Set count-in BPM between 30 and 300.';return;}if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream)return;enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
  try{
    const formats=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'];const mime=formats.find(t=>MediaRecorder.isTypeSupported(t));
    recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];
@@ -148,7 +150,7 @@ stopBtn.addEventListener('click',stopCapture);
 backing.addEventListener('ended',()=>{if(active)stopCapture();el('backingStatus').textContent='Backing finished.'});
 backing.addEventListener('play',()=>{el('backingStatus').textContent='Backing playing.'});
 backing.addEventListener('pause',()=>{if(!backing.ended)el('backingStatus').textContent='Backing paused.'});
-backing.addEventListener('error',()=>{el('backingStatus').textContent='Backing could not load. This browser may not support embedded MP3 playback.'});
+backing.addEventListener('error',()=>{audioReady=false;el('backingStatus').textContent='Backing could not load. This browser may not support embedded MP3 playback.'});
 function fileExt(){const type=blob?.type||'';return type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm'}
 el('save').addEventListener('click',()=>{if(!blob)return;const a=document.createElement('a');a.href=url;a.download='007-vocal-take-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+fileExt();document.body.append(a);a.click();a.remove();takeStatus.textContent='Saved vocal file. Attach it to this ChatGPT conversation to start production.'});
 el('share').addEventListener('click',async()=>{if(!blob)return;const f=new File([blob],'007-vocal-take.'+fileExt(),{type:blob.type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'One Take Studio vocal take'});takeStatus.textContent='Share sheet opened.'}catch(e){takeStatus.textContent=e.name==='AbortError'?'Sharing cancelled.':'Sharing failed: '+e.message}}else takeStatus.textContent='Direct file sharing is not supported here. Use Save vocal and attach it to ChatGPT.'});
