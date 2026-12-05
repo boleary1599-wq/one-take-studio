@@ -33,7 +33,7 @@
 <div class="label">01 / The backing track</div><h2>The Machinery of Doubt</h2>
 <p>Original 181-second backing, rebuilt from the bass, drums, guitar and synth stems. The synthetic spoken vocal has been removed.</p>
 <span class="pill">118 BPM</span><span class="pill">3:01</span><span class="pill">Instrumental</span>
-<audio aria-label="Play backing track" controls="" id="backing" preload="metadata" src="backing.mp3"></audio>
+<audio aria-label="Play backing track" controls="" id="backing" preload="metadata" ></audio>
 <p class="tiny">Wear headphones while recording. Play with the controls above to rehearse; Record automatically starts the song from the beginning after a four-beat count-in.</p>
 <p aria-live="polite" class="status" id="backingStatus">Backing ready.</p>
 </section>
@@ -109,7 +109,7 @@ Let the machinery run down</div></div>
 'use strict';
 const el=id=>document.getElementById(id),backing=el('backing'),recordBtn=el('record'),stopBtn=el('stop'),countEl=el('countdown'),recStatus=el('recordStatus'),take=el('take'),takeStatus=el('takeStatus'),meter=el('meter');
 let stream=null,recorder=null,chunks=[],blob=null,url=null,analyser=null,visualContext=null,visualFrame=null,countTimer=null,active=false,started=0;
-const bpm=118;let micReady=false,requesting=false;const enable=el('enableMic');
+const bpm=118;let audioReady=false;const audioLoad=Promise.all(Array.from({length:17},(_,i)=>fetch('audio/part-'+String(i).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw Error('Audio segment unavailable');return r.text()}))).then(parts=>{const raw=atob(parts.join('').replace(/\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));backing.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));audioReady=true;el('backingStatus').textContent='Backing ready.'}).catch(e=>{el('backingStatus').textContent=e.message});let micReady=false,requesting=false;const enable=el('enableMic');
 function diagnose(e){if(window.self!==window.top)return 'Open the standalone studio using the link above; embedded previews may block microphones.';return !window.isSecureContext?'Open the lab on HTTPS or localhost, not an embedded preview.':e.name==='NotAllowedError'?'Microphone denied or blocked. Allow microphone in site settings, then retry.':e.name==='NotFoundError'?'No microphone detected. Connect or select a microphone.':e.name==='NotReadableError'?'Microphone busy or blocked by operating system. Check system privacy settings.':e.message;}
 enable.onclick=async()=>{if(requesting||active||countTimer)return;requesting=true;enable.disabled=true;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone API unavailable');stopMic();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});visualContext=new (window.AudioContext||window.webkitAudioContext)();await visualContext.resume();analyser=visualContext.createAnalyser();analyser.fftSize=512;visualContext.createMediaStreamSource(stream).connect(analyser);updateMeter();micReady=true;recordBtn.disabled=false;recStatus.textContent='Microphone enabled. Speak or sing to test the meter.';}catch(e){stopMic();recStatus.textContent=diagnose(e);}finally{requesting=false;enable.disabled=false;}};
 function clickBeat(){if(!visualContext)return;const o=visualContext.createOscillator(),g=visualContext.createGain(),t=visualContext.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(visualContext.destination);o.start(t);o.stop(t+.08);}
@@ -121,7 +121,7 @@ function stopCapture(){if(countTimer){clearInterval(countTimer);countTimer=null;
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
  if(blob&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
- if(!micReady||!stream)return;enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
+ if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream)return;enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
  try{
    const formats=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'];const mime=formats.find(t=>MediaRecorder.isTypeSupported(t));
    recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];
