@@ -73,9 +73,9 @@ enable.onclick=async()=>{if(requesting||active||countTimer)return;requesting=tru
 function clickBeat(){if(!visualContext)return;const o=visualContext.createOscillator(),g=visualContext.createGain(),t=visualContext.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(visualContext.destination);o.start(t);o.stop(t+.08);}
 const cues=[...document.querySelectorAll('.cue')];backing.addEventListener('timeupdate',()=>{let current=cues[0];for(const c of cues)if(+c.dataset.time<=backing.currentTime)current=c;for(const c of cues)c.classList.toggle('current',c===current);if(current!==window.lastCue){current.scrollIntoView({block:'nearest',behavior:'smooth'});window.lastCue=current;}});
 function updateMeter(){if(!analyser)return;const values=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(values);let sum=0;for(const v of values){const d=(v-128)/128;sum+=d*d}meter.style.width=Math.min(100,Math.sqrt(sum/values.length)*290)+'%';visualFrame=requestAnimationFrame(updateMeter)}
-function stopMic(){micReady=false;recordBtn.disabled=true;if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function stopMic(){micReady=false;recordBtn.disabled=true;enable.textContent='Enable microphone';if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function resetControls(){recordBtn.disabled=!micReady;stopBtn.disabled=true;enable.disabled=false}
-function stopCapture(){if(countTimer){clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Take finished.'}
+function stopCapture(){if(countTimer){clearInterval(countTimer);countTimer=null;resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled; microphone remains connected.';return}if(!active)return;active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Take finished.'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
  if(blob&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
@@ -88,7 +88,7 @@ recordBtn.addEventListener('click',async()=>{
      blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});chunks=[];
      if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);take.src=url;take.load();
      el('takeDetails').textContent='Vocal-only · '+Math.round(blob.size/1024)+' KB · approximately '+Math.round((Date.now()-started)/1000)+' seconds';
-     el('save').disabled=false;el('share').disabled=false;el('discard').disabled=false;takeStatus.textContent='Take ready. Click Save to Google Drive.';stopMic();
+     el('save').disabled=false;el('share').disabled=false;el('discard').disabled=false;takeStatus.textContent='Take ready. Save to Google Drive or record another take. Microphone remains connected.';recordBtn.disabled=!micReady;enable.disabled=false;
    });
    recorder.addEventListener('error',e=>{recStatus.textContent='Recorder error: '+(e.error?.message||'unknown error');stopCapture()});
    await visualContext.resume();
@@ -98,9 +98,9 @@ recordBtn.addEventListener('click',async()=>{
       clearInterval(countTimer);countTimer=null;
       if(!stream)return;
       try{recorder.start(250);started=Date.now();active=true;await backing.play();countEl.textContent='●';recStatus.textContent='Recording. Sing now!'}
-      catch(e){recStatus.textContent='Backing could not play: '+e.message;stopMic();resetControls();countEl.textContent='—'}
+      catch(e){recStatus.textContent='Backing could not play: '+e.message;resetControls();countEl.textContent='—'}
    },60000/bpm);
- }catch(e){stopMic();resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
+ }catch(e){resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
 });
 stopBtn.addEventListener('click',stopCapture);
 backing.addEventListener('ended',()=>{if(active)stopCapture();el('backingStatus').textContent='Backing finished.'});
