@@ -10,3 +10,17 @@ User reported initial playback sounded OK; headphones recommended. R1 fresh loca
 R10 follow-up: seed mixing improved; same six seeds now produce 4 distinct progressions. Code commit abb2788a9f58d39bca7f52f375d4899b6eb35281. Source readback true.
 
 User listening test 2: sounded not bad, lead vocal too loud; requests FX and backing vocals. Lead RMS target reduced from 0.16 to 0.10 (~4.1 dB), commit 52df640c66ab503c41bc910ec234fd7230c84fcd. FX and overdub layers pending. Audible result unverified.
+
+
+## Cycle 3 — R10 checkpoint (6 December 2026)
+
+Latest commits and verified source readbacks:
+- R1 MP3 default export, optional WAV: 3d25b58979ff23837ec29deba4b395ee78517536.
+- R2 Drive folder lookup/create and upload helper: 11c144dfddd10d8d019ef42f5cc9dcc97733fdf3.
+- R3 limited-scope Drive OAuth and Save Song wiring: afe042475848e24ab0bba0c3008f7738dda1c536.
+- R4 multipart/related upload correction: cb530537e06ed2f387aec469bfa4d5ade96c05cf.
+- R7 lead plus backing-vocal overdub layers: 6537a72a4ced8add42f4588167ad1240441af4a7.
+- R8 room reverb and stereo backing-vocal processing: 949a74232e3ccdc0178a2519f202d3aa4bbfb2fc.
+- R9 lead monitoring and overdub cancellation handling: de50ebd768500a057524e225b1db215e975b5e07.
+
+R10 source regression checks passed for MP3 default button, Drive OAuth hook, multipart upload, overdub storage, lead monitoring, convolution reverb, stereo panning, reduced lead target and optional WAV export. Full inline JavaScript parsed successfully. No live Google OAuth, Drive upload, MP3 browser encoding, browser microphone, audible overdub, effect quality or deployment test has been performed. OAuth client ID is not configured. Integrated AI lyrics and direct Suno remain unresolved. User feedback: initial playback sounded acceptable; lead vocal too loud; requests effects and backing vocals. Lead target reduced; effects and overdubs implemented in source but need user listening test. R10 is a source-level regression pass only, not production sign-off. Master Bible Index not updated.
