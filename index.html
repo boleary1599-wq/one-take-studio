@@ -145,10 +145,10 @@ const cues=[...document.querySelectorAll('.cue')];backing.addEventListener('time
 function updateMeter(){if(!analyser)return;const values=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(values);let sum=0;for(const v of values){const d=(v-128)/128;sum+=d*d}meter.style.width=Math.min(100,Math.sqrt(sum/values.length)*290)+'%';visualFrame=requestAnimationFrame(updateMeter)}
 function stopMic(){micReady=false;recordBtn.disabled=true;if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function resetControls(){recordBtn.disabled=!micReady;stopBtn.disabled=true;enable.disabled=false}
-function stopCapture(){if(countTimer){clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Take finished.'}
+function stopCapture(){if(countTimer){overdubMode=false;take.pause();clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;take.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Take finished.'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
- if(blob&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
+ if(blob&&!overdubMode&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
  bpm=Number(el('sourceBpm').value);if(!Number.isFinite(bpm)||bpm<30||bpm>300){recStatus.textContent='Set count-in BPM between 30 and 300.';return;}if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream)return;enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
  try{
    const formats=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'];const mime=formats.find(t=>MediaRecorder.isTypeSupported(t));
@@ -167,12 +167,12 @@ recordBtn.addEventListener('click',async()=>{
       beats--;if(beats>0){clickBeat();countEl.textContent=beats;return}
       clearInterval(countTimer);countTimer=null;
       if(!stream)return;
-      try{invalidateMix();recordedBacking=fetch(backing.src).then(r=>{if(!r.ok)throw Error('Backing unavailable');return r.blob()});recordedBacking.catch(()=>{});recordedBackingOffset=0;recorder.start(250);const captureStart=performance.now();started=Date.now();active=true;await backing.play();recordedBackingOffset=Math.max(0,(performance.now()-captureStart)/1000-backing.currentTime);countEl.textContent='●';recStatus.textContent='Recording. Sing now!'}
+      try{invalidateMix();recordedBacking=fetch(backing.src).then(r=>{if(!r.ok)throw Error('Backing unavailable');return r.blob()});recordedBacking.catch(()=>{});recordedBackingOffset=0;recorder.start(250);const captureStart=performance.now();started=Date.now();active=true;await backing.play();if(overdubMode){take.currentTime=leadOffset+backing.currentTime;take.volume=.65;await take.play();}recordedBackingOffset=Math.max(0,(performance.now()-captureStart)/1000-backing.currentTime);countEl.textContent='●';recStatus.textContent='Recording. Sing now!'}
       catch(e){active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();recStatus.textContent='Backing could not play: '+e.message;stopMic();resetControls();countEl.textContent='—'}
    },60000/bpm);
- }catch(e){stopMic();resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
+ }catch(e){overdubMode=false;take.pause();stopMic();resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
 });
-el('overdub').onclick=()=>{if(!blob||active||countTimer||requesting)return;if(!micReady){recStatus.textContent='Enable microphone, then press Record backing vocal.';return;}overdubMode=true;recordBtn.click();};stopBtn.addEventListener('click',stopCapture);
+el('overdub').onclick=()=>{if(!blob||active||countTimer||recordBtn.disabled)return;if(!micReady){recStatus.textContent='Enable microphone, then press Record backing vocal.';return;}if(!audioReady||!stream)return;const bpmValue=Number(el('sourceBpm').value);if(!Number.isFinite(bpmValue)||bpmValue<30||bpmValue>300)return;overdubMode=true;recordBtn.click();};stopBtn.addEventListener('click',stopCapture);
 backing.addEventListener('ended',()=>{if(active)stopCapture();el('backingStatus').textContent='Backing finished.'});
 backing.addEventListener('play',()=>{el('backingStatus').textContent='Backing playing.'});
 backing.addEventListener('pause',()=>{if(!backing.ended)el('backingStatus').textContent='Backing paused.'});
