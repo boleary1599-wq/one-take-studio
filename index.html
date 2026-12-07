@@ -172,7 +172,7 @@ recordBtn.addEventListener('click',async()=>{
    },60000/bpm);
  }catch(e){overdubMode=false;take.pause();stopMic();resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
 });
-el('overdub').onclick=()=>{if(!blob||active||countTimer||recordBtn.disabled)return;if(!micReady){recStatus.textContent='Microphone is off after the lead take. Press Enable / test microphone, then Record backing vocal.';el('enableMic').focus();return;}if(!audioReady||!stream)return;const bpmValue=Number(el('sourceBpm').value);if(!Number.isFinite(bpmValue)||bpmValue<30||bpmValue>300)return;overdubMode=true;recordBtn.click();};stopBtn.addEventListener('click',stopCapture);
+el('overdub').onclick=async()=>{if(!blob||active||countTimer||requesting)return;if(!micReady){await enable.onclick();if(!micReady)return;}if(recordBtn.disabled)return;if(!audioReady||!stream)return;const bpmValue=Number(el('sourceBpm').value);if(!Number.isFinite(bpmValue)||bpmValue<30||bpmValue>300)return;overdubMode=true;recordBtn.click();};stopBtn.addEventListener('click',stopCapture);
 backing.addEventListener('ended',()=>{if(active)stopCapture();el('backingStatus').textContent='Backing finished.'});
 backing.addEventListener('play',()=>{el('backingStatus').textContent='Backing playing.'});
 backing.addEventListener('pause',()=>{if(!backing.ended)el('backingStatus').textContent='Backing paused.'});
