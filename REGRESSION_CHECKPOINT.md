@@ -50,3 +50,5 @@ R5: overdub previously used whichever instrumental was currently selected, riski
 R6: clean preset previously multiplied zero reverb by feedback, making more reverb ineffective. Added bounded roomAmount and reset production feedback control. Numeric formula checked for four presets at .8/1/1.25; clean 0/0/.05. Repository readback verified. Actual audio effects/listening remain unverified. Commit 922d3a76787700295683c45d9595ce6191601772. Next R7 lyric timing.
 
 R6 second pass: reset cumulative production feedback on successful new lead capture (not overdubs); normalize turn/bring vocals/backing up/down and my/the phrasing. Five normalization examples checked, source readback verified. Audio and browser acceptance remain outstanding. Commit 8c5bf263fec62d604efa3c664d5b2cf05357827b.
+
+R6 third pass: extracted productionChanges, added word boundaries, atomic rejection of conflicting instructions, clear applied text to prevent accidental repeat. Source readback verified; execution of parser and audible mix not yet verified. Commit 3e839b744b35096d3c37af2afc5c978c81c50c0b.
