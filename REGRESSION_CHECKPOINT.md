@@ -44,3 +44,5 @@ Other tested-by-inspection issues: recording requires HTTPS/mic permission; Goog
 Next execution R3: browser static/functional validation; R4–R10: mic, mixed playback and balance, BV, FX, lyric sync, recovery reload, Drive OAuth, MP3. Do not mark the full battery passed. No personal recordings go to public repository. User's Christmas payment plan is separate BizMan note and not part of studio code.
 
 R4 (9 December): found FX selection invalidated the finished audio without exposing a rebuild control. Added visible Rebuild mix and automatic rebuild on idle FX change; commit d1d802296eaa53df0106703baf99a40385d0c3f7. Readback verified button, handler, both mix inputs and CARE grid. Runtime audio and hardware remain unverified; R3 not passed. Next R5 overdub.
+
+R5: overdub previously used whichever instrumental was currently selected, risking mismatched backing after source changes or recovery. Restore captured lead instrumental before overdub, await canplay with timeout/error handling. Source readback verified; real microphone, timing and audible BV unverified. Commit d1301dc3040c302d75a0c48dd00262916ff1a6d4. Next R6 FX.
