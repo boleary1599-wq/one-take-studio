@@ -22,6 +22,17 @@
   
 .cue{white-space:pre-line;padding:12px;border-left:3px solid transparent;margin-bottom:10px}.cue.current{border-color:#c0ea85;background:#28352b}.lyrics{max-height:440px;overflow:auto}
 textarea{display:block;width:100%;resize:vertical;background:#101d26;color:var(--type);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin:8px 0 14px}textarea:focus{outline:2px solid var(--mint)}
+
+/* Responsive CARE typography; preserve grid tracks and control geometry. */
+.panel{container-type:inline-size;overflow-wrap:anywhere}
+.panel .label{font-size:clamp(20px,7cqi,40px);letter-spacing:.055em;line-height:1.12}
+.panel h2{font-size:clamp(23px,6cqi,36px);line-height:1.15}
+.panel p,.panel label,.panel summary,.panel .tiny,.panel .status{font-size:clamp(15px,4.1cqi,20px);line-height:1.35}
+.panel button{font-family:inherit;font-weight:700;font-size:clamp(15px,4.2cqi,20px);line-height:1.2;max-width:100%;white-space:normal}
+.panel textarea{font-size:clamp(17px,4.7cqi,23px);line-height:1.4;max-width:100%}
+.panel textarea[rows="4"]{height:124px}.panel textarea[rows="12"]{height:322px}
+.panel .lyrics{font-size:clamp(20px,5.4cqi,30px);line-height:1.45}
+.panel input,.panel select{max-width:100%;font-size:clamp(15px,4cqi,19px)}
 </style>
 </head>
 <body>
