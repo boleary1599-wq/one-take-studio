@@ -52,3 +52,5 @@ R6: clean preset previously multiplied zero reverb by feedback, making more reve
 R6 second pass: reset cumulative production feedback on successful new lead capture (not overdubs); normalize turn/bring vocals/backing up/down and my/the phrasing. Five normalization examples checked, source readback verified. Audio and browser acceptance remain outstanding. Commit 8c5bf263fec62d604efa3c664d5b2cf05357827b.
 
 R6 third pass: extracted productionChanges, added word boundaries, atomic rejection of conflicting instructions, clear applied text to prevent accidental repeat. Source readback verified; execution of parser and audible mix not yet verified. Commit 3e839b744b35096d3c37af2afc5c978c81c50c0b.
+
+R6 fourth pass: executed productionChanges directly from repository source in JS. Seven cases passed (vocal down, backing up, reverb up, combined changes, contradictory request rejected atomically, unsupported guitar, false substring). Thirty repeated requests confirmed lower vocal bound .25 and upper room bound 2, backing unchanged 1. Parser acceptance only; browser rendering/listening still outstanding.
