@@ -48,3 +48,5 @@ R4 (9 December): found FX selection invalidated the finished audio without expos
 R5: overdub previously used whichever instrumental was currently selected, risking mismatched backing after source changes or recovery. Restore captured lead instrumental before overdub, await canplay with timeout/error handling. Source readback verified; real microphone, timing and audible BV unverified. Commit d1301dc3040c302d75a0c48dd00262916ff1a6d4. Next R6 FX.
 
 R6: clean preset previously multiplied zero reverb by feedback, making more reverb ineffective. Added bounded roomAmount and reset production feedback control. Numeric formula checked for four presets at .8/1/1.25; clean 0/0/.05. Repository readback verified. Actual audio effects/listening remain unverified. Commit 922d3a76787700295683c45d9595ce6191601772. Next R7 lyric timing.
+
+R6 second pass: reset cumulative production feedback on successful new lead capture (not overdubs); normalize turn/bring vocals/backing up/down and my/the phrasing. Five normalization examples checked, source readback verified. Audio and browser acceptance remain outstanding. Commit 8c5bf263fec62d604efa3c664d5b2cf05357827b.
