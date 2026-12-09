@@ -134,3 +134,6 @@ User practical trial Dec 9: lyric configuration exposes empty endpoint prompt; l
 
 
 New battery R1: hide lyric service configuration, copy prompt and rhyme tools from Composition; retain handlers for now, explicitly report automatic generation unavailable rather than directing user to configure. Syntax and exact source readback verified. Commit db5255c269a18f3d2d9567c173dfa80108a8a809. Browser appearance unverified; no lyric engine connected. R2 investigate and connect actual generation provider without exposing secrets or requiring user configuration during recording.
+
+
+New battery R5: Save Song (MP3) encodes using existing encoder and, if Drive client ID absent, offers explicit local MP3 download without OAuth prompt. Config button hidden; configured Drive route retained. Syntax and exact source readback verified, commit fc33edfb080013c14b166d96c79fe67fce01e0ee. Actual MP3 encoding/download not browser tested; Drive R4 remains blocked, R2/R3 remain open. Next R6 timing.
