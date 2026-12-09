@@ -201,3 +201,6 @@ Corrective R5: created lyrics-service/worker.mjs and wrangler.toml, candidate Cl
 
 
 Corrective R6/R7: no authorized Cloudflare deployment action available; service remains undeployed. Added centrally managed lyrics-service/config.json with null endpoint (commit 8643185f33a295817c71773847e1d35fb11d52f1), replaced browser localStorage endpoint with central HTTPS config resolver (c68e98b2334091aa359e70916cd8e5512a2993cb). Mock tests null/insecure/valid/offline passed; inline syntax and exact readback passed. No real endpoint, actual lyrics, browser or deployment test. Both rounds functionally blocked; no user configuration workaround. R8 Drive authorization investigation next.
+
+
+Corrective R8: centralized Drive OAuth public client ID in drive-config.json (null until authorized project registration), removed per-browser client-ID prompt and localStorage dependency, clarified local download fallback as Drive not connected. Four mock resolver tests null/invalid/valid/offline passed; inline syntax and exact readback verified. Commits 1b295194a099af26b136755590cd60c989eaa21a and 35a0ee04fdab2b553267697ff550dcce9730e912. Existing browser-specific IDs no longer used by design. No Google Cloud OAuth registration access, actual sign-in/upload not tested. R9 upload readback verification next. R7 lyric deployment remains blocked.
