@@ -101,3 +101,6 @@ User's latest practical listening feedback: lyric generation still absent; backi
 
 
 Latest battery R1 (9 December): existing lead guide was quiet and playback failure silently continued. Explicitly unmute original recorded take, set guide volume .8, seek to lead offset plus backing position, prime playback before count-in, and fail capture if guide playback rejects. Stop/error paths pause guide. Inline scripts parsed; mocked guide success (offset, volume, mute) and rejection tests executed; exact source readback verified. Commit 1a2a4916a2bd7c6cb460dccb80205be3f5750e00. No live microphone monitoring added. Browser autoplay, audible guide and hardware timing remain unverified; R1 source pass only. Next R2 immutable backing continuity.
+
+
+Latest battery R2: BV capture now retains exact original leadBacking promise instead of fetching the current playback URL again. Executed identity, fresh-lead and missing-original tests; syntax and exact source readback verified. Commit 9f87cb2a3e5d0e3ea69d26dbe773a9b5ab6756f5. Existing original backing restore retained. Browser playback and source-change races not tested; source pass only. Next R3 loudness.
