@@ -104,3 +104,6 @@ Latest battery R1 (9 December): existing lead guide was quiet and playback failu
 
 
 Latest battery R2: BV capture now retains exact original leadBacking promise instead of fetching the current playback URL again. Executed identity, fresh-lead and missing-original tests; syntax and exact source readback verified. Commit 9f87cb2a3e5d0e3ea69d26dbe773a9b5ab6756f5. Existing original backing restore retained. Browser playback and source-change races not tested; source pass only. Next R3 loudness.
+
+
+Latest battery R3: master active RMS target .20 to .26 (+2.3 dB nominal), gain cap 4 to 6, sample peak ceiling .94 retained. Added symmetric soft peak shaping above .35 before normalization to reduce peak-limited loudness. Seven executed numerical tests passed; syntax and exact source readback verified. Commit 13fc60adfb8fd0b01ae4975ddf30a3fc8d595ffd. Soft shaping may alter transients; no LUFS/true-peak measurement or listening acceptance. Next R4 BV balance.
