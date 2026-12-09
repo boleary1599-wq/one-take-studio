@@ -146,3 +146,6 @@ New battery R7: executed actual sample-domain repositionPhrases with synthetic s
 
 
 New battery R8: pitch ratio target strength 70% to 95%, cap 35 to 50 cents; existing confidence gate retained. Six ratio assertions, syntax and exact source readback passed. Commit 066c7b224836353f68661934ebb1197c8b89888a. These test target ratios only, not effective output frequency; R9 must measure synthetic audio output and address overlap-add phase artifacts if needed. Real listening pending.
+
+
+New battery R9: actual synthetic sine output spectral peak measurement (24 kHz, one second, central 0.8 s): [{"input":430,"output":430,"target":440},{"input":450,"output":450,"target":440}]. Existing overlap-add correction fails if dominant frequency does not move toward 440 Hz; no code change in this diagnostic round. Do not claim pitch correction acceptance. R10 regression must retain this outstanding defect.
