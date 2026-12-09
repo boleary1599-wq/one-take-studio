@@ -131,3 +131,6 @@ Latest battery R10 acceptance: fetched current main index.html; all nine R1–R9
 
 
 User practical trial Dec 9: lyric configuration exposes empty endpoint prompt; lyric generation fails; user rejects configuration/copy/rhyme clutter. Save Song to Drive exposes missing OAuth client ID prompt; upload unverified. Timing correction did not really work; pitch perhaps slightly effective; quieter vocals seems to work. Treat timing as failed practical acceptance, pitch inconclusive, quieter vocals provisional user pass. Reopen integrations and timing; preserve original takes. No code changes in this feedback checkpoint.
+
+
+New battery R1: hide lyric service configuration, copy prompt and rhyme tools from Composition; retain handlers for now, explicitly report automatic generation unavailable rather than directing user to configure. Syntax and exact source readback verified. Commit db5255c269a18f3d2d9567c173dfa80108a8a809. Browser appearance unverified; no lyric engine connected. R2 investigate and connect actual generation provider without exposing secrets or requiring user configuration during recording.
