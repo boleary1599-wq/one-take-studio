@@ -125,3 +125,6 @@ Latest battery R8: edited lead buffer uses detected phrase regions, nearest eigh
 
 
 Latest battery R9: experimental pitch edit toggle uses detected confident pitch frames, nearest chromatic note at 70% strength capped 35 cents, overlapping window resampling with fixed output length. Original vocal retained; reset/new take clears toggle. Four ratio assertions, syntax and exact source readback passed. Commit 8bbfcb07f39f27a0989a087e188db5182f9a1ac3. Actual frequency correction effectiveness NOT verified; granular overlap can cause phase cancellation or artifacts, detector expensive, no key-aware or formant correction. Partial source pass only. Next R10 acceptance.
+
+
+Latest battery R10 acceptance: fetched current main index.html; all nine R1–R9 feature markers present, inline script parses, zero duplicate HTML IDs and zero missing literal el() targets. Static integration audit only, not browser or audio acceptance. R6 lyric generation remains unimplemented; R7 heuristic cues, R8 timing and R9 experimental pitch require listening, R1 guide and R2 continuity require hardware test, R3/R4 mix balance and R5 variation require listening. Ready for supervised user trial, NOT production acceptance. Next checkpoint: user records lead, adds BV with guide, rebuilds mix, generates fresh backing, checks lyrics and optional edits; report defects before next battery.
