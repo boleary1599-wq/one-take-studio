@@ -218,7 +218,7 @@ async function startLeadGuide(player,offset,position){player.pause();player.mute
 function stopCapture(){if(countTimer){overdubMode=false;take.pause();clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;take.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Finishing recording…'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
- if(blob&&!overdubMode&&!confirm('This will replace the previous take in the studio. Save it first if you want to keep it.'))return;
+ // A successful new lead take replaces the current studio take; no modal interruption.
  bpm=Number(el('sourceBpm').value);if(!Number.isFinite(bpm)||bpm<30||bpm>300){recStatus.textContent='Set count-in BPM between 30 and 300.';return;}if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream){await enable.onclick();if(!micReady||!stream)return;}enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
  try{
    const formats=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'];const mime=formats.find(t=>MediaRecorder.isTypeSupported(t));
