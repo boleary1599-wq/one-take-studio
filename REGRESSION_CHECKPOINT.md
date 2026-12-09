@@ -177,3 +177,6 @@ R7 dependency audit: inspected current Generate Lyrics handler; it requires loca
 
 
 R8 provider investigation: Cloudflare Workers AI is a viable hosted text-generation candidate (official docs https://developers.cloudflare.com/workers-ai/ and https://developers.cloudflare.com/workers-ai/platform/pricing/); free allocation documented, deployment requires authorized Cloudflare account and abuse controls. No connected deployment action found. User has not authorized provider choice or sending song ideas to it; no endpoint deployed or live generation tested. R8 research banked, functional acceptance blocked. Do not expose credentials in GitHub Pages. R9 requires authorized deployment or another verified engine.
+
+
+R9: hardened existing lyric request with HTTPS requirement, 30-second abort timer, HTTP and nonempty lyrics validation; existing draft is assigned only after successful response. Four mock transport cases passed (valid, empty, HTTP 503, insecure URL); initial test harness lacked browser globals, rerun with explicit mocks passed. Timeout behavior not exercised. JS syntax and exact readback passed. Commit bbe5262454b7977d36d621f61a3e0d450fed7bf6. No provider deployed or connected, no real lyrics generated; R9 integration hardening banked but functional acceptance BLOCKED. R10 full audit next; R3 outstanding.
