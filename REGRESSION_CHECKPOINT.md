@@ -140,3 +140,6 @@ New battery R5: Save Song (MP3) encodes using existing encoder and, if Drive cli
 
 
 New battery R6: increased experimental lead phrase shift cap from 80 to 180 ms and changed target grid from eighth notes to quarter notes; neighbor clearance and fades retained. Four scheduling assertions and syntax/readback passed. Commit 6ca0a0e960ba1eacc46bf99c11d812c90e4b5e6d. Quarter-note assumption is experimental and can misalign syncopation; no listening verification. R7 should offer grid choice or phrase-specific control and test sample rendering.
+
+
+New battery R7: executed actual sample-domain repositionPhrases with synthetic stereo phrase at 680 ms, moved to 500 ms at 120 BPM, both channels aligned, original unchanged, duration unchanged, silence preserved. Five assertions passed. No source change; current quarter-note heuristic remains experimental, real vocal listening and syncopation handling outstanding. Next R8 pitch improvement.
