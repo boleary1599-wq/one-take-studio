@@ -1,0 +1,9 @@
+name = "one-take-lyrics"
+main = "worker.mjs"
+compatibility_date = "2026-12-09"
+[ai]
+binding = "AI"
+[[ratelimits]]
+name = "LYRICS_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
