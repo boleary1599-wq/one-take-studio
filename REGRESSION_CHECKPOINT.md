@@ -180,3 +180,6 @@ R8 provider investigation: Cloudflare Workers AI is a viable hosted text-generat
 
 
 R9: hardened existing lyric request with HTTPS requirement, 30-second abort timer, HTTP and nonempty lyrics validation; existing draft is assigned only after successful response. Four mock transport cases passed (valid, empty, HTTP 503, insecure URL); initial test harness lacked browser globals, rerun with explicit mocks passed. Timeout behavior not exercised. JS syntax and exact readback passed. Commit bbe5262454b7977d36d621f61a3e0d450fed7bf6. No provider deployed or connected, no real lyrics generated; R9 integration hardening banked but functional acceptance BLOCKED. R10 full audit next; R3 outstanding.
+
+
+Practical user feedback after R9 (9 December 2026): lyrics not connected; Louder Vocal button produced no perceived change; experimental pitch correction produced no perceived change; Save Song saved to local Downloads rather than Google Drive. Local download user-confirmed, MP3 playback/integrity not explicitly confirmed. Drive, lyric generation, vocal gain control and pitch correction fail practical acceptance. Backing quality not assessed in this feedback. Do not mark full acceptance. Prioritize measured vocal gain and mix rebuild, working hosted lyrics, Drive authorization/upload readback, and replacement pitch DSP. R10 audit pending; R3 outstanding.
