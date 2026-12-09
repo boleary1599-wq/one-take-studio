@@ -174,3 +174,6 @@ R6 (new ten-round battery): actual stereo synthesis with centered bass/kick, spl
 
 
 R7 dependency audit: inspected current Generate Lyrics handler; it requires localStorage ots-lyrics-endpoint, sends POST idea/tempo/duration, expects JSON lyrics. No default provider is wired. GitHub Pages is static; no verified hosted generation endpoint or credentials available in this session. Browser connector is read-only. User rejects local word-bank/manual prompts/configuration. No fake generation or unverified public endpoint installed; R7 BLOCKED, not a pass. Next resolve authorized hosted provider and test real generation before claiming acceptance. Existing lyrics preserved. R3 remains outstanding.
+
+
+R8 provider investigation: Cloudflare Workers AI is a viable hosted text-generation candidate (official docs https://developers.cloudflare.com/workers-ai/ and https://developers.cloudflare.com/workers-ai/platform/pricing/); free allocation documented, deployment requires authorized Cloudflare account and abuse controls. No connected deployment action found. User has not authorized provider choice or sending song ideas to it; no endpoint deployed or live generation tested. R8 research banked, functional acceptance blocked. Do not expose credentials in GitHub Pages. R9 requires authorized deployment or another verified engine.
