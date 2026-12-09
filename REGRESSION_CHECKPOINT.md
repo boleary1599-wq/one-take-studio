@@ -113,3 +113,6 @@ Latest battery R4: BV active RMS target .032 to .042 (+2.36 dB nominal), gain ca
 
 
 Latest battery R5: new generation explicitly chooses a different style from previous successful generation within the current page session, among Motorik, Dub, Slow electronic and Garage. Existing randomized tempo/key/progression and arrangement synthesis retained. 25 executed style-selection cases passed; syntax and exact source readback verified. Commit 94b446373a86a4a3476c13dd34d6e6e34ea102c9. No new audio renders or listening test in this round; style history resets on reload, and existing synthesis palette remains limited. Next R6 external lyric tools.
+
+
+Latest battery R6: added non-AI songwriting tools in Composition: Datamuse single-word rhyme lookup with syllable counts, timeout/error handling, RhymeZone external fallback. Four executed query/response tests, syntax and exact source readback passed. Commit ea09231a71f20d2677d930b096dd0ea40d7ffb52. Only entered rhyme word sent to external API; no automatic lyric generation implemented, no live API/browser verification, API key requirement anticipated February 2027 and not configured. Partial R6 source pass, not complete lyric workflow. Next R7 lyric phrasing.
