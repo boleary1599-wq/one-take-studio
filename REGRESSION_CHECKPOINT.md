@@ -152,3 +152,6 @@ New battery R9: actual synthetic sine output spectral peak measurement (24 kHz, 
 
 
 New battery R10: static regression audit {"scripts":1,"duplicates":[],"missing":[],"mp3Fallback":true,"pitchStrength":true,"guide":true,"backing":true,"timing":true,"lyrics":true}. R1 cleanup verified; R2/R3 lyric engine blocked; R4 OAuth registration blocked; R5 local MP3 fallback source verified, browser pending; R6/R7 timing sample tests passed, musical acceptance pending; R8 ratio tests passed but R9 measured pitch output unchanged, algorithm failed. No full acceptance or live deployment verification. Next battery prioritize replacing pitch DSP and resolving service dependencies; retain original recording and CARE layout.
+
+
+Practical user feedback after new battery R10: MP3 save outcome unclear (not confirmed failed or successful); backing track very basic; lyric generation did not work. Prioritize explicit export outcome and download verification, richer backing arrangement and functioning lyric generation in next battery, ahead of further pitch/timing experiments. No acceptance claimed.
