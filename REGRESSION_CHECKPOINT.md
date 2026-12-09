@@ -122,3 +122,6 @@ Latest battery R7: lyric cues now parse bracketed verse/chorus/bridge headings, 
 
 
 Latest battery R8: edited lead buffer uses detected phrase regions, nearest eighth-note grid, bounded ±80 ms shifts, neighbor clearance and 12 ms boundary fades; original buffer unchanged. Four scheduling assertions, syntax and exact source readback passed. Commit 90f733acd4a10450e406a6cfeede403571b7024b. Actual sample rendering and listening not tested; grid heuristic can alter intentional phrasing, backing BPM metadata may be inaccurate, BV timing unchanged. Next R9 pitch correction.
+
+
+Latest battery R9: experimental pitch edit toggle uses detected confident pitch frames, nearest chromatic note at 70% strength capped 35 cents, overlapping window resampling with fixed output length. Original vocal retained; reset/new take clears toggle. Four ratio assertions, syntax and exact source readback passed. Commit 8bbfcb07f39f27a0989a087e188db5182f9a1ac3. Actual frequency correction effectiveness NOT verified; granular overlap can cause phase cancellation or artifacts, detector expensive, no key-aware or formant correction. Partial source pass only. Next R10 acceptance.
