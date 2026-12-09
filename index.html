@@ -187,6 +187,7 @@ const cues=[...document.querySelectorAll('#originalGuide .cue')];backing.addEven
 function updateMeter(){if(!analyser)return;const values=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(values);let sum=0;for(const v of values){const d=(v-128)/128;sum+=d*d}meter.style.width=Math.min(100,Math.sqrt(sum/values.length)*290)+'%';visualFrame=requestAnimationFrame(updateMeter)}
 function stopMic(){micReady=false;recordBtn.disabled=false;if(visualFrame)cancelAnimationFrame(visualFrame);visualFrame=null;analyser=null;meter.style.width='0%';if(visualContext){visualContext.close().catch(()=>{});visualContext=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 function resetControls(){recordBtn.disabled=false;stopBtn.disabled=true;enable.disabled=false}
+async function startLeadGuide(player,offset,position){player.pause();player.muted=false;player.volume=.8;player.playbackRate=1;player.currentTime=Math.max(0,offset+position);await player.play();if(player.paused)throw Error('Original lead guide did not start');}
 function stopCapture(){if(countTimer){overdubMode=false;take.pause();clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;take.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Finishing recording…'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
@@ -204,14 +205,15 @@ recordBtn.addEventListener('click',async()=>{
    });
    recorder.addEventListener('error',e=>{captureFailed=true;recStatus.textContent='Recorder error: '+(e.error?.message||'unknown error');stopCapture()});
    await visualContext.resume();
+   if(overdubMode){take.pause();take.muted=true;try{await take.play();take.pause();take.currentTime=0;}finally{take.muted=false;}}
    const previousMuted=backing.muted;backing.muted=true;try{await backing.play();backing.pause();backing.currentTime=0;}finally{backing.muted=previousMuted;}
    let beats=4;const countStart=performance.now();clickBeat();countEl.textContent=beats;recStatus.textContent='Ready — four-beat count-in. Put on headphones.';
    countTimer=setInterval(async()=>{
       const remaining=Math.max(0,4-Math.floor((performance.now()-countStart+5)/(60000/bpm)));if(remaining===beats)return;beats=remaining;if(beats>0){clickBeat();countEl.textContent=beats;return}
       clearInterval(countTimer);countTimer=null;
       if(!stream)return;
-      try{const nextBacking=fetch(backing.src).then(r=>{if(!r.ok)throw Error('Backing unavailable');return r.blob()});nextBacking.catch(()=>{});backing.muted=false;backing.volume=1;recorder.start(250);const captureStart=performance.now();await backing.play();invalidateMix();recordedBacking=nextBacking;recordedBackingOffset=Math.max(0,(performance.now()-captureStart)/1000-backing.currentTime);started=Date.now();active=true;if(overdubMode){take.currentTime=leadOffset+backing.currentTime;take.volume=.45;try{await take.play();}catch(e){recStatus.textContent='Lead monitoring unavailable; recording continues.';}}countEl.textContent='●';recStatus.textContent='Recording. Sing now!'}
-      catch(e){captureFailed=true;active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();else overdubMode=false;backing.pause();recStatus.textContent='Backing could not play: '+e.message;stopMic();resetControls();countEl.textContent='—'}
+      try{const nextBacking=fetch(backing.src).then(r=>{if(!r.ok)throw Error('Backing unavailable');return r.blob()});nextBacking.catch(()=>{});backing.muted=false;backing.volume=1;recorder.start(250);const captureStart=performance.now();await backing.play();invalidateMix();recordedBacking=nextBacking;recordedBackingOffset=Math.max(0,(performance.now()-captureStart)/1000-backing.currentTime);started=Date.now();active=true;if(overdubMode){await startLeadGuide(take,leadOffset,backing.currentTime);recStatus.textContent='Recording backing vocal — original lead guide playing.';}else recStatus.textContent='Recording. Sing now!';countEl.textContent='●';}
+      catch(e){captureFailed=true;active=false;if(recorder&&recorder.state!=='inactive')recorder.stop();else overdubMode=false;backing.pause();take.pause();recStatus.textContent='Recording playback could not start: '+e.message;stopMic();resetControls();countEl.textContent='—'}
    },Math.min(20,60000/bpm/8));
  }catch(e){overdubMode=false;take.pause();stopMic();resetControls();countEl.textContent='—';recStatus.textContent=diagnose(e)}
 });
