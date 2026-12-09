@@ -110,3 +110,6 @@ Latest battery R3: master active RMS target .20 to .26 (+2.3 dB nominal), gain c
 
 
 Latest battery R4: BV active RMS target .032 to .042 (+2.36 dB nominal), gain cap 3 to 4; square-root layer scaling and existing panning retained. Six numerical tests passed, inline syntax and exact source readback verified. Commit 7d12987ec2eafd48f3b820c988b7b8c9615a5c9f. Lead/backing targets unchanged. Actual balance, noise amplification and interaction with R3 master shaping require listening; source pass only. Next R5 backing variation.
+
+
+Latest battery R5: new generation explicitly chooses a different style from previous successful generation within the current page session, among Motorik, Dub, Slow electronic and Garage. Existing randomized tempo/key/progression and arrangement synthesis retained. 25 executed style-selection cases passed; syntax and exact source readback verified. Commit 94b446373a86a4a3476c13dd34d6e6e34ea102c9. No new audio renders or listening test in this round; style history resets on reload, and existing synthesis palette remains limited. Next R6 external lyric tools.
