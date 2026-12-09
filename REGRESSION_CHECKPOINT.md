@@ -128,3 +128,6 @@ Latest battery R9: experimental pitch edit toggle uses detected confident pitch 
 
 
 Latest battery R10 acceptance: fetched current main index.html; all nine R1–R9 feature markers present, inline script parses, zero duplicate HTML IDs and zero missing literal el() targets. Static integration audit only, not browser or audio acceptance. R6 lyric generation remains unimplemented; R7 heuristic cues, R8 timing and R9 experimental pitch require listening, R1 guide and R2 continuity require hardware test, R3/R4 mix balance and R5 variation require listening. Ready for supervised user trial, NOT production acceptance. Next checkpoint: user records lead, adds BV with guide, rebuilds mix, generates fresh backing, checks lyrics and optional edits; report defects before next battery.
+
+
+User practical trial Dec 9: lyric configuration exposes empty endpoint prompt; lyric generation fails; user rejects configuration/copy/rhyme clutter. Save Song to Drive exposes missing OAuth client ID prompt; upload unverified. Timing correction did not really work; pitch perhaps slightly effective; quieter vocals seems to work. Treat timing as failed practical acceptance, pitch inconclusive, quieter vocals provisional user pass. Reopen integrations and timing; preserve original takes. No code changes in this feedback checkpoint.
