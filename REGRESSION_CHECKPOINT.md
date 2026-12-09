@@ -213,3 +213,6 @@ Corrective R10 acceptance: current inline JS parses; six corrective helper funct
 
 
 Practical feedback after corrective R10 (9 Dec 2026): no lyrics, no audible effects, no audible autotune, backing song incredibly simple, no obvious record control shown. Practical acceptance FAILED. Prioritize visible recording control and recording state, audible FX and pitch correction with real vocal testing, richer arrangement quality rather than numerical synthesis checks, and actual lyric service. No claim of successful fixes from this feedback.
+
+
+Recording-first practical checkpoint: prominent red RECORD and separate STOP controls in bordered recording console, microphone test and BV controls secondary; initial instruction directs RECORD, status emphasized. Commit cb3f76f3c59e3f08917f46fb5ec51dc814b58bb7; exact source readback and syntax verified. No browser rendering or microphone test performed. Do not advance until user confirms recording workflow; effects, pitch, arrangements, lyrics and Drive outstanding.
