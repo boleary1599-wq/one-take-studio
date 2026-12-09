@@ -107,3 +107,6 @@ Latest battery R2: BV capture now retains exact original leadBacking promise ins
 
 
 Latest battery R3: master active RMS target .20 to .26 (+2.3 dB nominal), gain cap 4 to 6, sample peak ceiling .94 retained. Added symmetric soft peak shaping above .35 before normalization to reduce peak-limited loudness. Seven executed numerical tests passed; syntax and exact source readback verified. Commit 13fc60adfb8fd0b01ae4975ddf30a3fc8d595ffd. Soft shaping may alter transients; no LUFS/true-peak measurement or listening acceptance. Next R4 BV balance.
+
+
+Latest battery R4: BV active RMS target .032 to .042 (+2.36 dB nominal), gain cap 3 to 4; square-root layer scaling and existing panning retained. Six numerical tests passed, inline syntax and exact source readback verified. Commit 7d12987ec2eafd48f3b820c988b7b8c9615a5c9f. Lead/backing targets unchanged. Actual balance, noise amplification and interaction with R3 master shaping require listening; source pass only. Next R5 backing variation.
