@@ -137,3 +137,6 @@ New battery R1: hide lyric service configuration, copy prompt and rhyme tools fr
 
 
 New battery R5: Save Song (MP3) encodes using existing encoder and, if Drive client ID absent, offers explicit local MP3 download without OAuth prompt. Config button hidden; configured Drive route retained. Syntax and exact source readback verified, commit fc33edfb080013c14b166d96c79fe67fce01e0ee. Actual MP3 encoding/download not browser tested; Drive R4 remains blocked, R2/R3 remain open. Next R6 timing.
+
+
+New battery R6: increased experimental lead phrase shift cap from 80 to 180 ms and changed target grid from eighth notes to quarter notes; neighbor clearance and fades retained. Four scheduling assertions and syntax/readback passed. Commit 6ca0a0e960ba1eacc46bf99c11d812c90e4b5e6d. Quarter-note assumption is experimental and can misalign syncopation; no listening verification. R7 should offer grid choice or phrase-specific control and test sample rendering.
