@@ -119,3 +119,6 @@ Latest battery R6: added non-AI songwriting tools in Composition: Datamuse singl
 
 
 Latest battery R7: lyric cues now parse bracketed verse/chorus/bridge headings, allocate successive verse blocks, reuse chorus when needed, preserve instrumental gaps and distribute section time by line word count rather than fixed two-bar cycling. Six assertions passed for section order, boundaries, repeat chorus, empty and invalid tempo; syntax and exact source readback verified. Commit 0139f496f7c74e0db3df935ccc33b929845ead0d. Word count is a heuristic, not syllable/stress or sung alignment; unlabelled blocks reused when exhausted, imported tracks unsupported, browser scroll unverified. Next R8 actual vocal timing.
+
+
+Latest battery R8: edited lead buffer uses detected phrase regions, nearest eighth-note grid, bounded ±80 ms shifts, neighbor clearance and 12 ms boundary fades; original buffer unchanged. Four scheduling assertions, syntax and exact source readback passed. Commit 90f733acd4a10450e406a6cfeede403571b7024b. Actual sample rendering and listening not tested; grid heuristic can alter intentional phrasing, backing BPM metadata may be inaccurate, BV timing unchanged. Next R9 pitch correction.
