@@ -149,3 +149,6 @@ New battery R8: pitch ratio target strength 70% to 95%, cap 35 to 50 cents; exis
 
 
 New battery R9: actual synthetic sine output spectral peak measurement (24 kHz, one second, central 0.8 s): [{"input":430,"output":430,"target":440},{"input":450,"output":450,"target":440}]. Existing overlap-add correction fails if dominant frequency does not move toward 440 Hz; no code change in this diagnostic round. Do not claim pitch correction acceptance. R10 regression must retain this outstanding defect.
+
+
+New battery R10: static regression audit {"scripts":1,"duplicates":[],"missing":[],"mp3Fallback":true,"pitchStrength":true,"guide":true,"backing":true,"timing":true,"lyrics":true}. R1 cleanup verified; R2/R3 lyric engine blocked; R4 OAuth registration blocked; R5 local MP3 fallback source verified, browser pending; R6/R7 timing sample tests passed, musical acceptance pending; R8 ratio tests passed but R9 measured pitch output unchanged, algorithm failed. No full acceptance or live deployment verification. Next battery prioritize replacing pitch DSP and resolving service dependencies; retain original recording and CARE layout.
