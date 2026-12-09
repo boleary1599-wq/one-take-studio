@@ -216,3 +216,6 @@ Practical feedback after corrective R10 (9 Dec 2026): no lyrics, no audible effe
 
 
 Recording-first practical checkpoint: prominent red RECORD and separate STOP controls in bordered recording console, microphone test and BV controls secondary; initial instruction directs RECORD, status emphasized. Commit cb3f76f3c59e3f08917f46fb5ec51dc814b58bb7; exact source readback and syntax verified. No browser rendering or microphone test performed. Do not advance until user confirms recording workflow; effects, pitch, arrangements, lyrics and Drive outstanding.
+
+
+Recording UX: user requested removal of repeated replace-previous-take popup. Removed record-start confirm only; successful new lead still replaces current studio take, explicit discard and navigation protections retained. Syntax and source readback checked; browser untested. Commit 2c5ef1139ad6b5538f63fbd6f353a6590a20af71.
