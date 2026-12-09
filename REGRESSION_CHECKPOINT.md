@@ -204,3 +204,6 @@ Corrective R6/R7: no authorized Cloudflare deployment action available; service 
 
 
 Corrective R8: centralized Drive OAuth public client ID in drive-config.json (null until authorized project registration), removed per-browser client-ID prompt and localStorage dependency, clarified local download fallback as Drive not connected. Four mock resolver tests null/invalid/valid/offline passed; inline syntax and exact readback verified. Commits 1b295194a099af26b136755590cd60c989eaa21a and 35a0ee04fdab2b553267697ff550dcce9730e912. Existing browser-specific IDs no longer used by design. No Google Cloud OAuth registration access, actual sign-in/upload not tested. R9 upload readback verification next. R7 lyric deployment remains blocked.
+
+
+Corrective R9: Drive metadata verification strengthened to require file ID, exact name, byte size, MP3 MIME, not trashed and expected folder parent. Eight mock metadata cases passed. Commit 75ed015abd718d9a82a1d0b0325eb50bdb1fa3df. Initial exact readback mismatch; subsequent targeted source checks [true,true,true,true]. No live OAuth/upload, no actual file readback. R10 audit next; lyrics and Drive blocked.
