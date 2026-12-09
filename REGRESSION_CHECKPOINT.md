@@ -143,3 +143,6 @@ New battery R6: increased experimental lead phrase shift cap from 80 to 180 ms a
 
 
 New battery R7: executed actual sample-domain repositionPhrases with synthetic stereo phrase at 680 ms, moved to 500 ms at 120 BPM, both channels aligned, original unchanged, duration unchanged, silence preserved. Five assertions passed. No source change; current quarter-note heuristic remains experimental, real vocal listening and syncopation handling outstanding. Next R8 pitch improvement.
+
+
+New battery R8: pitch ratio target strength 70% to 95%, cap 35 to 50 cents; existing confidence gate retained. Six ratio assertions, syntax and exact source readback passed. Commit 066c7b224836353f68661934ebb1197c8b89888a. These test target ratios only, not effective output frequency; R9 must measure synthetic audio output and address overlap-add phase artifacts if needed. Real listening pending.
