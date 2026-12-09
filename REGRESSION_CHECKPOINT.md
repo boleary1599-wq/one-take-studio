@@ -116,3 +116,6 @@ Latest battery R5: new generation explicitly chooses a different style from prev
 
 
 Latest battery R6: added non-AI songwriting tools in Composition: Datamuse single-word rhyme lookup with syllable counts, timeout/error handling, RhymeZone external fallback. Four executed query/response tests, syntax and exact source readback passed. Commit ea09231a71f20d2677d930b096dd0ea40d7ffb52. Only entered rhyme word sent to external API; no automatic lyric generation implemented, no live API/browser verification, API key requirement anticipated February 2027 and not configured. Partial R6 source pass, not complete lyric workflow. Next R7 lyric phrasing.
+
+
+Latest battery R7: lyric cues now parse bracketed verse/chorus/bridge headings, allocate successive verse blocks, reuse chorus when needed, preserve instrumental gaps and distribute section time by line word count rather than fixed two-bar cycling. Six assertions passed for section order, boundaries, repeat chorus, empty and invalid tempo; syntax and exact source readback verified. Commit 0139f496f7c74e0db3df935ccc33b929845ead0d. Word count is a heuristic, not syllable/stress or sung alignment; unlabelled blocks reused when exhausted, imported tracks unsupported, browser scroll unverified. Next R8 actual vocal timing.
