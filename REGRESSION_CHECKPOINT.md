@@ -219,3 +219,5 @@ Recording-first practical checkpoint: prominent red RECORD and separate STOP con
 
 
 Recording UX: user requested removal of repeated replace-previous-take popup. Removed record-start confirm only; successful new lead still replaces current studio take, explicit discard and navigation protections retained. Syntax and source readback checked; browser untested. Commit 2c5ef1139ad6b5538f63fbd6f353a6590a20af71.
+
+2026-12-12 JST — Recording first. Reproduced fresh RECORD waiting indefinitely with no backing. Fresh RECORD now generates an instrumental automatically. With recovered vocals and no selected backing, choose one before replacing lead. Local Chromium simulated microphone verified count-in cancellation, two captures (25/31 KB), no replacement prompt, retained navigation warning, non-silent second take decoded after reload (2.34 s), imported WAV retained during recording. Real mic, listening and deployment unverified. Await user recording confirmation before advancing.

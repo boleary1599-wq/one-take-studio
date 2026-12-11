@@ -101,7 +101,7 @@ Let the machinery run down</div></div>
 <div aria-live="polite" class="countdown" id="countdown">—</div>
 <div aria-label="Live microphone level" class="meter"><div id="meter"></div></div>
 <div class="record-console"><div class="record-actions"><button class="record" id="record">● RECORD</button><button disabled="" id="stop">■ STOP</button></div><div class="row"><button id="enableMic">Test microphone</button><button id="overdub" disabled>Record backing vocal</button></div></div>
-<p aria-live="polite" class="status" id="recordStatus">Press RECORD to allow microphone access and start the four-beat count-in.</p>
+<p aria-live="polite" class="status" id="recordStatus">Press RECORD for an automatic backing and four-beat count-in, or choose a track first.</p>
 <p class="tiny">The recorded file contains only your microphone, not the backing track. No automatic uploads.</p>
 </section>
 <section aria-label="Finished mix" class="panel full"><div class="label">E / Edit</div><h2>Listen to your mix</h2><button class="primary" id="rebuildMix" disabled>Build / rebuild mix</button><audio id="mixAudio" controls preload="none"></audio><div class="row"><button id="originalMix" disabled>Original mix</button><button id="editedMix" disabled>Edited mix</button></div><p id="compareStatus" class="tiny"></p><p id="pitchStatus" class="tiny" aria-live="polite">Pitch analysis not run.</p><p id="phraseStatus" class="tiny" aria-live="polite">Vocal phrase analysis not run.</p><p id="mixStatus" aria-live="polite">Record a take to hear your mix.</p><div class="productionBank"><button id="editBV">Add backing vocals</button><button id="editRoom" aria-pressed="false">Add reverb</button><button id="editFX" aria-pressed="false">Add effects</button><button id="editQuiet">Quieter vocals</button><button id="editLoud">Louder vocals</button><button id="editTiming" aria-pressed="false">Tighten timing</button><button id="editAnalyze">Find vocal phrases</button><button id="editPitch">Analyse pitch</button><button id="correctPitch" aria-pressed="false">Correct pitch (experimental)</button><button id="editReset">Reset effects</button></div><button id="mixSave" disabled>Save Song (MP3)</button><p id="recoveryNotice" aria-live="polite"></p><details><summary>More options</summary><label for="vocalFX">Vocal character</label><select id="vocalFX"><option value="clean">Clean</option><option value="warm" selected>Warm</option><option value="gritty">Gritty</option><option value="spacious">Spacious</option></select><label for="productionBrief">Optional production feedback</label><textarea id="productionBrief" rows="3" placeholder="Quieter vocals, louder backing, more reverb…"></textarea><button id="applyFeedback">Apply feedback</button><button id="resetFeedback">Reset production feedback</button><button id="driveSetup" hidden>Configure Google Drive</button><button id="discardRecovered" disabled>Discard take</button></details><div hidden><audio id="take"></audio><input id="mixBacking" type="range" value="70"><input id="mixVocal" type="range" value="100"><button id="mixPlay" disabled></button><button id="mixWav"></button><button id="producerRequest"></button><button id="producerBacking"></button><input id="revisionFile" type="file"><div id="revisionList"></div><p id="takeDetails"></p><p id="takeStatus"></p><button id="save"></button><button id="share"></button><button id="discard"></button></div></section>
@@ -218,6 +218,36 @@ async function startLeadGuide(player,offset,position){player.pause();player.mute
 function stopCapture(){if(countTimer){overdubMode=false;take.pause();clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;take.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Finishing recording…'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
+ if(active||requesting||countTimer||mixBusy)return;
+ if(!backing.src){
+   if(sourceMode!=='generated'||blob){
+     recStatus.textContent='Choose or generate a backing before recording a new lead.';
+     return;
+   }
+   recordBtn.disabled=true;
+   recStatus.textContent='Preparing your backing…';
+   try{
+     newBacking();
+     if(!backing.src){recStatus.textContent=el('backingStatus').textContent;return;}
+     const expected=backing.src;
+     await new Promise(resolve=>{
+       const finish=()=>{
+         clearTimeout(timer);
+         backing.removeEventListener('canplay',finish);
+         backing.removeEventListener('error',finish);
+         resolve();
+       };
+       const timer=setTimeout(finish,10000);
+       backing.addEventListener('canplay',finish);
+       backing.addEventListener('error',finish);
+       backing.load();
+     });
+     if(backing.src!==expected||!audioReady){
+       recStatus.textContent='Check the selected backing and press RECORD again.';
+       return;
+     }
+   }finally{recordBtn.disabled=false;}
+ }
  // A successful new lead take replaces the current studio take; no modal interruption.
  bpm=Number(el('sourceBpm').value);if(!Number.isFinite(bpm)||bpm<30||bpm>300){recStatus.textContent='Set count-in BPM between 30 and 300.';return;}if(!audioReady){recStatus.textContent='Wait for backing audio to load.';return;}if(!micReady||!stream){await enable.onclick();if(!micReady||!stream)return;}enable.disabled=true;recordBtn.disabled=true;stopBtn.disabled=false;backing.pause();backing.currentTime=0;
  try{
