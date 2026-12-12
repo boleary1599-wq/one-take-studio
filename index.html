@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#101820" name="theme-color"/>
-<title>One Take Studio · 011L</title>
+<title>One Take Studio · 1599-03</title>
 <style>
     :root{color-scheme:dark;--bg:#101820;--card:#1a2731;--line:#3e5360;--type:#f6f2e9;--muted:#c6cbd0;--mint:#bcf19c;--pink:#ff8b9c}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#2c4454,transparent 33%),var(--bg);color:var(--type);font:16px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
@@ -42,7 +42,7 @@ textarea{display:block;width:100%;resize:vertical;background:#101d26;color:var(-
 <p class="lead">Choose a backing track, rehearse, and record your vocal.</p>
 <p><a target="_blank" rel="noopener" href="https://boleary1599-wq.github.io/one-take-studio/">Open Studio in Browser</a></p><div class="grid">
 <section aria-label="Lyrics" class="panel">
-<div class="label">C / Compose</div><h2>1599 Lyrics</h2><label for="lyricPrompt">Word or phrase</label><input type="search" id="lyricPrompt" style="width:100%;padding:12px;font-size:17px" placeholder="Blank for a random song"><button class="primary" id="generateLyrics">Get 1599 Lyrics</button><button id="undoSong" hidden>Previous lyrics</button><button id="clearLyrics" hidden>Clear lyrics</button><div hidden><button id="lyricsSetup">Configure lyric service</button><button id="copyLyricPrompt">Copy writing prompt</button><details><summary>Songwriting tools (non-AI)</summary><label for="rhymeWord">Word to rhyme</label><input id="rhymeWord" placeholder="e.g. night"><button id="findRhymes">Find rhymes</button><p id="rhymeResults" aria-live="polite"></p><a href="https://www.rhymezone.com/" target="_blank" rel="noopener noreferrer">Open RhymeZone</a></details></div><p class="tiny" id="lyricStatus" aria-live="polite">Loading songbook…</p><label for="lyricDraft">Your lyrics</label><textarea id="lyricDraft" rows="12" placeholder="Lyrics appear here. Edit as you rehearse."></textarea><div id="liveLyricCue" class="cue" aria-live="off">Timed lyrics appear during generated backing playback.</div><details id="originalGuide" hidden><summary>Original timed vocal guide</summary>
+<div class="label">C / Compose</div><h2>Compose lyrics</h2><label for="lyricPrompt">Word or phrase</label><input type="search" id="lyricPrompt" style="width:100%;padding:12px;font-size:17px" placeholder="Blank for a random song"><button class="primary" id="generateLyrics">Get 1599 Lyrics</button><button id="corpusLyrics" disabled title="Corpus engine not connected">Generate Lyrics — Corpus (pending)</button><button id="aiLyrics" disabled title="AI service not connected">Generate Lyrics — AI (pending)</button><button id="undoSong" hidden>Previous lyrics</button><button id="clearLyrics" hidden>Clear lyrics</button><div hidden><button id="lyricsSetup">Configure lyric service</button><button id="copyLyricPrompt">Copy writing prompt</button><details><summary>Songwriting tools (non-AI)</summary><label for="rhymeWord">Word to rhyme</label><input id="rhymeWord" placeholder="e.g. night"><button id="findRhymes">Find rhymes</button><p id="rhymeResults" aria-live="polite"></p><a href="https://www.rhymezone.com/" target="_blank" rel="noopener noreferrer">Open RhymeZone</a></details></div><p class="tiny" id="lyricStatus" aria-live="polite">Loading songbook…</p><label for="lyricDraft">Your lyrics</label><textarea id="lyricDraft" rows="12" placeholder="Lyrics appear here. Edit as you rehearse."></textarea><div id="liveLyricCue" class="cue" aria-live="off">Timed lyrics appear during generated backing playback.</div><details id="originalGuide" hidden><summary>Original timed vocal guide</summary>
 <div class="lyrics"><div class="cue" data-time="0"><b>0:00 — Intro</b>
 Listen — no vocal</div><div class="cue" data-time="8.14"><b>0:08 — Verse 1</b>
 The clock has swallowed its own hands
@@ -309,8 +309,9 @@ const lyricNotice=el('lyricStatus');
 lyricNotice.textContent=archive.length?'Search '+archive.length+' entries or leave blank for a random song.':'Load the private 1599 songbook first.';
 lyricPrompt.value='';
 async function unlockBook(){
- const secret=new URLSearchParams(location.hash.slice(1)).get('book');
- if(!secret)return;
+ let secret=new URLSearchParams(location.hash.slice(1)).get('book');
+ if(secret){try{localStorage.setItem('ots-private-book-key',secret)}catch{}}else{try{secret=localStorage.getItem('ots-private-book-key')}catch{}}
+ if(!secret){lyricNotice.textContent='Open your private 1599 access link once to connect the songbook.';return;}
  const btn=el('generateLyrics');btn.disabled=true;
  lyricNotice.textContent='Opening 1599…';
  try{
@@ -345,7 +346,7 @@ function lookup(){
  el('undoSong').hidden=!previousDraft;lyricNotice.textContent=mode+' · '+song.collection+' · '+song.title+' ('+pool.length+' available)';
 }
 el('undoSong').onclick=()=>{lyricDraft.value=previousDraft;lastDraft=previousDraft;lyricDraft.dispatchEvent(new Event('input'));el('undoSong').hidden=true;lyricNotice.textContent='Previous lyrics restored.'};
-el('generateLyrics').onclick=()=>{if(!archive.length)el('loadBook').click();else lookup()};
+el('generateLyrics').onclick=()=>{if(!archive.length){lyricNotice.textContent='Private songbook not connected. Open your private 1599 access link first.';return;}else lookup()};
 lyricPrompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();lookup()}});
 el('loadBook').onchange=async e=>{const file=e.target.files[0];if(!file)return;const fresh=parseBook(await file.text());if(fresh.length){archive=fresh;lyricNotice.textContent=fresh.length+' songs loaded for this session.'}else lyricNotice.textContent='No ◆ song headings found. Current songbook retained.'};
 
