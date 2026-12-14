@@ -319,3 +319,7 @@ User reported pitch and phrase analysis not run and AudioBufferSourceNode reject
 
 ## 2026-12-15 — LP improvement R1
 Commit afbbedb11151c6c7d3ea384bbc6e0f2595a5c2bd: preserve style-specific chorus bass/chord/kick patterns, remove continuous verse countermelody, raise chorus root voicing. Source readback verified. Editorial challenge: shared chorus hats and hook may still homogenise styles; higher voicing may compete with vocals. Audio rendering, syntax execution, deployment and listening acceptance outstanding; R1 not passed.
+
+
+15 December R1.1: eaa45db77100a35a412de06ab790f41e4b883d6b style-specific hats and reduced chord level. R1.2 workflow ccd9545372cae1376c93635e009d904a4be6230a committed; results unverified. CEO elected to proceed before listening.
+R2: 9759dc05ad39aa89eac8910411126613e0e943c2 chorus hook uses seed-specific rhythm, style-specific timbre and lower register; exact source readback true. Editorial challenge: chord-relative motif may still sound repetitive; lower register could compete with vocals; kind 3 lead uses generic oscillator branch. Audio and browser acceptance pending.
