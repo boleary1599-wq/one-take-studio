@@ -339,3 +339,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R8: clean vocal room wet gain default .018 (previously zero); existing feedback can reduce to zero or increase, original recording untouched. Commit a296d48d5cc2556414580641c60478f46bfb4a0f. Five gain assertions and inline syntax passed; exact source readback true. Independent challenge: wet gain is not perceived wet percentage; existing 1.1s impulse remains, actual audibility and deployment unverified. R7 seven stereo renders finite/unclipped; R6 queued.
+
+
+15 December LP R9: enabled local cut-up using existing 1599/GRR archive, mixed/word/line/verse modes, keyword matching with disclosed random fallback, source titles, editable output, undo and clearance disclaimer. Whole-song retrieval retained. Commit 487701e6cc4eea8d9d199c5b0ef88a48516a9100. Five synthetic assertions and inline syntax passed; exact readback true. Independent challenge: no additional external corpora integrated, no locking or sentence-specific mode, source display not persisted, actual browser and creative quality unverified. R9 partial implementation, not full acceptance.
