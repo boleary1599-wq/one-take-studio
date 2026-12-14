@@ -315,3 +315,7 @@ User reported pitch and phrase analysis not run and AudioBufferSourceNode reject
 
 
 14 December user acceptance: mix works, silence reduced, vocals sit better but slightly loud, lyrics work, desktop save works; songs lack structure. Commit 096e6bbae535cedf0855299e8b00a7b4f8b47697: lead target multiplied .84 (~-1.5 dB); sparse verse instrumentation, fuller chorus rhythm and repeating hook, breakdowns in Motorik/Garage, transition fills and tonic ending. Exact source readback and inline JS syntax verified; actual generated sample arrays tested for Motorik, Dub, Garage, Casio pop at one minute: finite, non-silent, left peaks .500/.460/.537/.624. Editorial challenge: still synthesized backing, not a guarantee of convincing musical structure; irregular section lengths remain, listening and live deployment unverified. Recording/export unchanged except lead target. Next user listening test.
+
+
+## 2026-12-15 — LP improvement R1
+Commit afbbedb11151c6c7d3ea384bbc6e0f2595a5c2bd: preserve style-specific chorus bass/chord/kick patterns, remove continuous verse countermelody, raise chorus root voicing. Source readback verified. Editorial challenge: shared chorus hats and hook may still homogenise styles; higher voicing may compete with vocals. Audio rendering, syntax execution, deployment and listening acceptance outstanding; R1 not passed.
