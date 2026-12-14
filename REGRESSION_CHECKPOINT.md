@@ -302,3 +302,5 @@ R4 asset-based aesthetics: four distinct external SVG bay artworks for Compose, 
 R5 asset-based audit: non-style source equivalence against R25 baseline true; HTML ID count 82, unique 82. R2–R4 assets integrated but original layout retained; fails user's stated non-template design ambition on independent source review. No desktop/mobile visual or recording acceptance performed; browser control unavailable in current chat. Do not claim redesign complete. Next direction requires original graphical console composition and browser verification, not additional skin layers.
 
 Artwork-first cycle R2.4: main branch contains concept-proof.webp, commit 08af76ba815ddf719a57a6bb372a406f1aeedac4. Directory metadata verifies blob identity, but binary decode and provenance not verified; transfer proof not production artwork. No interface change. Next: obtain valid full-quality asset and verify before chassis integration.
+
+R2.9: Drive attachment upload -> raw Base64 fetch -> GitHub binary blob -> main tree succeeded. assets/studio-concept.webp, 178594 bytes, blob 25c0b04538de10079a250df8479e7956364886d1. Next implement chassis; no visual or functional changes yet.
