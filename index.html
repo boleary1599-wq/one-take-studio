@@ -213,7 +213,7 @@ if(!finalBar&&(section==='intro'||section==='break'||section==='outro'||(section
  const rhythm=arrangementRhythm(seed,style.name,section);
  rhythm.forEach((k,j)=>{const note=hook[localBar%2?3-j:j];tone(start+k*beat,.44*beat,hz(chord+note),.044,1);if(k<3)tone(start+(k+.75)*beat,.25*beat,hz(chord+note),.014,0);});
 }
-if(section==='chorus'){const hook=melodicHook(seed,degree);for(let k=0;k<4;k++)tone(start+k*beat+.5*beat,beat*.35,hz(chord+hook[k]+12),.035,1);}
+if(section==='chorus'){const hook=melodicHook(seed,degree),rhythm=arrangementRhythm(seed,style.name,'chorus'),leadKind=style.name==='Garage'?3:style.name==='Motorik'?2:style.name==='Casio pop'?0:1;rhythm.forEach((k,j)=>tone(start+k*beat,beat*Math.min(4-k,style.name==='Slow electronic'?.8:.35),hz(chord+hook[j]),.035,leadKind));}
 if(section==='chorus'){const notes=style.name==='Dub'?[.75,2.75]:style.name==='Garage'?[.5,1.5,3]:style.name==='Motorik'?[0,1.5,2.5,3.5]:[0,2];for(let j=0;j<notes.length;j++){const interval=[7,12,14,19][(bar+j)%4];tone(start+notes[j]*beat,beat*(style.name==='Slow electronic'?1.4:.28),hz(chord+12+interval),section==='chorus'?.032:.018,style.name==='Garage'?3:1);}}
 if(section==='chorus'||section==='outro'){for(const interval of [0,7,12,14])tone(start,beat*3.9,hz(chord+interval),.012,0,'pad');}
 if(sectionEnd&&bar<bars-1){for(let j=0;j<4;j++){const off=Math.floor((start+(3+j*.25)*beat)*rate);for(let i=0;i<Math.min(n-off,rate*.09);i++){const t=i/rate;put(off+i,(rand()*2-1)*(.045+j*.012)*Math.exp(-t*45),-.5+j/3);}}tone(start+3.5*beat,beat*.45,hz(root+prog[(bar+1)%4]-12),.055,2);}
