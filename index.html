@@ -173,8 +173,8 @@ let tightenTiming=false;
 function leadTrimGain(multiplier){return Math.max(.25,Math.min(2,Number(multiplier)||1));}
 function leadTarget(backingRms){return Math.max(.026,Math.min(.038,backingRms*.34));}
 function normalizedStemGain(rms,target){return Number.isFinite(rms)&&rms>.0001?Math.min(3,target/rms):0;}
-function masterGain(peak,rms){if(!Number.isFinite(peak)||!Number.isFinite(rms)||peak<=.0001||rms<=.0001)return 1;return Math.min(6,.94/peak,.26/rms);}
-function mixMasterGain(peak,rms,reference){const safe=.94/peak;return Math.min(safe,Number.isFinite(reference)&&reference>0?reference:masterGain(peak,rms));}
+function masterGain(peak,rms){if(!Number.isFinite(peak)||!Number.isFinite(rms)||peak<=.0001||rms<=.0001)return 1;return Math.min(6,.89/peak,.16/rms);}
+function mixMasterGain(peak,rms,reference){const safe=.89/peak;return Math.min(safe,Number.isFinite(reference)&&reference>0?reference:masterGain(peak,rms));}
 let referenceMasterGain=null;
 function masterSoftPeak(x){const a=Math.abs(x);return a<=.35?x:Math.sign(x)*(.35+.35*Math.tanh((a-.35)/.35));}
 function backingVocalGain(rms,layers){return Number.isFinite(rms)&&rms>.0001?Math.min(4,.042/rms)/Math.sqrt(Math.max(1,layers)):0;}
