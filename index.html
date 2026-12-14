@@ -258,7 +258,7 @@ function timingShift(onsets,bpm,offset){if(!Number.isFinite(bpm)||bpm<30||bpm>30
 function vocalOnsets(buffer){const data=buffer.getChannelData(0),hop=Math.max(1,Math.round(buffer.sampleRate*.01)),out=[];let quiet=0;for(let i=0;i+hop<=data.length;i+=hop){let sum=0;for(let j=i;j<i+hop;j++)sum+=data[j]*data[j];const rms=Math.sqrt(sum/hop);if(rms<.012)quiet++;else{if(quiet>=8&&rms>.025)out.push(i/buffer.sampleRate);quiet=0;}}return out;}
 let tightenTiming=false;
 function leadTrimGain(multiplier){return Math.max(.25,Math.min(2,Number(multiplier)||1));}
-function leadTarget(backingRms){return .84*Math.max(.026,Math.min(.038,backingRms*.34));}
+function leadTarget(backingRms){return .76*Math.max(.026,Math.min(.038,backingRms*.34));}
 function normalizedStemGain(rms,target){return Number.isFinite(rms)&&rms>.0001?Math.min(3,target/rms):0;}
 function masterGain(peak,rms){if(!Number.isFinite(peak)||!Number.isFinite(rms)||peak<=.0001||rms<=.0001)return 1;return Math.min(6,.89/peak,.16/rms);}
 function mixMasterGain(peak,rms,reference){const safe=.89/peak;return Math.min(safe,Number.isFinite(reference)&&reference>0?reference:masterGain(peak,rms));}
