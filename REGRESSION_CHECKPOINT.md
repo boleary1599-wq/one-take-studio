@@ -387,3 +387,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R18.2 CEO correction: mixed default, phrases (2–5 words), medium lines/sentences/stanzas, larger verses (up to eight lines), no whole-song route or single-word mode. Commit b4b35d69c337a8d2db7ce213c2a82374e74e1f58. Four fixture modes, phrase bounds, provenance and no complete source fragment checked; syntax and exact readback true. Independent challenge: verse windows are heuristic, short sources may be skipped or fall back to sentences; combined fragments could still reconstruct source passages. Live browser unverified.
+
+
+15 December LP R19: replaced shared tone oscillator branches with instrument-specific synthesis and nine seed-selected ensembles; occasional Casio voice only, no-lead ensemble, Chamber pop replaces Casio style label, drum synthesis/groove values preserved. Commit b83a680bc32d266ed0817bead9488b72e3e354e7. Nine one-minute stereo renders covered nine ensembles, finite and unclipped; syntax and exact readback true. Independent challenge: instruments remain synthesized approximations, not recorded samples; audible quality/diversity and live deployment not verified. R20 next.
