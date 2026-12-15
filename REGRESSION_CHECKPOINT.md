@@ -384,3 +384,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R18: added sentence fragments, explicit stanza/verse label, mixed mode now samples all four fragment types. Whole song remains R17 archive route. Commit 7220a2d9eb223a21c9e4cc949703be74747a8f35. Five actual cutUp fixture modes passed, line provenance counts and sentence/stanza boundaries checked; syntax and exact readback true. Independent challenge: punctuation heuristic may split abbreviations or mishandle dialogue; stanza mode uses blank-line paragraphs in prose. Live browser unverified.
+
+
+15 December LP R18.2 CEO correction: mixed default, phrases (2–5 words), medium lines/sentences/stanzas, larger verses (up to eight lines), no whole-song route or single-word mode. Commit b4b35d69c337a8d2db7ce213c2a82374e74e1f58. Four fixture modes, phrase bounds, provenance and no complete source fragment checked; syntax and exact readback true. Independent challenge: verse windows are heuristic, short sources may be skipped or fall back to sentences; combined fragments could still reconstruct source passages. Live browser unverified.
