@@ -369,3 +369,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R11.3: implemented multi-file TXT corpus importer, Gutenberg marker stripping, paragraph fragments and source filenames; imported material joins external corpus for session. Commit fc203ce4b599250c4e392adb078561c22e6e1d82. Synthetic 300-paragraph import passed; syntax and exact readback true. No genuine external bulk corpus fetched or installed; existing 25 excerpts unchanged. Import is session-only, 5 MB/file, live browser unverified. R11 full acceptance outstanding.
+
+
+15 December LP R11.4: retrieved actual GITenberg text files, extracted 2587 paragraph/stanza fragments between Gutenberg markers, embedded in external pool permanently. Commit 427a56b0c7431446fd952067f3b30393208e03c3. Syntax and exact readback true. Source repository names retained in entries; source URL uses fetched blob SHA rather than commit and may not resolve. Some editions unavailable; prose-heavy pool, no live browser verification. Existing 25 excerpts retained.
