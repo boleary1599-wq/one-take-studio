@@ -492,3 +492,7 @@ Independent editor challenge: a natural punctuation boundary is preferred only w
 
 ### LP3 R34 — CARE letters and strict lyric quatrains
 Restored standalone C A R E typography at the four panel tops without explanatory copy. Generated cut-ups use four-line stanzas, 4–6 words per line, balancing consecutive tokens and retaining combined source attribution. Surplus tail words may be omitted to complete a stanza; original corpus unchanged. Arithmetic checked for 9,984 token counts (16–9999); source readback confirmed four letters and formatter. Commit cd509d54acceab2a66692161bd33ecfbc704fc83. Editor limitation: original phrase boundaries may shift; live browser and audio acceptance remain outstanding.
+
+
+### LP3 R35 — CARE word headings and editing cleanup
+Full Composition/Augmentation/Recording/Editing headings with existing large initials and smaller suffixes. Hide backing title, comparison controls/status and duplicate edit BV; retain recording BV and underlying compatibility handlers. Remove Listen to your mix heading. Restore existing experimental pitch correction toggle (not a new algorithm). App commit 2f323d7ad5e3fd3d8f0a5c9232e3a8faf9390dca. Exact source readback passed; 86 unique IDs and all literal el references resolve. Review challenge: CSS may crowd narrow panels or override hidden display; actual pitch quality, browser layout, deployment and audio acceptance not verified. No full acceptance claimed.
