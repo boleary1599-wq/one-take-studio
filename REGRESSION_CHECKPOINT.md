@@ -351,3 +351,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R11: nine manually transcribed public-domain excerpt entries added to cut-up pool alongside 1599/GRR; poetry, traditional ballad and prose. Commit f3221d6f3ed66e9fd00e8da43e74a3ec9da41f75. Syntax, keyword retrieval and exact readback true. Independent challenge: small seed collection, transcriptions not independently source-checked, not a full corpus; no live browser verification. R12 selectors and larger sourced corpus remain outstanding.
+
+
+15 December LP R12: independent own archive/public excerpt checkboxes and numbered line locking on regeneration; existing fragment modes retained. Commit 9ecc438762d4202b6ac256df832fd6f9ba38cb4e. Four line-preservation tests and inline syntax passed; exact readback true. Independent challenge: no corpus expansion this round; source display tracks new fragments only, not retained lines; numbered locking is not click-to-lock; live UI unverified. R12 partial acceptance.
