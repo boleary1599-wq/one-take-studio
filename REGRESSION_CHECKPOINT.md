@@ -422,3 +422,7 @@ Full-width CARE desk, outer frame removed, desktop column weights 1.4:1:0.7:1, m
 
 ### LP3 R2 — 2026-12-15
 Removed Suno-specific import control and handlers; ordinary upload retained. Removed playback-following lyric display and auto-scroll listeners; editable lyrics expanded from 12 to 20 rows. Hidden original guide retained for compatibility. Inline JavaScript syntax and committed source readback passed. Commit 0c821d7976f4fa28d4294311082d12a55d76bcb4. Live browser not tested. R3 next.
+
+
+### LP3 R3 — 2026-12-15
+Removed Add effects, Find vocal phrases and Tighten timing controls and handlers. Existing automatic phrase analysis retained; timing correction enabled as baseline including original mix classification. Vocal character remains in More options. Syntax and source readback passed; actual timing quality and browser recording not tested. Commit 61158c3da2e52d3cf275fab17fa9314ef61387d3. R4 next.
