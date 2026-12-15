@@ -375,3 +375,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R12 return: per-line source attribution retained for unchanged locked lines; edited/unknown lines explicitly labelled; new fragments mapped to physical lines including multiline verses. Commit ec01a280706bde976f1ccea1fbf78dce1167063e. Synthetic retained/edited provenance test, syntax and exact readback true. Independent challenge: provenance is session-only, undo/reload and moved lines not fully tracked, live browser unverified. Technical locking/provenance objective improved, full acceptance pending.
+
+
+15 December LP R16 return: automatic mix after lead/overdub capture and recovery without saved mix; existing edits rebuild; removed autoplay from mix builder, hidden manual retry except failure. Commit 75ea644fd6fe1836b3c118d75438ea3de5f850b6. Five replacement anchors verified (counts 1,1,1,2,1), syntax and exact readback true. Independent challenge: browser timing, disabled-button state and actual audio playback not verified. Source-level pass only.
