@@ -372,3 +372,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R11.4: retrieved actual GITenberg text files, extracted 2587 paragraph/stanza fragments between Gutenberg markers, embedded in external pool permanently. Commit 427a56b0c7431446fd952067f3b30393208e03c3. Syntax and exact readback true. Source repository names retained in entries; source URL uses fetched blob SHA rather than commit and may not resolve. Some editions unavailable; prose-heavy pool, no live browser verification. Existing 25 excerpts retained.
+
+
+15 December LP R12 return: per-line source attribution retained for unchanged locked lines; edited/unknown lines explicitly labelled; new fragments mapped to physical lines including multiline verses. Commit ec01a280706bde976f1ccea1fbf78dce1167063e. Synthetic retained/edited provenance test, syntax and exact readback true. Independent challenge: provenance is session-only, undo/reload and moved lines not fully tracked, live browser unverified. Technical locking/provenance objective improved, full acceptance pending.
