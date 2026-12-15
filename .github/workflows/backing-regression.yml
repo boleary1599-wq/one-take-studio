@@ -17,7 +17,7 @@ jobs:
           node <<'JS'
           const fs=require('fs'),vm=require('vm'),assert=require('assert');
           const s=fs.readFileSync('index.html','utf8');
-          const a=s.indexOf('function durationSections('),tail='return {tempo,root,prog,samples,right,rate,style:style.name,sections,bars};}',b=s.indexOf(tail,a);
+          const a=s.indexOf('function durationSections('),tail='return {tempo,root,prog,samples,right,rate,style:style.name,sections,bars,ensemble};}',b=s.indexOf(tail,a);
           assert(a>=0&&b>a);
           const ctx=vm.createContext({});
           vm.runInContext(s.slice(a,b+tail.length),ctx);
@@ -31,4 +31,5 @@ jobs:
             for(const [name,bars] of x.sections){const start=Math.round(bar*240/x.tempo*x.rate);bar+=bars;const end=Math.min(x.samples.length,Math.round(bar*240/x.tempo*x.rate));let e=0;for(let i=start;i<end;i++)e+=x.samples[i]**2;sections.push({name,rms:Math.sqrt(e/(end-start))});}
             console.log(JSON.stringify({style:x.style,peak,rms:Math.sqrt(energy/(2*x.samples.length)),sections}));
           }
+          for(const feel of ['slow','medium','fast']){const x=ctx.synthBacking(1599,3,1,feel);assert(Number.isFinite(x.tempo)&&x.tempo>0);assert(Math.abs(x.samples.length/x.rate-x.bars*240/x.tempo)<0.001);console.log(JSON.stringify({feel,tempo:x.tempo}));}
           JS
