@@ -381,3 +381,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R17: single visible Generate Lyrics button, mixed cut-up default, whole-song dropdown routes to existing archive lookup, Enter uses same routing, pending AI button hidden. Commit 89459cd93a2c54794e21ed766d84df928bd9c307. Executed mocked handler routing test (cut,whole), syntax and exact readback true. Independent challenge: whole-song mode retains private archive lookup only; live browser visibility and deployment unverified. R18 next.
+
+
+15 December LP R18: added sentence fragments, explicit stanza/verse label, mixed mode now samples all four fragment types. Whole song remains R17 archive route. Commit 7220a2d9eb223a21c9e4cc949703be74747a8f35. Five actual cutUp fixture modes passed, line provenance counts and sentence/stanza boundaries checked; syntax and exact readback true. Independent challenge: punctuation heuristic may split abbreviations or mishandle dialogue; stanza mode uses blank-line paragraphs in prose. Live browser unverified.
