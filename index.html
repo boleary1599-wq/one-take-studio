@@ -119,6 +119,11 @@ footer{border-top:4px double #777166;letter-spacing:.08em;font-family:monospace}
 .compose-strip{background-position:left 52%}.augment-strip{background-position:center 52%}.record-strip{background-position:right 52%}
 .studio-desk>.panel .label{letter-spacing:.15em}
 @media(max-width:800px){.studio-marquee{min-height:80px}.studio-desk{padding:8px!important;background-size:auto 100%!important}.hardware-strip{height:12px}}
+
+/* R23: continuous vertical CARE workspace at every viewport */
+.grid.studio-desk{grid-template-columns:minmax(0,1fr);align-items:start}
+.grid.studio-desk>.panel{grid-column:1/-1;border-right:0;border-top:0;border-bottom:4px solid #181916;overflow:visible}
+.grid.studio-desk>.panel>.label{font-size:clamp(21px,2.5vw,27px)}
 </style></head>
 <body>
 <main>
