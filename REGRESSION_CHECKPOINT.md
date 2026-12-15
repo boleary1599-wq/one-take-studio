@@ -426,3 +426,7 @@ Removed Suno-specific import control and handlers; ordinary upload retained. Rem
 
 ### LP3 R3 — 2026-12-15
 Removed Add effects, Find vocal phrases and Tighten timing controls and handlers. Existing automatic phrase analysis retained; timing correction enabled as baseline including original mix classification. Vocal character remains in More options. Syntax and source readback passed; actual timing quality and browser recording not tested. Commit 61158c3da2e52d3cf275fab17fa9314ef61387d3. R4 next.
+
+
+### LP3 R4 — 2026-12-15
+Prominent mix status with busy/ready/failed styling, large play/pause, MP3 folder/download and WAV download above effects. WAV uses selected mix blob and lyric-derived title. Syntax and source readback passed; actual browser playback/export not tested. Commit 7f5780d7368295b66be1f0aabf8e8a0428f81614. R5 instrumentation next.
