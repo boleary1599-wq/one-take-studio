@@ -460,7 +460,7 @@ function cutUp(songs,query='',size='mixed',random=Math.random){
  if(!pool.length)return null;
  const used=new Set(),sources=new Set(),lines=[],lineSources=[];
  const pick=a=>a[Math.floor(random()*a.length)];
- for(let i=0;i<16;i++){let fragment='',song;for(let tries=0;tries<40;tries++){
+ for(let i=0;i<32;i++){let fragment='',song;for(let tries=0;tries<40;tries++){
  song=pick(pool);let mode=size==='mixed'?pick(['phrase','medium','verse']):size;if(mode==='medium')mode=pick(['line','sentence','stanza']);
  const raw=song.body.trim(), rows=raw.split(/\n/).filter(x=>x.trim()), blocks=raw.split(/\n\s*\n/).filter(x=>x.trim());
  const sentences=raw.replace(/\s+/g,' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[raw];
