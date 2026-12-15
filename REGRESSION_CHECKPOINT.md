@@ -348,3 +348,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R6 return: adaptive whole-take low-percentile noise floor raises gate threshold within bounded limits, preserving existing lookahead and original audio. Commit 4db49c73ba93ef2519ce1ab87072b5da1f16b2b5. Six synthetic threshold/envelope assertions passed, including opening noise suppression and both voiced regions retained; inline syntax and exact readback true. Independent challenge: gate cannot remove noise simultaneous with singing, quiet syllables may be attenuated; actual first-line recording, audible results and live deployment unverified. Technical candidate, not confirmed resolution.
+
+
+15 December LP R11: nine manually transcribed public-domain excerpt entries added to cut-up pool alongside 1599/GRR; poetry, traditional ballad and prose. Commit f3221d6f3ed66e9fd00e8da43e74a3ec9da41f75. Syntax, keyword retrieval and exact readback true. Independent challenge: small seed collection, transcriptions not independently source-checked, not a full corpus; no live browser verification. R12 selectors and larger sourced corpus remain outstanding.
