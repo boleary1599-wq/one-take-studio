@@ -366,3 +366,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R11 return: expanded external excerpt bank from 9 to 25 entries, adding 16 manually transcribed poetry, ballad and prose excerpts. Commit e226399ffddf079b9187c27969bfec0443e47075. Syntax, targeted keyword retrieval and exact readback true. Independent challenge: no independent edition/source verification; still excerpt bank rather than full imported corpora. Live deployment unverified. Full R11 corpus acceptance outstanding.
+
+
+15 December LP R11.3: implemented multi-file TXT corpus importer, Gutenberg marker stripping, paragraph fragments and source filenames; imported material joins external corpus for session. Commit fc203ce4b599250c4e392adb078561c22e6e1d82. Synthetic 300-paragraph import passed; syntax and exact readback true. No genuine external bulk corpus fetched or installed; existing 25 excerpts unchanged. Import is session-only, 5 MB/file, live browser unverified. R11 full acceptance outstanding.
