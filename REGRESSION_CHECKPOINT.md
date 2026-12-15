@@ -393,3 +393,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R20: eight seed-selected phrase structures with different lengths, rhythms and contours, six chord voicing approaches, sparse verse lead fills and chorus rest bars. Replaces previous repetitive lead blocks; drum code untouched. Commit 48506fb932c6e32c9f433c8b9b4cd38e9c3ef81d. Eight distinct phrase signatures, vocal-space checks, eight finite unclipped one-minute stereo renders, syntax and exact readback true. Independent challenge: still rule-based motifs and existing harmonic progressions, not proof of musical originality; live browser and listening acceptance outstanding for R16–20. Existing recorded songs unaffected by generation changes.
+
+
+15 December LP R23: CEO supersedes prior horizontal CARE layout; all four functional panels stacked in one column at every viewport. Commit 706f698e199cc7fa42035752225f2cb08f2131d6. Exact source readback true; scripts unchanged and functional section order preserved. Independent challenge: actual browser visual layout and scroll responsiveness during mix construction not verified; R21/R22 remain outstanding. R23 source implementation only.
