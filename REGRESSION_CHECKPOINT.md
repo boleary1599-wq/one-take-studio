@@ -378,3 +378,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R16 return: automatic mix after lead/overdub capture and recovery without saved mix; existing edits rebuild; removed autoplay from mix builder, hidden manual retry except failure. Commit 75ea644fd6fe1836b3c118d75438ea3de5f850b6. Five replacement anchors verified (counts 1,1,1,2,1), syntax and exact readback true. Independent challenge: browser timing, disabled-button state and actual audio playback not verified. Source-level pass only.
+
+
+15 December LP R17: single visible Generate Lyrics button, mixed cut-up default, whole-song dropdown routes to existing archive lookup, Enter uses same routing, pending AI button hidden. Commit 89459cd93a2c54794e21ed766d84df928bd9c307. Executed mocked handler routing test (cut,whole), syntax and exact readback true. Independent challenge: whole-song mode retains private archive lookup only; live browser visibility and deployment unverified. R18 next.
