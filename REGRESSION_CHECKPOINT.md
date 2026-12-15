@@ -446,3 +446,7 @@ Added Country, Folk, Jazz lounge, Psychedelic, Experimental and Funk profiles (1
 
 ### LP3 R8 — 2026-12-15
 Five seed-selected interaction modes: chorus answers, lead/chord exchanges, lead/pad alternation, break dialogues, glass/reed overlays. Verse space retained; drum code unchanged. Ten short stereo renders covering five modes twice finite/nonzero/unclipped, peaks .289–.486; syntax and readback passed. Branch-specific audibility and musical quality not verified. Commit d7b991455ad4de4a33160a363d15b4d5a1fe3f78. R9 next.
+
+
+### LP3 R9 — 2026-12-15
+Five alternate song forms alongside existing style defaults; four dynamic arcs, instrumental gain changes, selective verse bass/chord dropout, sustained break textures and optional instrumental figures. Drum synthesis unchanged. Twelve short stereo renders covered all six form selections and four arcs; finite/nonzero/unclipped, positive section lengths, peaks .335–.563. Syntax/readback passed. Full-length, live recording/export and listening remain unverified. Commit c71188d816714b0f43a43b461cea802e94c78cd4. R10 next.
