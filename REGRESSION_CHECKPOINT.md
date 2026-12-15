@@ -414,3 +414,7 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 15 December R25: three additional ensembles (glass/reed/drone), three evolving electronic oscillator modes, no new UI. Six short stereo renders [{"seed":9,"ensemble":["glass","reed","drone","bass"],"peak":0.41755202412605286,"finite":true},{"seed":10,"ensemble":["reed","organ","glass","bass"],"peak":0.42950794100761414,"finite":true},{"seed":11,"ensemble":["electronic","glass","drone","bass"],"peak":0.42032185196876526,"finite":true},{"seed":21,"ensemble":["glass","reed","drone","bass"],"peak":0.435671329498291,"finite":true},{"seed":23,"ensemble":["electronic","glass","drone","bass"],"peak":0.3463338613510132,"finite":true},{"seed":7,"ensemble":["electronic","mallet","flute","bass"],"peak":0.5021108984947205,"finite":true}]; syntax passed, exact readback true; commit 2b56b27995ab15745be030855c74895b6f12b709. No listening test; subjective invention unverified; changing ensemble selection changes seed-to-palette mapping.
 
 15 December R30 repeat source regression: {"syntax":true,"R21":true,"R22":true,"R23":true,"R24":true,"R25":true,"R26":false,"R27":true,"R28":true,"recovery":true}. R26 absent as expected after failed harness; R29 live end-to-end not run. No live acceptance or listening claim.
+
+
+### LP3 R1 — 2026-12-15
+Full-width CARE desk, outer frame removed, desktop column weights 1.4:1:0.7:1, mobile single column. CSS-only commit 56428aa57a1b29f2954db786d6f64d19d5f85077. Source readback verified; browser layout and deployment not verified. R2 next.
