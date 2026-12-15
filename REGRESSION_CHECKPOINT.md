@@ -390,3 +390,6 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R19: replaced shared tone oscillator branches with instrument-specific synthesis and nine seed-selected ensembles; occasional Casio voice only, no-lead ensemble, Chamber pop replaces Casio style label, drum synthesis/groove values preserved. Commit b83a680bc32d266ed0817bead9488b72e3e354e7. Nine one-minute stereo renders covered nine ensembles, finite and unclipped; syntax and exact readback true. Independent challenge: instruments remain synthesized approximations, not recorded samples; audible quality/diversity and live deployment not verified. R20 next.
+
+
+15 December LP R20: eight seed-selected phrase structures with different lengths, rhythms and contours, six chord voicing approaches, sparse verse lead fills and chorus rest bars. Replaces previous repetitive lead blocks; drum code untouched. Commit 48506fb932c6e32c9f433c8b9b4cd38e9c3ef81d. Eight distinct phrase signatures, vocal-space checks, eight finite unclipped one-minute stereo renders, syntax and exact readback true. Independent challenge: still rule-based motifs and existing harmonic progressions, not proof of musical originality; live browser and listening acceptance outstanding for R16–20. Existing recorded songs unaffected by generation changes.
