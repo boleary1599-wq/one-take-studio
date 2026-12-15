@@ -454,3 +454,16 @@ Five alternate song forms alongside existing style defaults; four dynamic arcs, 
 
 ### LP3 R10 — 2026-12-15
 Full-length render regression: 20/20 across all 13 styles, 60–182 seconds, finite nonzero stereo samples, positive section lengths, no clipping (peaks .329–.609). Syntax passed; five mix controls unique; three removed controls absent; random style range includes new styles. WAV PCM byte fixture with Blob shim PASS. Browser microphone capture, live mix, playback, MP3 encode/download, recovery and listening not executed; browser connector read-only. Earlier R26 remains unresolved. LP3 generation gate passed; full acceptance pending user smoke test. Source blob 05eb681e5723ba7ac6a938b6775bf4768aca9922.
+
+
+
+### LP3 R31 — 2026-12-15 — consolidated lyric and simplified controls
+Combined the complete 1599/GRR archive, bundled public-domain excerpts, the 2,587-fragment Gutenberg-derived corpus and any session-imported rights-cleared text into one cut-up pool. Removed separate own/public switches and line-lock controls from the visible interface; retained source attribution and fragment-size selection. The lyric box is now labelled GRR + public-domain lyrics.
+
+Replaced the visible BPM number with Fast / Medium / Slow. Generated backing tempo is scaled by 0.82 / 1.00 / 1.18 respectively, and the generated track's actual tempo still drives the count-in. Imported backing uses approximate preset count-ins (85 / 110 / 140 BPM); this is necessarily approximate without beat detection.
+
+Removed visible pitch-analysis and experimental pitch-correction controls, plus explanatory microcopy from the main panels. Kept internal compatibility bindings hidden, retained working backing-vocal, reverb, vocal-level and restore controls, and moved operating guidance into a Notes section at the bottom.
+
+App source commit 275ebdb5687d16d7ddeb66271912e90d6a0eb820; hidden-binding compatibility correction commit 875cfe59d4c817e855ff2d228428b47e4a709a26. Regression workflow updated to match the current synthBacking return shape and test all three tempo presets, commit 239cda325e9fe0307d05799c52ec5eb8bdc0da7a. Final app source and required hidden element IDs verified by exact GitHub readback.
+
+Independent editor challenge: imported-track tempo is only a user-selected approximation; no automatic beat detection. The 1599 archive and bundled public-domain corpus are mixed for generation, but individual source attribution remains available. Browser visual/interaction, real microphone, backing-vocal capture, mix playback, MP3/WAV export, IndexedDB recovery and live deployment are not yet user-acceptance tested. Do not mark full acceptance passed until the 10-round functional battery and live smoke test are completed.
