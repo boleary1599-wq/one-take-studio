@@ -434,3 +434,7 @@ Prominent mix status with busy/ready/failed styling, large play/pause, MP3 folde
 
 ### LP3 R5 — 2026-12-15
 Nine new procedural instrument voices: electric piano, acoustic guitar, steel-like guitar, trumpet, clarinet, cello, upright bass, harpsichord, vibes. Eight additional ensembles (20 total). Drum code unchanged. Eight short stereo renders covering new ensembles finite/nonzero/unclipped, peaks .296–.488. Syntax and source readback passed. No samples integrated; timbral realism and listening not verified. Commit 9885b101c2a19cb7d7cd9438245f08c0df7adf79. R6 next.
+
+
+### LP3 R6 — 2026-12-15
+Added Country, Folk, Jazz lounge, Psychedelic, Experimental and Funk profiles (13 styles total), with distinct tempo, bass/chord patterns, genre ensemble pools and drum patterns; existing drum synthesis retained. Existing style selector extended, Surprise me remains default. Six short stereo renders finite/nonzero/unclipped, peaks .317–.360; syntax/readback passed. Genre authenticity, full-length and listening not verified; shared harmonic/form engine remains. Commit f848ca6f56c3418f288e43adc454d2b82d0df98f. R7 next.
