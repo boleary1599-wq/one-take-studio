@@ -430,3 +430,7 @@ Removed Add effects, Find vocal phrases and Tighten timing controls and handlers
 
 ### LP3 R4 — 2026-12-15
 Prominent mix status with busy/ready/failed styling, large play/pause, MP3 folder/download and WAV download above effects. WAV uses selected mix blob and lyric-derived title. Syntax and source readback passed; actual browser playback/export not tested. Commit 7f5780d7368295b66be1f0aabf8e8a0428f81614. R5 instrumentation next.
+
+
+### LP3 R5 — 2026-12-15
+Nine new procedural instrument voices: electric piano, acoustic guitar, steel-like guitar, trumpet, clarinet, cello, upright bass, harpsichord, vibes. Eight additional ensembles (20 total). Drum code unchanged. Eight short stereo renders covering new ensembles finite/nonzero/unclipped, peaks .296–.488. Syntax and source readback passed. No samples integrated; timbral realism and listening not verified. Commit 9885b101c2a19cb7d7cd9438245f08c0df7adf79. R6 next.
