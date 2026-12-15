@@ -450,3 +450,7 @@ Five seed-selected interaction modes: chorus answers, lead/chord exchanges, lead
 
 ### LP3 R9 — 2026-12-15
 Five alternate song forms alongside existing style defaults; four dynamic arcs, instrumental gain changes, selective verse bass/chord dropout, sustained break textures and optional instrumental figures. Drum synthesis unchanged. Twelve short stereo renders covered all six form selections and four arcs; finite/nonzero/unclipped, positive section lengths, peaks .335–.563. Syntax/readback passed. Full-length, live recording/export and listening remain unverified. Commit c71188d816714b0f43a43b461cea802e94c78cd4. R10 next.
+
+
+### LP3 R10 — 2026-12-15
+Full-length render regression: 20/20 across all 13 styles, 60–182 seconds, finite nonzero stereo samples, positive section lengths, no clipping (peaks .329–.609). Syntax passed; five mix controls unique; three removed controls absent; random style range includes new styles. WAV PCM byte fixture with Blob shim PASS. Browser microphone capture, live mix, playback, MP3 encode/download, recovery and listening not executed; browser connector read-only. Earlier R26 remains unresolved. LP3 generation gate passed; full acceptance pending user smoke test. Source blob 05eb681e5723ba7ac6a938b6775bf4768aca9922.
