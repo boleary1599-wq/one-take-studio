@@ -438,3 +438,7 @@ Nine new procedural instrument voices: electric piano, acoustic guitar, steel-li
 
 ### LP3 R6 — 2026-12-15
 Added Country, Folk, Jazz lounge, Psychedelic, Experimental and Funk profiles (13 styles total), with distinct tempo, bass/chord patterns, genre ensemble pools and drum patterns; existing drum synthesis retained. Existing style selector extended, Surprise me remains default. Six short stereo renders finite/nonzero/unclipped, peaks .317–.360; syntax/readback passed. Genre authenticity, full-length and listening not verified; shared harmonic/form engine remains. Commit f848ca6f56c3418f288e43adc454d2b82d0df98f. R7 next.
+
+
+### LP3 R7 — 2026-12-15
+16 harmonic plans (up from 8), variable-length 4/5/6/8/12 chord cycles, chromatic roots, 12 voicing modes and 12 melodic motifs, with sparse verse and chorus rests retained. Fixed progression indexing for variable lengths. 16 short stereo renders across 13 styles finite/nonzero/unclipped, peaks .295–.552; syntax/readback passed. Harmonic taste, full-length behavior and listening not verified. Commit a722e205a3d4dab07a3ca4ff63a1fe3b6ef477c5. R8 next.
