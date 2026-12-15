@@ -396,3 +396,5 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 
 15 December LP R23: CEO supersedes prior horizontal CARE layout; all four functional panels stacked in one column at every viewport. Commit 706f698e199cc7fa42035752225f2cb08f2131d6. Exact source readback true; scripts unchanged and functional section order preserved. Independent challenge: actual browser visual layout and scroll responsiveness during mix construction not verified; R21/R22 remain outstanding. R23 source implementation only.
+
+15 December R23 correction: CEO explicitly wants horizontal, not vertical. Four CARE bays side by side above 900px; narrow screens retain stacking. Commit 1579d5e72acb6b3cd773630f5b693892f86118ca; exact source readback true. Scripts unchanged. Independent challenge: narrow desktop columns may crowd controls; live visual test pending. Supersedes prior R23 layout.
