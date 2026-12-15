@@ -122,6 +122,13 @@ footer{border-top:4px double #777166;letter-spacing:.08em;font-family:monospace}
 
 /* R23 corrected: four horizontal CARE bays on desktop, stacked on narrow screens */
 @media(min-width:901px){.grid.studio-desk{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.studio-desk>.panel:nth-child(4){grid-column:auto;border-top:0}.grid.studio-desk>.panel:nth-child(5){grid-column:1/-1}}
+
+/* LP3 R1: full-width desk, composition priority */
+main{width:100%;max-width:none;border:0;box-shadow:none;margin:0;padding-inline:0}
+.grid.studio-desk{border:0;outline:0;box-shadow:none;border-radius:0!important;padding:0!important;gap:4px!important}
+.studio-marquee{border:0!important;border-radius:0!important}
+@media(min-width:901px){.grid.studio-desk{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr)}}
+@media(max-width:900px){.grid.studio-desk{grid-template-columns:minmax(0,1fr)}.grid.studio-desk>.panel{grid-column:1/-1}}
 </style></head>
 <body>
 <main>
