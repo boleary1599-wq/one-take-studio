@@ -418,3 +418,7 @@ R7 follow-up: executed seven one-minute stereo renders, seeds 1599–1605, all f
 
 ### LP3 R1 — 2026-12-15
 Full-width CARE desk, outer frame removed, desktop column weights 1.4:1:0.7:1, mobile single column. CSS-only commit 56428aa57a1b29f2954db786d6f64d19d5f85077. Source readback verified; browser layout and deployment not verified. R2 next.
+
+
+### LP3 R2 — 2026-12-15
+Removed Suno-specific import control and handlers; ordinary upload retained. Removed playback-following lyric display and auto-scroll listeners; editable lyrics expanded from 12 to 20 rows. Hidden original guide retained for compatibility. Inline JavaScript syntax and committed source readback passed. Commit 0c821d7976f4fa28d4294311082d12a55d76bcb4. Live browser not tested. R3 next.
