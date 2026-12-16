@@ -262,6 +262,15 @@ const bassSteps=variant===0?[0,1.5,2.5,3.25]:variant===1?[0,.75,2,3]:[0,1,1.75,3
 for(let j=0;j<bassSteps.length;j++){const k=bassSteps[j];if(finalBar&&j>0)break;tone(start+k*beat,beat*.36,hz(base-12+riff[(bar*4+j)%7]),.11,2,'bass','bass');}
 if(!finalBar&&!(section==='break'&&localBar<2)&&bar%8!==7)for(let k=0;k<8;k++){const step=bar*8+k;if([0,3,5].includes((step+variant)%7)){const note=riff[Math.floor(step/2)%7];tone(start+k*.5*beat,beat*.19,hz(base+12+note),.067,3,'chord','guitar');if(section==='chorus'&&k%2===0)tone(start+k*.5*beat,beat*.16,hz(base+12+note+(bar%3===0?6:7)),.026,3,'chord','guitar');}}
 if(!finalBar&&bar%6>=3&&section!=='intro')tone(start+beat*1.25,beat*1.1,hz(base+19+riff[bar%7]),.028,1,'lead',variant===1?'reed':'organ');
+}else if(style.name==='Experimental'){
+const palette=['glass','reed','harpsichord','electronic','cello','mallet'],mode=(seed>>>0)%3,notes=[[0,1,6,9,11],[0,2,7,8,13],[0,3,5,11,14]][mode],base=root+([0,6,0,1][Math.floor(bar/7)%4]);
+if(finalBar){tone(start,beat*3.5,hz(root),.07,0,'bass','drone');}
+else{
+if(bar%7!==4)tone(start+beat*(bar%3)*.5,beat*2.2,hz(base-12),.075,0,'bass','drone');
+for(let k=0;k<8;k++){const step=bar*8+k;if((step+mode)%5===0&&bar%9!==7){const note=notes[Math.floor(step/5)%5];tone(start+k*.5*beat,beat*(.18+.17*(step%3)),hz(base+12+note),.048,1,'chord',palette[(Math.floor(step/5)+mode)%6]);}}
+if(bar%11>=3&&bar%11<=7){tone(start+beat*.25,beat*3.2,hz(base+notes[bar%5]),.035,0,'pad','cello');tone(start+beat*1.75,beat*1.8,hz(base+24+notes[(bar+2)%5]),.022,0,'lead','glass');}
+if(bar%8===5)for(let k=0;k<3;k++)tone(start+beat*(2+k*.37),beat*.23,hz(base+24+notes[(bar+k)%5]),.027,0,'lead','electronic');
+}
 }else{if((section!=='break'||localBar>=2)&&!(arc===1&&section==='verse'&&localBar===0))for(const k of (finalBar?[0]:section==='intro'&&localBar<2?[]:section==='verse'?(pool?style.bass:[0,2]):section==='chorus'?style.bass:section==='break'?[0]:style.bass))tone(start+k*beat,beat*(style.name==='Garage'?.38:style.name==='Jazz lounge'?.82:style.name==='Funk'?.32:.65),hz(chord-12+(k>=3?7:0)),.10,style.wave,'bass');if(section!=='break'&&!(arc===2&&section==='verse'&&localBar%4===0))for(const k of (finalBar?[0]:section==='verse'?(pool?style.chord:[0,2.5]):style.chord))for(const interval of chordVoicing(seed,degree,section,localBar))tone(start+k*beat,beat*Math.min(4-k,finalBar?3.8:section==='verse'?1.5:style.name==='Slow electronic'?3.8:style.name==='Dub'?.22:style.name==='Funk'?.25:style.name==='Folk'?1.2:.8),hz(chord+12+interval+(section==='chorus'&&interval===0?12:0)),section==='chorus'?.045:section==='verse'?.026:.04,style.wave,'chord');
 const phrase=compositionPhrase(seed,section,localBar,degree),interaction=(seed>>>8)%5;
 if(!finalBar){for(const [j,[k,note,length,level]] of phrase.entries()){const swap=interaction===1&&((localBar+j)%2===1),answer=interaction===2&&j%2===1;const role=swap?'chord':answer?'pad':'lead';tone(start+k*beat,beat*Math.min(4-k,length),hz(chord+note),level,style.wave,role);}
