@@ -589,3 +589,7 @@ App commit 61ab5b7b5651bd24cd3134a0c37e9ae256eab054 exact readback and JS syntax
 
 ### R9 — stereo space
 App commit eadcb87c59058f5488e709d5c68fe9a68f0cb01f exact readback and inline JS syntax verified. Added genre-specific filtered cross-feedback stereo delay, beat-relative Dub/Psychedelic, short Garage/Funk, subtle Folk, Experimental bypass. 15 stereo impulse tests passed finite, unclipped, nonzero tails for enabled profiles. Editor challenge: this is delay-based ambience, not true room/plate/spring convolution; whole-mix wet routing can blur bass and drums, no listening or full-track regression yet. R10 full renders/deployment pending.
+
+
+### Sound Engine R10 — full-track regression initial gate
+Executed actual current synthBacking for all 15 genres, seed 1599, two minutes, medium, procedural. 14/15 passed finite, peak >.01 and <1, interior one-second RMS >.0001. All 15 finite/unclipped, durations 120–121.60s, peaks .2596–.4679. Experimental failed interior silence (minimum RMS zero); investigate whether intended arrangement or regression. No full browser recording/export or listening test. CEO budget mandatory zero incremental expenditure; no paid APIs, credits, plugins, hosting or sample libraries. E1–E10 proposed open-source upgrade subject to licence and zero-cost gates.
