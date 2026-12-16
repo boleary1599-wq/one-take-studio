@@ -508,3 +508,6 @@ R2 paired comparison 49730465031 passed. R3 initial comparison 49730845910 faile
 
 ### Augmentation R4 — 2026-12-16
 R3 revised comparison 49739874033 passed; technical acceptance only. R4 Dub dedicated branch 056f5db9d89d008047b209842fc242592039d821 exact source readback verified: three bass rhythmic variants, offbeat guitar triads, decaying staggered guitar/organ echoes, chorus organ and break dropouts. Drum/UI unchanged. Five paired comparisons submitted. Editor challenge: echoes are retriggered notes, not true delay processing; no listening or reference research verified. Runtime pending.
+
+### Physical modelling prototype / future generative studio
+CEO requested a disabled MAX/MSP Generative Studio — Coming Soon button at page bottom; future separate generative music laboratory, no link or integration. App 8776420291c3551f3b48c4f5e080b621c97f4ecc exact readback verified. Prototype deterministic Karplus–Strong-style feedback string for guitar, acoustic, bass and upright voices; damping and simple body smoothing. Existing oscillator voices retained for other instruments. Editor challenge: fractional delay implementation and pitch, decay, loudness and musical realism require dedicated tests; global voice substitution may change previously accepted genres. Regression pending. Not an acceptance pass.
