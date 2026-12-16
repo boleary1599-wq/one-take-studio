@@ -585,3 +585,7 @@ App commit 17faa2a4289756629b7d077767d59dda5d58f36d exact readback verified; inl
 
 ### R8 — soft saturation
 App commit 61ab5b7b5651bd24cd3134a0c37e9ae256eab054 exact readback and JS syntax verified. Added 15 genre-dependent parallel tanh saturation profiles before EQ; Garage strongest, Folk minimal, Experimental bypass. 45 isolated one-second sine tests at three amplitudes passed finite and no peak increase. Editor challenge: this is mix-bus soft saturation, not actual amplifier/cabinet modelling; harmonic response and full-track listening not yet tested. No musical acceptance. LP3 CEO title Escape from Casio Valley; actual track list not verified. R9 space next.
+
+
+### R9 — stereo space
+App commit eadcb87c59058f5488e709d5c68fe9a68f0cb01f exact readback and inline JS syntax verified. Added genre-specific filtered cross-feedback stereo delay, beat-relative Dub/Psychedelic, short Garage/Funk, subtle Folk, Experimental bypass. 15 stereo impulse tests passed finite, unclipped, nonzero tails for enabled profiles. Editor challenge: this is delay-based ambience, not true room/plate/spring convolution; whole-mix wet routing can blur bass and drums, no listening or full-track regression yet. R10 full renders/deployment pending.
