@@ -1,0 +1,26 @@
+name: Dub comparative audio
+on:
+  push:
+    paths:
+      - .github/workflows/dub-comparison.yml
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          git show 056f5db9d89d008047b209842fc242592039d821^:index.html > baseline.html
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
+          function engine(file){const s=fs.readFileSync(file,'utf8'),a=s.indexOf('function durationSections('),tail='return {tempo,root,prog,samples,right,rate,style:style.name,sections,bars,ensemble};}',b=s.indexOf(tail,a);assert(a>=0&&b>a);const c=vm.createContext({});vm.runInContext(s.slice(a,b+tail.length),c);return c;}
+          const old=engine('baseline.html'),next=engine('index.html'),hashes=new Set();
+          function stats(x){let peak=0,e=0;const windows=[];for(let start=0;start<x.samples.length;start+=x.rate){let w=0,end=Math.min(start+x.rate,x.samples.length);for(let i=start;i<end;i++){for(const v of [x.samples[i],x.right[i]]){assert(Number.isFinite(v));peak=Math.max(peak,Math.abs(v));w+=v*v;}}e+=w;windows.push(Math.sqrt(w/(2*(end-start))));}assert(peak<1&&peak>.01);assert(Math.abs(x.samples.length/x.rate-x.bars*240/x.tempo)<.001);assert(x.samples.length/x.rate>=55);assert(windows.slice(1,-1).every(v=>v>.0001));return {seconds:x.samples.length/x.rate,peak,rms:Math.sqrt(e/(2*x.samples.length)),minInteriorRms:Math.min(...windows.slice(1,-1)),windowRms:windows.map(v=>+v.toFixed(4))};}
+          for(const seed of [1599,1600,1601,1602,1603]){const a=old.synthBacking(seed,1,2),b=next.synthBacking(seed,1,2);const before=stats(a),after=stats(b);assert.equal(a.samples.length,b.samples.length);let diff=0;for(let i=0;i<a.samples.length;i++)diff+=(a.samples[i]-b.samples[i])**2;const differenceRms=Math.sqrt(diff/a.samples.length);assert(differenceRms>.001);hashes.add(crypto.createHash('sha256').update(Buffer.from(b.samples.buffer)).digest('hex'));console.log(JSON.stringify({seed,before,after,differenceRms}));}
+          assert.equal(hashes.size,5);
+          JS
