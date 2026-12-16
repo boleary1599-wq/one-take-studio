@@ -536,3 +536,5 @@ R7 technical acceptance: comparative run 49801994066, standard regression 498019
 
 ### R8 experimental psychedelia
 App 6bc17c498daf1d2f647a4c8e8f0c6ec43512e228 exact source readback verified. Dedicated Psychedelic arrangement with chromatic motifs, bass anchor, reverse-envelope glass, modulated drone and tape-like phase wobble oscillator (three new procedural voices), displaced fragments and sustained final cadence. Five paired renders submitted, strict gates unchanged. Editor challenge: reverse envelope is not reversed audio; tape wobble is phase modulation not tape simulation; new voices lack isolated timbre tests, reference research and listening remain outstanding. Runtime pending.
+
+R8 technical acceptance: comparative run 49804564292, standard regression 49804549719 and deployment 49804578439 independently verified successful. Five paired renders passed; isolated voice tests, reference research and listening remain outstanding.
