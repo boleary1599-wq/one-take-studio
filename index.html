@@ -233,6 +233,9 @@ case 'flute':attack=.045;x=.83*Math.sin(p+v)+.12*Math.sin(2*p)+.05*Math.sin(3*p)
 case 'brass':attack=.035;x=Math.tanh((.6+Math.min(1,t*12))*(.7*Math.sin(p+v)+.38*Math.sin(2*p)+.23*Math.sin(3*p)+.12*Math.sin(4*p)+.09*Math.sin(5*p)));break;
 case 'mallet':x=(.8*Math.sin(p)+.23*Math.sin(p*3.99)*Math.exp(-t*9)+.12*Math.sin(p*9.02)*Math.exp(-t*20))*Math.exp(-t*5);break;
 case 'electronic':{attack=.025;const motion=.5+.5*Math.sin(2*Math.PI*(.7+voiceColor)*t+start*.31);const mode=(seed>>>4)%3;x=mode===0?.55*Math.sin(p+(1+2*motion)*Math.sin(p*1.5)*Math.exp(-t*.8))+.22*Math.sin(p*.501):mode===1?.46*Math.sin(p+.8*Math.sin(p*2.013))+.25*Math.sin(p*1.009+motion)+.16*Math.sin(p*.5):.5*Math.sin(p+2.1*Math.sin(p*2.71)*Math.exp(-t*3))+.2*Math.sin(p*3.01)*motion;break;}
+case 'psychoDrone':attack=.18;release=.2;x=(.45*Math.sin(p+.7*Math.sin(2*Math.PI*.43*t+start))+.25*Math.sin(p*1.009)+.18*Math.sin(p*.5))*(.72+.28*Math.sin(2*Math.PI*1.3*t+start));break;
+case 'reverseGlass':attack=Math.max(.02,dur*.88);release=Math.min(.09,dur*.12);x=.58*Math.sin(p)+.22*Math.sin(p*2.76)+.12*Math.sin(p*5.41);break;
+case 'tapeOsc':attack=.018;release=.1;{const wobble=.9*Math.sin(2*Math.PI*.7*t+start)+.12*Math.sin(2*Math.PI*8*t);x=(.65*Math.sin(p+wobble)+.19*Math.sin(2*p+wobble)+.09*Math.sin(3*p))*Math.exp(-t*1.1);}break;
 case 'glass':attack=.012;release=.15;x=(.48*Math.sin(p)+.22*Math.sin(p*2.76)*Math.exp(-t*4)+.14*Math.sin(p*5.41)*Math.exp(-t*9))*Math.exp(-t*1.6);break;
 case 'reed':attack=.045;x=Math.tanh(.7*Math.sin(p+v)+.25*Math.sin(3*p)+.12*Math.sin(5*p))*(.85+.15*Math.sin(t*19+start));break;
 case 'drone':attack=.16;release=.22;x=.38*Math.sin(p)+.22*Math.sin(p*1.007)+.18*Math.sin(p*.5)+.12*Math.sin(p*2+.8*Math.sin(t*3+start));break;
@@ -307,6 +310,16 @@ tone(start,beat*3.9,hz(base-12),.075,0,'bass','electronic');
 for(let j=0;j<4/pulse;j++){const tick=bar*(4/pulse)+j,k=tick%5;if((k+shift)%5!==4&&(section!=='break'||j%2===0))tone(start+j*pulse*beat,beat*pulse*.83,hz(base+12+scale[cycle[(k+Math.floor(shift/2))%5]]),.038,1,'lead','electronic');}
 if(section!=='intro'||bar>1)for(let j=0;j<8;j++){const tick=bar*8+j;if(tick%7===0||tick%7===3){const delay=.04*(shift%5);tone(start+(j*.5+delay)*beat,beat*.34,hz(base+24+scale[other[(tick+shift)%7]]),.027,1,'chord','glass');}}
 if(section==='chorus'||section==='break'||bar%4===0){tone(start,beat*3.95,hz(base+7),.028,0,'pad','drone');tone(start,beat*3.95,hz(base+12+scale[shift%5]),.019,0,'pad','strings');}
+}
+}else if(style.name==='Psychedelic'){
+const mode=(seed>>>0)%3,base=root+[0,0,3,5][Math.floor(bar/4)%4],motif=[[0,7,10,6],[0,3,8,7],[0,5,11,7]][mode];
+if(finalBar){tone(start,beat*3.95,hz(root-12),.11,2,'bass','bass');tone(start,beat*3.95,hz(root+7),.05,0,'pad','drone');}
+else{
+for(const [j,k] of [0,1.5,2.75].entries())tone(start+k*beat,beat*(j===0?1.35:.85),hz(base-12+motif[(bar+j)%4]),.105,2,'bass','bass');
+tone(start,beat*3.9,hz(base+7),.034,0,'pad','psychoDrone');
+if(bar%4!==0||section==='chorus')tone(start+beat*.25,beat*3.65,hz(base+12+motif[(bar+1)%4]),.045,0,'pad','reverseGlass');
+if(section!=='break')for(const [j,k] of [.5,1.75,3].entries()){const f=hz(base+24+motif[(j+bar)%4]);tone(start+k*beat,beat*.38,f,.035,1,'lead',mode===1?'reed':'tapeOsc');if(j===1)tone(start+(k+.6)*beat,beat*.45,f,.014,1,'chord','tapeOsc');}
+if(section==='chorus'||bar%8===6)tone(start,beat*3.9,hz(base+12),.025,0,'pad','organ');
 }
 }else{if((section!=='break'||localBar>=2)&&!(arc===1&&section==='verse'&&localBar===0))for(const k of (finalBar?[0]:section==='intro'&&localBar<2?[]:section==='verse'?(pool?style.bass:[0,2]):section==='chorus'?style.bass:section==='break'?[0]:style.bass))tone(start+k*beat,beat*(style.name==='Garage'?.38:style.name==='Jazz lounge'?.82:style.name==='Funk'?.32:.65),hz(chord-12+(k>=3?7:0)),.10,style.wave,'bass');if(section!=='break'&&!(arc===2&&section==='verse'&&localBar%4===0))for(const k of (finalBar?[0]:section==='verse'?(pool?style.chord:[0,2.5]):style.chord))for(const interval of chordVoicing(seed,degree,section,localBar))tone(start+k*beat,beat*Math.min(4-k,finalBar?3.8:section==='verse'?1.5:style.name==='Slow electronic'?3.8:style.name==='Dub'?.22:style.name==='Funk'?.25:style.name==='Folk'?1.2:.8),hz(chord+12+interval+(section==='chorus'&&interval===0?12:0)),section==='chorus'?.045:section==='verse'?.026:.04,style.wave,'chord');
 const phrase=compositionPhrase(seed,section,localBar,degree),interaction=(seed>>>8)%5;
