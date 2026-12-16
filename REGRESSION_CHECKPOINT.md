@@ -581,3 +581,7 @@ App ee790b6b6402386dc8b7801e5eb807b2c206d7a7 exact readback verified. Physical-m
 
 ### R7 — genre EQ
 App commit 17faa2a4289756629b7d077767d59dda5d58f36d exact readback verified; inline scripts syntax checked. Added stereo-independent three-band mix EQ at 180/3200 Hz with 15 genre profiles, conservative gain compensation. Executed 45 one-second sine PCM tests (60/700/6500 Hz); all finite, non-silent and unclipped. Dub measured -0.26/-3.53/-5.06 dB, Garage -1.92/-0.22/-1.12, Experimental flat. Editor challenge: profiles are subjective initial choices, not measured against reference records; mix-wide EQ cannot substitute for instrument-specific production, full mixes and live deployment not yet verified. No listening acceptance. R8 saturation next.
+
+
+### R8 — soft saturation
+App commit 61ab5b7b5651bd24cd3134a0c37e9ae256eab054 exact readback and JS syntax verified. Added 15 genre-dependent parallel tanh saturation profiles before EQ; Garage strongest, Folk minimal, Experimental bypass. 45 isolated one-second sine tests at three amplitudes passed finite and no peak increase. Editor challenge: this is mix-bus soft saturation, not actual amplifier/cabinet modelling; harmonic response and full-track listening not yet tested. No musical acceptance. LP3 CEO title Escape from Casio Valley; actual track list not verified. R9 space next.
