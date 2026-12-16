@@ -514,3 +514,5 @@ CEO requested a disabled MAX/MSP Generative Studio — Coming Soon button at pag
 
 ### R4 verification
 Dub comparative run 49743260262 failed; R4 not accepted. Standard regression 49743248598 passed. Physical modelling regression 49744490689 passed and latest deployment 49744499270 passed. Dedicated timbre tests outstanding.
+
+R4 diagnostic rerun: revised comparative workflow records baseline/current quiet windows with seed, timestamp, bar and section, accumulates current failures across all five seeds, retains strict current-engine silence gate and other assertions. Baseline silence logged rather than blocking diagnosis. Current engine includes physical modelling, so this comparison measures combined changes, not isolated dub arrangement. Runtime pending.
