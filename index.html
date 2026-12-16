@@ -266,7 +266,8 @@ if(!finalBar&&bar%6>=3&&section!=='intro')tone(start+beat*1.25,beat*1.1,hz(base+
 const palette=['glass','reed','harpsichord','electronic','cello','mallet'],mode=(seed>>>0)%3,notes=[[0,1,6,9,11],[0,2,7,8,13],[0,3,5,11,14]][mode],base=root+([0,6,0,1][Math.floor(bar/7)%4]);
 if(finalBar){tone(start,beat*3.5,hz(root),.07,0,'bass','drone');}
 else{
-if(bar%7!==4)tone(start+beat*(bar%3)*.5,beat*2.2,hz(base-12),.075,0,'bass','drone');
+const hook=[0,7,3,5];const restBar=bar%8===7&&section==='break';
+if(!restBar){tone(start,beat*1.8,hz(base-12),.09,2,'bass','bass');tone(start+beat*2,beat*1.75,hz(base-12+hook[bar%4]),.075,2,'bass','bass');if(section==='chorus'||bar%4===0)for(let j=0;j<3;j++)tone(start+beat*[0,.75,2.5][j],beat*[.5,.5,.65][j],hz(root+12+hook[(j+mode)%4]),.055,1,'lead','reed');}
 for(let k=0;k<8;k++){const step=bar*8+k;if((step+mode)%5===0&&bar%9!==7){const note=notes[Math.floor(step/5)%5];tone(start+k*.5*beat,beat*(.18+.17*(step%3)),hz(base+12+note),.048,1,'chord',palette[(Math.floor(step/5)+mode)%6]);}}
 if(bar%11>=3&&bar%11<=7){tone(start+beat*.25,beat*3.2,hz(base+notes[bar%5]),.035,0,'pad','cello');tone(start+beat*1.75,beat*1.8,hz(base+24+notes[(bar+2)%5]),.022,0,'lead','glass');}
 if(bar%8===5)for(let k=0;k<3;k++)tone(start+beat*(2+k*.37),beat*.23,hz(base+24+notes[(bar+k)%5]),.027,0,'lead','electronic');
