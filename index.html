@@ -276,7 +276,7 @@ if(bar%8===5)for(let k=0;k<3;k++)tone(start+beat*(2+k*.37),beat*.23,hz(base+24+n
 }
 }else if(style.name==='Dub'){
 const mode=(seed>>>0)%3,base=root+([0,0,5,0][Math.floor(bar/8)%4]),motif=[[0,0,7,3],[0,5,0,10],[0,7,5,0]][mode],steps=[[0,1.5,3],[0,.75,2.5],[0,2,3.25]][mode];
-for(let j=0;j<steps.length;j++){if(finalBar&&j>0)break;tone(start+steps[j]*beat,beat*(j===0?1.25:.55),hz(base-12+motif[(bar+j)%4]),.14,2,'bass','bass');}
+if(finalBar){tone(start,beat*3.95,hz(root-12),.14,2,'bass','bass');tone(start,beat*3.95,hz(root+7),.035,0,'pad','organ');tone(start+2*beat,beat*1.95,hz(root+12),.022,0,'pad','organ');}else for(let j=0;j<steps.length;j++){tone(start+steps[j]*beat,beat*(j===0?1.25:.55),hz(base-12+motif[(bar+j)%4]),.14,2,'bass','bass');}
 if(!finalBar){
 for(let k=0;k<4;k++)if((bar+k+mode)%5!==0&&!(section==='break'&&k%2===0)){const t=start+(k+.5)*beat;for(const interval of [0,3,7]){tone(t,beat*.12,hz(base+12+interval),.028,1,'chord','guitar');if((bar+k)%3===0)for(let e=1;e<=3;e++)tone(t+e*.75*beat,beat*.15,hz(base+12+interval),.014*Math.pow(.55,e-1),1,e%2?'lead':'chord','guitar');}}
 if(bar%8===3||bar%8===6){const t=start+beat*.75,f=hz(base+24+motif[bar%4]);tone(t,beat*.3,f,.055,1,'lead','organ');for(let e=1;e<=4;e++)tone(t+e*.75*beat,beat*.28,f,.035*Math.pow(.58,e-1),1,e%2?'chord':'lead','organ');}
