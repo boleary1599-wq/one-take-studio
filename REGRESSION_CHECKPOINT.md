@@ -511,3 +511,6 @@ R3 revised comparison 49739874033 passed; technical acceptance only. R4 Dub dedi
 
 ### Physical modelling prototype / future generative studio
 CEO requested a disabled MAX/MSP Generative Studio — Coming Soon button at page bottom; future separate generative music laboratory, no link or integration. App 8776420291c3551f3b48c4f5e080b621c97f4ecc exact readback verified. Prototype deterministic Karplus–Strong-style feedback string for guitar, acoustic, bass and upright voices; damping and simple body smoothing. Existing oscillator voices retained for other instruments. Editor challenge: fractional delay implementation and pitch, decay, loudness and musical realism require dedicated tests; global voice substitution may change previously accepted genres. Regression pending. Not an acceptance pass.
+
+### R4 verification
+Dub comparative run 49743260262 failed; R4 not accepted. Standard regression 49743248598 passed. Physical modelling regression 49744490689 passed and latest deployment 49744499270 passed. Dedicated timbre tests outstanding.
