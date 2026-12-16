@@ -541,3 +541,5 @@ R8 technical acceptance: comparative run 49804564292, standard regression 498045
 
 ### R9 cinematic
 App 1209f84b2c2d2b361a31b434a76cb9ae28b256e8 exact readback verified. Added selectable style 13 Cinematic, expanded random selection, new groove and cinematic swell voice, bass/cello anchor, minor harmony and dramatic melodic entrances. Five renders submitted against existing Psychedelic baseline (new style has no historical equivalent; duration equality not applicable, independent duration and silence gates retained). Editor challenge: cross-style difference is not an improvement metric; random-selection regression may require updated 14-style expectations; reference research and listening outstanding. Runtime pending.
+
+R9 technical acceptance: cinematic run 49806526286, standard regression 49806510573 and deployment 49806533794 independently verified successful. Five cinematic renders passed. Cross-style baseline limitation, reference research and musical listening remain outstanding.
