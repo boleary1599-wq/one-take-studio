@@ -40,7 +40,8 @@
     "cinematicSwell": 89,
     "psychoDrone": 95,
     "reverseGlass": 97,
-    "tapeOsc": 81
+    "tapeOsc": 81,
+    "rhythm": 27
   },
   "genres": {
     "Indie melodic": {
@@ -76,7 +77,8 @@
     },
     "Half-time soul": {
       "bass": 33,
-      "electricPiano": 4
+      "electricPiano": 4,
+      "rhythm": 27
     },
     "Minimal pulse": {
       "bass": 38,
@@ -104,7 +106,8 @@
     },
     "Funk": {
       "bass": 36,
-      "guitar": 28
+      "guitar": 28,
+      "rhythm": 28
     },
     "Cinematic": {
       "strings": 49,
