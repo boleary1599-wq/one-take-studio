@@ -1,0 +1,63 @@
+name: E2 SAMP all genres
+on:
+  push:
+    branches: [main]
+    paths: ['sound/worker.js','sound/build.cjs','sound/check.mjs','.github/workflows/studio-samp.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir e2 && cd e2 && mkdir out
+          cp ../sound/check.mjs .
+          base=https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60
+          curl -fsSL --retry 3 "$base/documentation/LICENSE.txt" -o out/LICENSE.txt
+          test "$(git hash-object out/LICENSE.txt)" = f8fc9c58d7574f2b0ce6cea86ff49192540bcc33
+          curl -fsSL --retry 3 "$base/GeneralUser-GS.sf2" -o bank.sf2
+          echo '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe  bank.sf2' | sha256sum -c -
+          sha256sum bank.sf2 | tee out/hash.txt
+          echo '{"private":true,"overrides":{"stb-vorbis":"0.0.8"}}' > package.json
+          npm install --ignore-scripts --save-exact --no-audit --no-fund spessasynth_lib@4.4.13 spessasynth_core@4.4.16 esbuild@0.25.12 playwright-core@1.56.1
+          npm ls spessasynth_core fflate stb-vorbis
+          cp package-lock.json out/
+          cd ..
+          node sound/build.cjs
+          e2/node_modules/.bin/esbuild e2/entry.js --bundle --minify --legal-comments=inline --outfile=sound/studio-1.js
+          mv e2/bank.sf2 sound/generaluser-203.sf2
+          cp e2/package-lock.json sound/package-lock.json
+          echo 'GeneralUser GS by S. Christian Collins. https://github.com/mrbumpy409/GeneralUser-GS/tree/684543d5e5efaef08d02be50dcda8d552478fa60' > sound/credits.txt
+          cat e2/out/LICENSE.txt >> sound/credits.txt
+          for pkg in spessasynth_core stb-vorbis fflate; do
+            echo >> sound/credits.txt
+            echo "$pkg" >> sound/credits.txt
+            find e2/node_modules/$pkg -maxdepth 1 -type f
+            file=$(find e2/node_modules/$pkg -maxdepth 1 -iname 'license*' | head -1)
+            if [ -z "$file" ]; then
+              test "$pkg" != fflate
+              cat /usr/share/common-licenses/Apache-2.0 >> sound/credits.txt
+            else cat "$file" >> sound/credits.txt; fi
+            find e2/node_modules/$pkg -maxdepth 1 -iname 'notice*' -exec cat {} + >> sound/credits.txt
+          done
+          python3 -m http.server 8177 --bind 127.0.0.1 >/tmp/http-log 2>&1 &
+          node e2/check.mjs
+      - name: Commit tested assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html sound/credits.txt sound/package-lock.json sound/studio-1.js sound/generaluser-203.sf2
+          git diff --cached --quiet && exit 0
+          git commit -m 'Enable tested SoundFont engine for all Studio genres'
+          gh auth setup-git
+          git push origin HEAD:main
