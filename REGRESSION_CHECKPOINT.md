@@ -657,3 +657,7 @@ CEO approved in-Studio testing, no downloadable listening packs. Proposed zero-b
 
 ### E3.3 — isolated renderer connection
 Created tests/e3-ab.js at 9db484294ec3e6f6b46e6e282c287a1772a14174; exact readback verified. Parameterized genre indices 1/3/14, seed and duration; loads proposed mapping, allocates channels from traced voices and rejects unknown voices. Editor challenge: browser execution, patch coverage, overlapping notes, untraced procedural transitions and workflow serving the mapping remain unverified. This is isolated test code only, not live integration. Next wire and execute workflow; no musical or runtime pass claimed.
+
+
+### E3.4–E3.6 — Studio integration, 17 December 2026
+E3 run 50046246571: Indie 597 events rendered, Garage failed unmapped trumpet; Dub not reached. Mapping correction 85ff0ebf1ab7cfde5d84c15f50de76bfb4a381ee readback verified. Asset workflow 1ba0464fcddef5be3d1d5ea40a8cfde1276cdd6a run 50051605204 success. Studio source integration ed3bf4729285f7ac0da710e0514793d4baea223c exact readback verified: optional trace/swap parameters, self-hosted engine and bank, SAMP routes 1/3/14; other genres retain old worker, PRO unchanged by design. Editor challenge: asset publication, actual browser execution, arbitrary seeds, patch coverage, main-thread responsiveness, overlap handling, untraced transitions, PRO regression, microphone and export not verified. No live acceptance claimed. Next verify published assets and run direct Studio generation tests. Zero incremental expenditure intended.
