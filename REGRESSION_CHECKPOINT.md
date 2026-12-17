@@ -671,3 +671,5 @@ E4.1 result: run 50055536928 inspected, 13/15 pass, Half-time soul and Funk fail
 E4.1 PASS — rerun 50055965899 at 340d929e4949943d0044ad6ee7e3af8cf26d3e30 completed success; all 15 individual log reports inspected, all pass, 1.575–4.300 seconds per render test. Soul 470 events, Funk 889 events. Meets isolated single-seed smoke standard only. Editor challenge: no independent preset inventory, multiple seeds, other durations/tempos, live deployment or listening acceptance. Keep live three-genre configuration until CEO listening test.
 
 E4.2 — 45-case additional seed matrix, 42/777/2026 x 15 genres, medium one minute, isolated workflow 399e129993fd828b611d0ceafd76ed7dd0baf760. Readback verified. Editor challenge: finite seed sample, not exhaustive ensemble coverage; same smoke checks, no listening or live acceptance. Results pending.
+
+E4.2 PASS — run 50056994575, 45/45 distinct seed/genre cases verified in logs; 15/15 each for 42,777,2026. Combined E4.1/E4.2 60/60. Medium one minute only; no exhaustive preset or live/listening acceptance. Next tempo/duration matrix.
