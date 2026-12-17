@@ -629,3 +629,7 @@ CEO reports recording playback still much louder than final mix; requests larger
 
 ### Augmentation playback control — 17 December 2026
 App commit 10cb8d735103b1f5fddb719a982fd371e100c3b7 exact readback verified. Gold primary Play/Pause backing track button matches Editing sizing, native backing element hidden but retained for capture. Event-driven state, recording/count-in guards, .5 preview volume, error feedback. Inline JS syntax passed. Editor challenge: native seek controls removed intentionally; browser interaction, state transitions during recording and deployment not yet verified. Corpus expansion and SoundFont integration outstanding.
+
+
+### Recording remaining-time display — 17 December 2026
+App commit 32438740c3c63e6e698fdaaf926d329adea906e0 exact readback verified. Added recording-only 48px remaining-time display, progress bar and elapsed/total readout; uses actual backing duration/currentTime at 200ms intervals, preserves count-in. Inline JS parsed; five timing fixtures passed (normal, start, end, overshoot, unknown duration). Editor challenge: browser layout and recording lifecycle not runtime-tested; deployment pending. Lyrics expansion and SoundFont integration remain outstanding.
