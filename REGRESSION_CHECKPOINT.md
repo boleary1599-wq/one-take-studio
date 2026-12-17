@@ -625,3 +625,7 @@ CEO approved investigation and prototype of SpessaSynth. Upstream https://github
 
 ### Recording monitor and lyric readability — 17 December 2026
 CEO reports recording playback still much louder than final mix; requests larger lyrics, more corpus sources and actual SoundFont implementation. App commit 63b48d1757fdbcc8fe5f428293aeb66a821d57be exact readback verified; recording backing and imported backing monitor volume 1 to .5 (-6.02 dB), overdub lead guide .8 to .4, captured source bytes unchanged. Lyric draft and display enlarged to 26–36px responsive. Inline JS syntax passed. Editor challenge: imported preview also quieter; actual browser volume, perceived loudness, layout and deployment unverified. New corpus sources and SoundFont engine not implemented; licence and isolated render gate remains. No added expenditure.
+
+
+### Augmentation playback control — 17 December 2026
+App commit 10cb8d735103b1f5fddb719a982fd371e100c3b7 exact readback verified. Gold primary Play/Pause backing track button matches Editing sizing, native backing element hidden but retained for capture. Event-driven state, recording/count-in guards, .5 preview volume, error feedback. Inline JS syntax passed. Editor challenge: native seek controls removed intentionally; browser interaction, state transitions during recording and deployment not yet verified. Corpus expansion and SoundFont integration outstanding.
