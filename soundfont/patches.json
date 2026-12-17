@@ -1,0 +1,55 @@
+{
+  "status": "proposed; bank preset and runtime verification pending",
+  "programNumbering": "zero-based GM",
+  "drums": {
+    "channel": 9,
+    "program": 0
+  },
+  "defaults": {
+    "guitar": 27,
+    "bass": 33,
+    "organ": 16,
+    "piano": 0,
+    "epiano": 4,
+    "strings": 48,
+    "flute": 73,
+    "brass": 61,
+    "mallet": 12,
+    "vibes": 11,
+    "acoustic": 25,
+    "upright": 32,
+    "electronic": 81,
+    "casio": 80,
+    "trumpet": 56,
+    "trombone": 57,
+    "sax": 65,
+    "clarinet": 71,
+    "reed": 71,
+    "accordion": 21,
+    "harmonica": 22,
+    "banjo": 105,
+    "mandolin": 25,
+    "pluck": 25,
+    "choir": 52
+  },
+  "genres": {
+    "Indie melodic": {
+      "guitar": 27,
+      "rhythm": 27,
+      "bass": 33,
+      "organ": 16
+    },
+    "Garage": {
+      "guitar": 29,
+      "rhythm": 30,
+      "bass": 34,
+      "organ": 18
+    },
+    "Dub": {
+      "guitar": 27,
+      "rhythm": 28,
+      "bass": 33,
+      "organ": 16
+    }
+  }
+}
