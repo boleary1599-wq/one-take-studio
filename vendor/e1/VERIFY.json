@@ -1,0 +1,81 @@
+{
+  "toneVersion": "15.1.22",
+  "sampleBank": {
+    "commit": "bad4a9b22b7747dbc1658196ab35c9816ae37921",
+    "files": 33,
+    "flac": 26,
+    "bytes": 6185652,
+    "sha256Verified": true
+  },
+  "lockSha256": "e0f6d946c82afca3bb3e503eedf41e52854f417f460ceeb4db80e83f608a30b5",
+  "browserBundleSha256": "e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d98124e22",
+  "packages": [
+    {
+      "name": "@babel/runtime",
+      "version": "7.29.20",
+      "license": "MIT",
+      "location": "node_modules/@babel/runtime",
+      "resolved": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.20.tgz",
+      "integrity": "sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==",
+      "archive": "babel-runtime-7.29.20.tgz",
+      "sha256": "833d5dce91c6e733e53749905b0331b4dfba5b45680527eb75e4f6337a5e1bf0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "automation-events",
+      "version": "7.1.19",
+      "license": "MIT",
+      "location": "node_modules/automation-events",
+      "resolved": "https://registry.npmjs.org/automation-events/-/automation-events-7.1.19.tgz",
+      "integrity": "sha512-cD+TLhJTI0q4AI3ktd353lrGZiVa9AchowSDzQzzGjSoYe22js4vlS32VUtWuaulghi1Yq0KYNWKk9wWuGymPA==",
+      "archive": "automation-events-7.1.19.tgz",
+      "sha256": "9a851d5d2800bc0d0f830aae7053e2a7b75ffe5f898b4748b655d4ed8f5ad345",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "standardized-audio-context",
+      "version": "25.3.77",
+      "license": "MIT",
+      "location": "node_modules/standardized-audio-context",
+      "resolved": "https://registry.npmjs.org/standardized-audio-context/-/standardized-audio-context-25.3.77.tgz",
+      "integrity": "sha512-Ki9zNz6pKcC5Pi+QPjPyVsD9GwJIJWgryji0XL9cAJXMGyn+dPOf6Qik1AHei0+UNVcc4BOCa0hWLBzlwqsW/A==",
+      "archive": "standardized-audio-context-25.3.77.tgz",
+      "sha256": "c7abf5424894176630950a32bccb70d9ddd4445da35259d6f7da7773932db0ef",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "tone",
+      "version": "15.1.22",
+      "license": "MIT",
+      "location": "node_modules/tone",
+      "resolved": "https://registry.npmjs.org/tone/-/tone-15.1.22.tgz",
+      "integrity": "sha512-TCScAGD4sLsama5DjvTUXlLDXSqPealhL64nsdV1hhr6frPWve0DeSo63AKnSJwgfg55fhvxj0iPPRwPN5o0ag==",
+      "archive": "tone-15.1.22.tgz",
+      "sha256": "86dec0a9521dd69a59e7b824a83b132afd1ef8284bda1e7799449ab9d84d9f62",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "location": "node_modules/tslib",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "archive": "tslib-2.9.1.tgz",
+      "sha256": "8092ae46b512c361b086443cc1b6ae94bfe2587b75034663e4b89d24ba40670a",
+      "notices": [
+        "LICENSE.txt"
+      ]
+    }
+  ],
+  "browserTest": "Chromium offline synth PCM PASS",
+  "scope": "Original npm archives and notices; upstream prebuilt bundle provenance must be reviewed separately from the resolved ESM runtime dependency graph."
+}
