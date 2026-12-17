@@ -14,6 +14,8 @@ engine=patch(engine,'genreDrive(samples,style.name);','replaceMix(samples,right)
 fs.writeFileSync('e2/entry.js',patch(fs.readFileSync('sound/worker.js','utf8'),'// STUDIO_ENGINE',engine));
 if(html.includes('function studioSample('))process.exit(0);
 function edit(a,b){html=patch(html,a,b)}
+edit("     newBacking();","     await newBacking();");
+edit("if(active||requesting||countTimer||mixBusy)return;\n if(!backing.src)", "if(loadingSamples){recStatus.textContent='Wait for the backing to finish loading.';return;}\n if(active||requesting||countTimer||mixBusy)return;\n if(!backing.src)");
 edit("Sampled (Indie)","Sampled (all genres)");
 edit("g.value='14';sync();};g.addEventListener('change',()=>{if(g.value!=='14'){s.value='procedural';sync();}});","sync();};");
 edit("styleIndex:sampled?14:selected","styleIndex:selected");
