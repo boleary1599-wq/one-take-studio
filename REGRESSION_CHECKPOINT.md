@@ -653,3 +653,7 @@ Editor challenge (AI review): one arrangement only. MIDI velocity mapping, drum 
 
 ### E3.2 — three-genre SoundFont mapping — 17 December 2026
 CEO approved in-Studio testing, no downloadable listening packs. Proposed zero-based GM mapping committed at 8a04cfea3c3d5b5245bf994912ebf61a34a7e26e in tests/e3-patches.json; exact readback verified. Indie, Garage and Dub profiles plus default instrument map. Editor challenge: actual bank preset availability, all emitted voice names, role routing and runtime rendering remain unverified; mapping is data only, not connected to live Studio. Preserve PRO and CARE. Next E3.3 connect event capture and renderer. Zero incremental expenditure.
+
+
+### E3.3 — isolated renderer connection
+Created tests/e3-ab.js at 9db484294ec3e6f6b46e6e282c287a1772a14174; exact readback verified. Parameterized genre indices 1/3/14, seed and duration; loads proposed mapping, allocates channels from traced voices and rejects unknown voices. Editor challenge: browser execution, patch coverage, overlapping notes, untraced procedural transitions and workflow serving the mapping remain unverified. This is isolated test code only, not live integration. Next wire and execute workflow; no musical or runtime pass claimed.
