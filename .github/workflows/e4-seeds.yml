@@ -1,0 +1,54 @@
+name: E4 multiple seed regression
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/e4-seeds.yml'
+      - 'tests/e4-smoke.js'
+      - 'tests/e4-patches.json'
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir smoke
+          cd smoke
+          cp ../tests/e4-smoke.js ../tests/e4-patches.json .
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2 -o bank.sf2
+          echo '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe  bank.sf2' | sha256sum -c -
+          echo '{"private":true,"overrides":{"stb-vorbis":"0.0.8","fflate":"0.8.3"}}' > package.json
+          npm install --ignore-scripts --save-exact --no-audit --no-fund spessasynth_core@4.4.16 esbuild@0.25.12 playwright-core@1.56.1
+          ./node_modules/.bin/esbuild e4-smoke.js --bundle --outfile=app.js
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright-core';
+          import fs from 'node:fs';
+          const browser=await chromium.launch({channel:'chrome'});
+          const results=[];
+          try {
+            for(const seed of [42,777,2026])for(let genre=0;genre<15;genre++){
+              const page=await browser.newPage();
+              try{
+                await page.route('**/*',r=>r.request().url().endsWith('bank.sf2')?r.fulfill({path:'bank.sf2'}):r.request().url().endsWith('e4-patches.json')?r.fulfill({path:'e4-patches.json',contentType:'application/json'}):r.fulfill({contentType:'text/html',body:'<body></body>'}));
+                await page.goto('http://localhost/');
+                await page.addScriptTag({path:'app.js'});
+                const start=Date.now();
+                const report=await page.evaluate(({src,genre,seed})=>window.run(src,genre,seed),{src:fs.readFileSync('../index.html','utf8'),genre,seed});
+                results.push({genre,seed,pass:true,ms:Date.now()-start,...report});
+              }catch(e){results.push({genre,seed,pass:false,error:String(e)});}
+              finally{await page.close();}
+              console.log(JSON.stringify(results.at(-1)));
+            }
+          }finally{await browser.close();}
+          fs.writeFileSync('results.json',JSON.stringify(results,null,2));
+          if(results.length!==45||results.some(r=>!r.pass))process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E4-seed-results
+          path: smoke/results.json
