@@ -1,0 +1,67 @@
+name: E1 audio dependency import and verification
+on:
+  push:
+    paths:
+      - '.github/workflows/e1-audio-vendor.yml'
+      - 'tools/e1-vendor.mjs'
+      - 'vendor/e1/package.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify pinned sample bank and exact npm packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/boleary1599-wq/one-take-sample-bank.git "$RUNNER_TEMP/sample-bank"
+          git -C "$RUNNER_TEMP/sample-bank" checkout --detach bad4a9b22b7747dbc1658196ab35c9816ae37921
+          cd vendor/e1
+          if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          cd ../..
+          node tools/e1-vendor.mjs "$RUNNER_TEMP/sample-bank"
+      - name: Verify actual browser offline audio render
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > vendor/e1/browser/smoke.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><body>WAIT<script src="Tone.js"></script><script>
+          (async () => {
+            try {
+              if (Tone.version !== "15.1.22") throw Error("wrong version "+Tone.version);
+              const rendered=await Tone.Offline(()=>{
+                const synth=new Tone.Synth().toDestination();
+                synth.triggerAttackRelease("A4",0.2,0.05);
+              },0.5);
+              const a=rendered.getChannelData(0);
+              let peak=0;
+              for(const x of a){if(!Number.isFinite(x))throw Error("nonfinite PCM");peak=Math.max(peak,Math.abs(x));}
+              if(!(peak>0.001 && peak<1))throw Error("bad peak "+peak);
+              document.body.textContent="E1_BROWSER_PASS peak="+peak;
+            } catch(e){document.body.textContent="E1_BROWSER_FAIL "+e.message;}
+          })();
+          </script>
+          HTML
+          python3 -m http.server 8931 --directory vendor/e1/browser > "$RUNNER_TEMP/e1-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; rm -f vendor/e1/browser/smoke.html' EXIT
+          sleep 1
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --autoplay-policy=no-user-gesture-required --virtual-time-budget=15000 --dump-dom http://127.0.0.1:8931/smoke.html > "$RUNNER_TEMP/e1-browser.html" 2>"$RUNNER_TEMP/e1-browser.log"
+          cat "$RUNNER_TEMP/e1-browser.html"
+          grep -Eq '<body>E1_BROWSER_PASS peak=[0-9.]+' "$RUNNER_TEMP/e1-browser.html"
+          node -e 'const fs=require("fs"),p="vendor/e1/VERIFY.json",j=JSON.parse(fs.readFileSync(p));j.browserTest="Chromium offline synth PCM PASS";fs.writeFileSync(p,JSON.stringify(j,null,2)+"\n")'
+      - name: Commit verified dependencies and notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add vendor/e1/package-lock.json vendor/e1/VERIFY.json vendor/e1/browser vendor/e1/archives vendor/e1/notices vendor/e1/sample-manifest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "E1 vendor exact audio packages and preserve original notices"
+          git push origin HEAD:main
