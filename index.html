@@ -194,7 +194,7 @@ Let the machinery run down</div></div>
 </section>
 <section aria-label="Vocal recorder" class="panel"><div class="care-letter">R<span class="care-rest">ecording</span></div>
 
-<div aria-live="polite" class="countdown" id="countdown">—</div>
+<div aria-live="polite" class="countdown" id="countdown">—</div><div id="remainingPanel" hidden style="text-align:center;padding:12px"><div>Time remaining</div><div id="remainingTime" style="font-size:48px;font-weight:800;font-variant-numeric:tabular-nums">—</div><progress id="recordProgress" max="1" value="0" aria-label="Recording progress" style="width:100%;height:16px;accent-color:#d9aa65"></progress><div id="recordTiming" style="font-size:16px"></div></div>
 <div aria-label="Live microphone level" class="meter"><div id="meter"></div></div>
 <div class="record-console"><div class="record-actions"><button class="record" id="record">● RECORD</button><button disabled="" id="stop">■ STOP</button></div><div class="row"><button id="enableMic">Test microphone</button><button id="overdub" disabled>Record backing vocal</button></div></div>
 <p aria-live="polite" class="status" id="recordStatus"></p>
@@ -721,6 +721,9 @@ function stopMic(){micReady=false;recordBtn.disabled=false;if(visualFrame)cancel
 function resetControls(){recordBtn.disabled=false;stopBtn.disabled=true;enable.disabled=false}
 function selectCaptureBacking(isOverdub,original,load){if(isOverdub){if(!original)throw Error('Original backing missing');return original;}return load();}
 async function startLeadGuide(player,offset,position){player.pause();player.muted=false;player.volume=.4;player.playbackRate=1;player.currentTime=Math.max(0,offset+position);await player.play();if(player.paused)throw Error('Original lead guide did not start');}
+function recordingTiming(duration,position){if(!Number.isFinite(duration)||duration<=0)return null;const elapsed=Math.max(0,Math.min(duration,Number.isFinite(position)?position:0));const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');return {remaining:fmt(Math.ceil(duration-elapsed)),elapsed:fmt(Math.floor(elapsed)),total:fmt(Math.ceil(duration)),progress:elapsed/duration};}
+function updateRecordingTiming(){const panel=el('remainingPanel');panel.hidden=!active;if(!active)return;const t=recordingTiming(backing.duration,backing.currentTime);el('remainingTime').textContent=t?t.remaining:'—';el('recordProgress').value=t?t.progress:0;el('recordTiming').textContent=t?t.elapsed+' elapsed · '+t.total+' total':'Duration unavailable';}
+setInterval(updateRecordingTiming,200);
 function stopCapture(){if(countTimer){overdubMode=false;take.pause();clearInterval(countTimer);countTimer=null;stopMic();resetControls();countEl.textContent='—';recStatus.textContent='Count-in cancelled.';return}if(!active)return;active=false;take.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();backing.pause();stopBtn.disabled=true;recordBtn.disabled=true;enable.disabled=false;countEl.textContent='✓';recStatus.textContent='Finishing recording…'}
 recordBtn.addEventListener('click',async()=>{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recStatus.textContent='Recording is unavailable: open the site over HTTPS in a current browser.';return}
