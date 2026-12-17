@@ -1,0 +1,44 @@
+name: Build SoundFont assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/soundfont-assets.yml'
+      - 'tests/e3-patches.json'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build pinned assets
+        run: |
+          mkdir -p soundfont
+          base=https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60
+          curl -fsSL --retry 3 "$base/GeneralUser-GS.sf2" -o soundfont/bank.sf2
+          echo '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe  soundfont/bank.sf2' | sha256sum -c -
+          curl -fsSL "$base/documentation/LICENSE.txt" -o soundfont/LICENSE-GeneralUser.txt
+          test "$(git hash-object soundfont/LICENSE-GeneralUser.txt)" = f8fc9c58d7574f2b0ce6cea86ff49192540bcc33
+          mkdir -p /tmp/sf-build
+          cd /tmp/sf-build
+          echo '{"private":true,"overrides":{"stb-vorbis":"0.0.8","fflate":"0.8.3"}}' > package.json
+          npm install --ignore-scripts --save-exact --no-audit --no-fund spessasynth_core@4.4.16 esbuild@0.25.12
+          echo 'export {SpessaSynthProcessor,SoundBankLoader} from "spessasynth_core";' > entry.js
+          ./node_modules/.bin/esbuild entry.js --bundle --format=esm --legal-comments=linked --outfile="$GITHUB_WORKSPACE/soundfont/engine.js"
+          cp package-lock.json "$GITHUB_WORKSPACE/soundfont/"
+          for pkg in spessasynth_core fflate stb-vorbis; do
+            find "node_modules/$pkg" -maxdepth 1 -iname '*licen*' -exec cp {} "$GITHUB_WORKSPACE/soundfont/LICENSE-$pkg.txt" \;
+            test -s "$GITHUB_WORKSPACE/soundfont/LICENSE-$pkg.txt"
+          done
+          cd "$GITHUB_WORKSPACE"
+          cp tests/e3-patches.json soundfont/patches.json
+          printf 'GeneralUser GS by S. Christian Collins. See LICENSE-GeneralUser.txt.\n' > soundfont/CREDITS.txt
+          git add soundfont
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m 'Build pinned Studio SoundFont assets'
+          git push
