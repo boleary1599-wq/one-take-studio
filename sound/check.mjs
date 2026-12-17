@@ -7,7 +7,7 @@ try{
  page.on('pageerror',e=>console.log('PAGE',e.message));
  const base='http://127.0.0.1:8177/';
  await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
- const html=fs.readFileSync('../index.html','utf8').replace("async function newBacking(", "Object.assign(window,{synthBacking,studioSample,newBacking});Object.defineProperties(window,{lastBackingSpec:{get:()=>lastBackingSpec},lastEngine:{get:()=>lastEngine},loadingSamples:{get:()=>loadingSamples}});async function newBacking(");
+ const html=fs.readFileSync('index.html','utf8').replace("async function newBacking(", "Object.assign(window,{synthBacking,studioSample,newBacking});Object.defineProperties(window,{lastBackingSpec:{get:()=>lastBackingSpec},lastEngine:{get:()=>lastEngine},loadingSamples:{get:()=>loadingSamples}});async function newBacking(");
  await page.route(base,r=>r.fulfill({contentType:'text/html',body:html}));
  await page.goto(base,{waitUntil:'domcontentloaded'});
  const stats=await page.evaluate(async()=>{
