@@ -19,7 +19,18 @@
     "acoustic": 25,
     "upright": 32,
     "electronic": 81,
-    "casio": 80
+    "casio": 80,
+    "trumpet": 56,
+    "trombone": 57,
+    "sax": 65,
+    "clarinet": 71,
+    "reed": 71,
+    "accordion": 21,
+    "harmonica": 22,
+    "banjo": 105,
+    "mandolin": 25,
+    "pluck": 25,
+    "choir": 52
   },
   "genres": {
     "Indie melodic": {
