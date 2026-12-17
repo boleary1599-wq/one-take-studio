@@ -1,0 +1,114 @@
+{
+  "status": "E4 proposed isolated mapping; source aliases inspected; actual SF2 preset and runtime validation pending",
+  "programNumbering": "zero-based GM",
+  "drums": {
+    "channel": 9,
+    "program": 0
+  },
+  "defaults": {
+    "guitar": 27,
+    "bass": 33,
+    "organ": 16,
+    "piano": 0,
+    "epiano": 4,
+    "strings": 48,
+    "flute": 73,
+    "brass": 61,
+    "mallet": 12,
+    "vibes": 11,
+    "acoustic": 25,
+    "upright": 32,
+    "electronic": 81,
+    "casio": 80,
+    "trumpet": 56,
+    "trombone": 57,
+    "sax": 65,
+    "clarinet": 71,
+    "reed": 71,
+    "accordion": 21,
+    "harmonica": 22,
+    "banjo": 105,
+    "mandolin": 25,
+    "pluck": 25,
+    "choir": 52,
+    "electricPiano": 4,
+    "cello": 42,
+    "harpsichord": 6,
+    "steel": 25,
+    "glass": 98,
+    "drone": 89,
+    "cinematicSwell": 89,
+    "psychoDrone": 95,
+    "reverseGlass": 97,
+    "tapeOsc": 81
+  },
+  "genres": {
+    "Indie melodic": {
+      "guitar": 27,
+      "rhythm": 27,
+      "bass": 33,
+      "organ": 16
+    },
+    "Garage": {
+      "guitar": 29,
+      "rhythm": 30,
+      "bass": 34,
+      "organ": 18
+    },
+    "Dub": {
+      "guitar": 27,
+      "rhythm": 28,
+      "bass": 33,
+      "organ": 16
+    },
+    "Motorik": {
+      "guitar": 27,
+      "rhythm": 27,
+      "organ": 16
+    },
+    "Slow electronic": {
+      "bass": 38,
+      "electronic": 81
+    },
+    "Chamber pop": {
+      "strings": 48,
+      "piano": 0
+    },
+    "Half-time soul": {
+      "bass": 33,
+      "electricPiano": 4
+    },
+    "Minimal pulse": {
+      "bass": 38,
+      "electronic": 80
+    },
+    "Country": {
+      "steel": 25,
+      "guitar": 26
+    },
+    "Folk": {
+      "acoustic": 25,
+      "guitar": 24
+    },
+    "Jazz lounge": {
+      "upright": 32,
+      "electricPiano": 4
+    },
+    "Psychedelic": {
+      "organ": 19,
+      "drone": 95
+    },
+    "Experimental": {
+      "glass": 98,
+      "drone": 95
+    },
+    "Funk": {
+      "bass": 36,
+      "guitar": 28
+    },
+    "Cinematic": {
+      "strings": 49,
+      "cello": 42
+    }
+  }
+}
