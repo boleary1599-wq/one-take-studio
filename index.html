@@ -642,7 +642,7 @@ function lookup(){
  if(!pool.length){lyricNotice.textContent='No match. Try another word or leave blank. Lyrics unchanged.';return;}
  const pick=pool.length>1?pool.filter(x=>x!==lastSong):pool;
  const song=pick[Math.floor(Math.random()*pick.length)];
- if(lyricDraft.value.trim()&&lyricDraft.value!==lastDraft&&!confirm('Replace your current lyrics with this whole song?'))return;
+ 
  previousDraft=lyricDraft.value;lastSong=song;lastDraft=song.title+'\n\n'+song.body;
  lyricDraft.value=lastDraft;lyricDraft.dispatchEvent(new Event('input'));lyricDraft.scrollTop=0;
  el('undoSong').hidden=true;lyricNotice.textContent=mode+' · '+song.collection+' · '+song.title+' ('+pool.length+' available)';
@@ -703,7 +703,7 @@ el('cutImport').onchange=async e=>{try{let entries=[];for(const file of e.target
 let lastCutRecord=null;
 function mergeCutSources(previous,result,locks,record){const a=previous.split('\n'),b=result.lyrics.split('\n'),src=result.lineSources.slice(),old=record?record.lyrics.split('\n'):[];for(const n of new Set(locks.split(/[,\s]+/).map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=a.length&&a[n-1].trim()))){while(b.length<n){b.push('');src.push('');}b[n-1]=a[n-1];src[n-1]=old[n-1]===a[n-1]&&record?.lineSources[n-1]?record.lineSources[n-1]:'User-edited / unknown source';}return {...result,lyrics:b.join('\n'),lineSources:src,sources:[...new Set(src.filter(Boolean))]};}
 
-el('corpusLyrics').onclick=()=>{const pool=[...archive,...PUBLIC_CUTUP,...BULK_CUTUP,...importedCutCorpus];let result=cutUp(pool,lyricPrompt.value,el('cutSize').value,Math.random,Number(el('collageAmount').value));if(result)result=mergeCutSources(lyricDraft.value,result,el('cutLocks').value,lastCutRecord);if(!result||!result.lyrics){lyricNotice.textContent='No corpus fragments available.';return;}if(lyricDraft.value.trim()&&lyricDraft.value!==lastDraft&&!confirm('Replace your current lyrics with a cut-up?'))return;previousDraft=lyricDraft.value;lastDraft=result.lyrics;lyricDraft.value=lastDraft;lyricDraft.dispatchEvent(new Event('input'));lyricDraft.scrollTop=0;el('undoSong').hidden=true;lastCutRecord={lyrics:result.lyrics,lineSources:result.lineSources};el('cutSources').textContent=result.lineSources.map((x,i)=>(i+1)+': '+x).join(' · ');lyricNotice.textContent='Cut-up · '+result.sources.length+' source songs'+(result.matched?'':' · no keyword match, random selection');};
+el('corpusLyrics').onclick=()=>{const pool=[...archive,...PUBLIC_CUTUP,...BULK_CUTUP,...importedCutCorpus];let result=cutUp(pool,lyricPrompt.value,el('cutSize').value,Math.random,Number(el('collageAmount').value));if(result)result=mergeCutSources(lyricDraft.value,result,el('cutLocks').value,lastCutRecord);if(!result||!result.lyrics){lyricNotice.textContent='No corpus fragments available.';return;}previousDraft=lyricDraft.value;lastDraft=result.lyrics;lyricDraft.value=lastDraft;lyricDraft.dispatchEvent(new Event('input'));lyricDraft.scrollTop=0;el('undoSong').hidden=true;lastCutRecord={lyrics:result.lyrics,lineSources:result.lineSources};el('cutSources').textContent=result.lineSources.map((x,i)=>(i+1)+': '+x).join(' · ');lyricNotice.textContent='Cut-up · '+result.sources.length+' source songs'+(result.matched?'':' · no keyword match, random selection');};
 
 el('collageAmount').addEventListener('input',e=>e.target.setAttribute('aria-valuetext',e.target.value+' percent'));
 el('generateLyrics').onclick=()=>el('corpusLyrics').click();
