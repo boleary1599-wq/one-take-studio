@@ -755,3 +755,7 @@ Commit d8d576a0a1f4cfd7205e1c33406816bba0af576e, exact source readback true. Sha
 
 ### M1 R4.5b — Dub, Soul and Garage bass phrases
 Commit c8c6505cfca7086de7479ef4832738a4e5f0f909, exact readback true. Distinct four-bar banks: Dub long roots, octave drops and rests; Half-time soul syncopated chord tones; Garage short octave/fifth riffs. Sparse break patterns, Funk/Indie unchanged. Editor challenge: deterministic banks repeat, Garage loses prior seed-dependent bass riff, provisional durations and accents; Jazz/Chamber/Motorik expansion not implemented. Runtime and listening pending.
+
+
+### M1 R4.5b second batch — Jazz, Chamber pop, Motorik
+Commit cb7b970a1d92597db6e183b8e883e39c0912e96f, exact readback true. Jazz walking chord-tone lines and short next-chord approach; Chamber lyrical four-bar phrases; Motorik quarter pulse preserved with eighth-bar octave and modest accents. Prior Dub/Soul/Garage C3 run 50350831670 passed. Editor challenge: Jazz walking contour repeats and approach clearance needs rendered audit; Motorik downbeat root changes old seed motif; provisional listening and runtime pending.
