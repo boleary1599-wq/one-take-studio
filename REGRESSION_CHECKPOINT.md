@@ -727,3 +727,7 @@ Renderer commit ac500a61035c05f9563c322809a3720117d914d8; exact source readback 
 
 ### M1 R3.4e — Shared bass groove clock (19 December 2026)
 Commit 630689c9059ca46f221ad7aacc354394b665a7b2 exact source readback verified. Bass timing now passes through grooveTime before fitHarmonyEvent; active per-bar hybrid genre used, downbeat unchanged, adjusted duration bounded by bar end. Editor challenge: off-grid existing Indie phrasing receives additional bass offset; timing changes may affect strong-beat classification, note overlap and deterministic audio. Regression and listening pending; no melodic bass phrase expansion claimed.
+
+
+### M1 R2 — Funk bass phrase pilot (19 December 2026)
+Commit 9f2d5d934970419673b2dc385c3bceea77a2982a exact renderer readback verified. Four-bar phrase bank, chord-derived third/fifth, octave, variable lengths and accents, sparse break, short chromatic next-chord approach in fourth bar. Half-time soul and final-bar branch preserved. Prior shared groove commit 630689c9059ca46f221ad7aacc354394b665a7b2 C3 Harmony run 50349007047 completed success; backing audio still in progress when checked. Editor challenge: fixed phrase bank repeats, not adaptive kick-response; chord voicing order assumed for third/fifth, harmony fitter remains authoritative; overlap and musical quality need runtime and listening tests. New regression pending.
