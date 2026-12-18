@@ -1,0 +1,98 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {compose}=require('../composition/engine.cjs');
+function extract(filename,extra=false){
+ const source=fs.readFileSync(filename,'utf8'), start=source.indexOf('function durationSections(');
+ const marker='return {tempo,root,prog,samples,right,rate,style:style.name,sections,bars,ensemble};}',end=source.indexOf(marker);
+ assert.ok(start>=0&&end>start,'renderer extraction markers');
+ return new Function(source.slice(start,end+marker.length)+';return '+(extra?'{synthBacking,fitHarmonyEvent,expandCompositionHarmony,indieLeadPlan}':'synthBacking')+';')();
+}
+const filename=process.argv[2]||path.join(__dirname,'..','index.html');
+const {synthBacking:synth,fitHarmonyEvent:fit,expandCompositionHarmony:expand,indieLeadPlan:indie}=extract(filename,true);
+const pc=n=>((Math.round(n)%12)+12)%12;
+const c=(bar,bars,symbol,midi)=>({bar,bars,symbol,midi});
+const custom={genre:'Custom control',tonic:'C',totalBars:7,sections:[
+ {type:'verse',id:'v',startBar:1,bars:4,chords:[c(1,2,'Cmaj7',[48,52,55,59]),c(3,1,'Gsus4',[55,60,62]),c(4,1,'Dbm',[49,52,56])]},
+ {type:'chorus',id:'c',startBar:5,bars:3,chords:[c(1,2,'Eb7',[51,55,58,61]),c(3,1,'Gbdim',[54,57,60])]}
+]};
+const vcv=(genre,seed,hold=false)=>compose({genre,seed,sections:[
+ {type:'verse',id:'v',lyrics:'grief winter lonely dark cold',...(hold?{bars:8}:{})},
+ {type:'chorus',id:'c',lyrics:'joy love happy bright dance'},
+ {type:'verse',id:'v',lyrics:'different words',...(hold?{bars:8}:{})}
+]});
+const fixtures=[{plan:vcv('Indie melodic',1599),seed:1599,feel:'medium'},{plan:vcv('Slow electronic',42,true),seed:777,feel:'fast'},{plan:custom,seed:42,feel:'slow'}];
+// Direct boundary and policy checks: common tone can survive held chord, then a new chord cuts it.
+const chordBars=expand(custom),beat=.5,bar=beat*4;
+let a=fit(chordBars,beat,1.5,5,52,'pad',null); assert.equal(a.midi,52);assert.equal(a.dur,2.5);
+a=fit(chordBars,beat,2*bar+.25,.2,52,'chord',null);assert.ok([7,0,2].includes(pc(a.midi)));
+a=fit(chordBars,beat,4*bar,1,48,'bass',null);assert.equal(pc(a.midi),3);
+a=fit(chordBars,beat,6*bar,1,48,'bass',null);assert.equal(pc(a.midi),6);
+a=fit(chordBars,beat,3*bar+3.5*beat,.44*beat,50,'bass','approach');assert.equal(a.midi,50);
+a=fit(chordBars,beat,3*bar+3.5*beat,.44*beat,50,'bass',null);assert.ok([1,4,8].includes(pc(a.midi)));
+a=fit(chordBars,beat,.5*beat,.3*beat,49,'lead',null);assert.equal(a.midi,49);
+a=fit(chordBars,beat,.5*beat,.3*beat,49,'lead','landing');assert.ok([0,4,7,11].includes(pc(a.midi)));
+assert.equal(fit(chordBars,beat,bar*chordBars.length,.1,60,'lead',null),null);
+for(const bad of [
+ {...custom,totalBars:8},
+ {...custom,sections:[{...custom.sections[0],bars:5}]},
+ {...custom,sections:[{...custom.sections[0],chords:[c(1,4,'bad',[48,2.5])]}]},
+ {...custom,sections:[{...custom.sections[0],chords:[c(1,4,'bad',[48,52])]}]},
+ {...custom,sections:[{...custom.sections[0],chords:[c(1,4,'bad',[100,104,107])]}]}
+])assert.throws(()=>expand(bad));
+const landingEvents=indie(42,48,custom.sections.map(x=>[x.type,x.bars]),chordBars);
+let landed=0;for(const [i,events] of landingEvents.entries())for(const e of events)if(e.landing){landed++;assert.ok(chordBars[i].midi.map(pc).includes(pc(e.midi)), 'Indie landing not in actual C chord');}
+assert.ok(landed>0);
+let total=0,barsTested=0,eventsTested=0,passingLead=0,approachBass=0,peak=0,downbeatBars=0,sparseBars=0;
+const genres=new Set();
+for(const {plan,seed,feel} of fixtures)for(let style=0;style<15;style++){
+ const snapshot=JSON.stringify(plan);
+ const expected=plan.sections.flatMap(s=>s.chords.flatMap(c=>Array(c.bars).fill(c)));
+ const log=[],song=synth(seed,style,1,feel,null,log,null,plan);
+ const label=plan.genre+' → '+song.style;
+ assert.equal(JSON.stringify(plan),snapshot,label+' input mutation');
+ assert.equal(song.bars,expected.length,label+' bars');
+ assert.deepEqual(song.sections,plan.sections.map(s=>[s.type,s.bars]),label+' sections');
+ const width=song.rate*240/song.tempo;
+ const states=expected.map(c=>({pcs:new Set(c.midi.map(pc)),root:pc(c.midi[0]),anchor:new Set(),down:false}));
+ for(const [off,len,inst,pitch,amp,role,intent] of log){
+  assert.ok(Number.isInteger(off)&&Number.isInteger(len)&&off>=0&&off<song.samples.length&&len>0&&(role==='kit'||off+len<=song.samples.length),label+' range');
+  assert.ok(Number.isFinite(amp)&&amp>0&&Math.abs(pitch-Math.round(pitch))<.001&&pitch>=0&&pitch<=127,label+' valid event');
+  if(role==='kit')continue;
+  const i=Math.min(states.length-1,Math.floor((off+1.00001)/width)),s=states[i],note=pc(pitch);
+  const onset=(off-i*width)*4/width,length=len*4/width,down=Math.abs(onset)<.0599, strong=down||Math.abs(onset-2)<.0599,inChord=s.pcs.has(note);
+  if(role==='pad'&&Math.abs(onset)<.001)s.anchor.add(note);
+  if(role==='chord'||role==='pad')assert.ok(inChord,label+' chord/pad outside C at '+(i+1));
+  if(role==='bass'){
+   if(down){assert.equal(note,s.root,label+' downbeat bass');s.down=true;}
+   if(!inChord){
+    const next=states[i+1];
+    assert.ok(intent==='approach'&&next&&onset>=3.249&&length<=.501&&[1,11].includes((note-next.root+12)%12)&&off+len<=(i+1)*width+1,label+' invalid bass approach at '+(i+1));approachBass++;
+   }
+  }
+  if(role==='lead'&&!inChord){
+   assert.notEqual(intent,'landing',label+' explicit landing outside C');
+   assert.ok(!strong&&length<=.751,label+' strong/long lead outside C at '+(i+1));passingLead++;
+  }
+  for(let j=i+1;j<states.length&&off+len>j*width+1;j++)assert.ok(states[j].pcs.has(note),label+' incompatible held pitched note across bar '+(j+1));
+ }
+ for(const [i,s] of states.entries()){
+  assert.ok([...s.pcs].every(p=>s.anchor.has(p)),label+' incomplete chord anchor at '+(i+1));
+  if(s.down)downbeatBars++;else sparseBars++;
+ }
+ let leftE=0,rightE=0;for(let i=0;i<song.samples.length;i++){const l=song.samples[i],r=song.right[i];assert.ok(Number.isFinite(l)&&Number.isFinite(r),label+' nonfinite audio');peak=Math.max(peak,Math.abs(l),Math.abs(r));leftE+=l*l;rightE+=r*r;}
+ assert.ok(leftE>0&&rightE>0,label+' silent channel');
+ total++;barsTested+=song.bars;eventsTested+=log.length;genres.add(song.style);
+ console.log(JSON.stringify({label,bars:song.bars,events:log.length}));
+}
+let legacy=0;
+if(process.argv[3]){
+ const old=extract(process.argv[3]);
+ for(const style of [0,1,3,4,7,11,14]){
+  const a=[],b=[],x=old(456,style,.25,'medium',null,a),y=synth(456,style,.25,'medium',null,b);
+  assert.deepEqual(a,b,'legacy trace changed '+style);
+  assert.deepEqual(x.samples,y.samples,'legacy left changed '+style);
+  assert.deepEqual(x.right,y.right,'legacy right changed '+style);legacy++;
+ }
+}
+console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
