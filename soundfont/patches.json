@@ -30,7 +30,18 @@
     "banjo": 105,
     "mandolin": 25,
     "pluck": 25,
-    "choir": 52
+    "choir": 52,
+    "rhythm": 27,
+    "electricPiano": 4,
+    "cello": 42,
+    "steel": 25,
+    "harpsichord": 6,
+    "glass": 98,
+    "drone": 89,
+    "cinematicSwell": 49,
+    "psychoDrone": 91,
+    "reverseGlass": 98,
+    "tapeOsc": 81
   },
   "genres": {
     "Indie melodic": {
