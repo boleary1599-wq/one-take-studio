@@ -771,3 +771,7 @@ Music Making Project Bible (https://docs.google.com/document/d/1cbWhxqc9G5WxJgP_
 
 ### M1 R4.5d.3–5a — Country and Folk bass phrasing (19 December 2026)
 Source audit identified seven remaining genres: Country, Folk, Experimental, Slow electronic, Psychedelic, Minimal pulse, Cinematic. Country/Folk implementation c9665b0ac42d010a568c1588bf948fbb9045413d exact source readback verified. Country uses articulated root/fifth movement and short octave/third variations; Folk sustained roots and occasional fifth/third responses; sparse intro/break. Existing final-bar branch preserved. Editor challenge: four-bar repetition, no actual next-chord walking transition yet, no new kick response, and intro/break bass now enters where previously suppressed; runtime and listening pending. Next verify regression before expanding remaining genres.
+
+
+### M1 R4.5d.5b — Country/Folk harmony verification
+Commit c9665b0ac42d010a568c1588bf948fbb9045413d C3 run 50352412467 completed success; raw logs confirm verdict PASS and H1 hybrid determinism, C harmony and endpoint controls PASS. Backing audio run 50352412833 in progress when checked. Listening remains open. No renderer changes. Next verify audio and extend remaining genres.
