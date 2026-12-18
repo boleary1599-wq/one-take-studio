@@ -775,3 +775,7 @@ Source audit identified seven remaining genres: Country, Folk, Experimental, Slo
 
 ### M1 R4.5d.5b — Country/Folk harmony verification
 Commit c9665b0ac42d010a568c1588bf948fbb9045413d C3 run 50352412467 completed success; raw logs confirm verdict PASS and H1 hybrid determinism, C harmony and endpoint controls PASS. Backing audio run 50352412833 in progress when checked. Listening remains open. No renderer changes. Next verify audio and extend remaining genres.
+
+
+### M1 R4.5d.5c — Country/Folk audio gate closed
+Backing audio run 50352412833 job 155332870498 completed success. Raw logs: Country 12 bars, 316 events, peak .2982954979; Folk 12 bars, 248 events, peak .3701841533. Technical audio and harmony gates passed; listening acceptance remains open. Next Experimental and Psychedelic. No renderer changes.
