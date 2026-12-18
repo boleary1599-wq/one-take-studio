@@ -691,3 +691,6 @@ CEO screenshot confirms live C chords and SAMP failure 'unmapped voice rhythm'. 
 
 ### C3.4 — Actual SoundFont preset audit
 Parsed RIFF/sfbk pdta/phdr from bank blob 298b552d2e9d1307e03e5c5c99d2c046aaed9ec3 after stripping base64 line breaks. 287 preset records, 128 bank-zero records. All 48 mappings (36 defaults, 12 overrides) present; bank 128 program 0 drum preset present. Static preset gate passed; actual rendering, voice quality and all-genre regression remain open.
+
+### C3.11 — Independent C/A genres
+CEO approved composing in one genre and arranging in another. Separate C selector; A defaults to C when A is Surprise me at composition generation, otherwise preserves explicit A selection. A generation retains C snapshot. Cache-bust patches.json and request no-store following live electricPiano error despite verified mapping. Commit 91b8a9ddb5ffd0efbb57b402e60a0df087cfd48a exact source readback verified. Editor caveat: stale cache is a hypothesis; live deployment and rendering unverified; no new metal genre added.
