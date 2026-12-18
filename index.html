@@ -375,7 +375,7 @@ if(bar>5&&bar%13>=4&&bar%13<10)for(let k=0;k<4;k++)if((bar*4+k)%5===0)tone(start
 }else if(style.name==='Garage'){
 const variant=(seed>>>0)%3, riffs=[[0,0,3,7,1,0,5],[0,7,0,6,3,0,10],[0,3,0,8,7,1,0]],riff=riffs[variant],base=activeChord?chord:root+([0,0,5,0][Math.floor(bar/8)%4]);
 const bassSteps=variant===0?[0,1.5,2.5,3.25]:variant===1?[0,.75,2,3]:[0,1,1.75,3.5];
-for(let j=0;j<bassSteps.length;j++){const k=bassSteps[j];if(finalBar&&j>0)break;tone(start+k*beat,beat*.36,hz(base-12+riff[(bar*4+j)%7]),.11,2,'bass','bass');}
+const garagePhrases=[[[0,.62,0,1],[1.5,.25,7,.8],[2.5,.36,0,.95],[3.25,.22,12,.8]],[[0,.38,0,1],[.75,.28,12,.85],[2,.7,7,.95],[3,.32,0,.9]],[[0,.8,0,1],[1.75,.22,7,.8],[2.5,.32,12,.9],[3.5,.2,7,.75]],[[0,.42,0,1],[.75,.2,0,.8],[1.5,.3,7,.9],[2.5,.24,12,.95],[3,.2,7,.8],[3.5,.2,0,.9]]];for(const [k,d,v,a] of (finalBar?[[0,.8,0,1]]:section==='break'?[[0,.9,0,.85],[2,.5,7,.75]]:garagePhrases[localBar%4]))tone(start+k*beat,beat*d,hz(base-12+v),.11*a,2,'bass','bass');
 if(!finalBar&&!(section==='break'&&localBar<2)&&bar%8!==7)for(let k=0;k<8;k++){const step=bar*8+k;if([0,3,5].includes((step+variant)%7)){const note=riff[Math.floor(step/2)%7];tone(start+k*.5*beat,beat*.19,hz(base+12+note),.067,3,'chord','guitar');if(section==='chorus'&&k%2===0)tone(start+k*.5*beat,beat*.16,hz(base+12+note+(bar%3===0?6:7)),.026,3,'chord','guitar');}}
 if(!finalBar&&bar%6>=3&&section!=='intro')tone(start+beat*1.25,beat*1.1,hz(base+19+riff[bar%7]),.028,1,'lead',variant===1?'reed':'organ');
 }else if(style.name==='Experimental'){
@@ -390,7 +390,7 @@ if(bar%8===5)for(let k=0;k<3;k++)tone(start+beat*(2+k*.37),beat*.23,hz(base+24+n
 }
 }else if(style.name==='Dub'){
 const mode=(seed>>>0)%3,base=activeChord?chord:root+([0,0,5,0][Math.floor(bar/8)%4]),motif=[[0,0,7,3],[0,5,0,10],[0,7,5,0]][mode],steps=[[0,1.5,3],[0,.75,2.5],[0,2,3.25]][mode];
-if(finalBar){tone(start,beat*3.95,hz((activeChord?chord:root)-12),.14,2,'bass','bass');tone(start,beat*3.95,hz((activeChord?chord:root)+7),.035,0,'pad','organ');tone(start+2*beat,beat*1.95,hz((activeChord?chord:root)+12),.022,0,'pad','organ');}else for(let j=0;j<steps.length;j++){tone(start+steps[j]*beat,beat*(j===0?1.25:.55),hz(base-12+motif[(bar+j)%4]),.14,2,'bass','bass');}
+if(finalBar){tone(start,beat*3.95,hz((activeChord?chord:root)-12),.14,2,'bass','bass');tone(start,beat*3.95,hz((activeChord?chord:root)+7),.035,0,'pad','organ');tone(start+2*beat,beat*1.95,hz((activeChord?chord:root)+12),.022,0,'pad','organ');}else{const dubPhrases=[[[0,1.65,0,1],[2.5,.65,7,.78]],[[0,.85,0,1],[1.5,.35,12,.72],[2.75,.8,0,.9]],[[0,2.35,0,.95]],[[0,1.1,0,1],[2,.55,7,.8],[3.25,.35,-12,.82]]];for(const [k,d,v,a] of (section==='break'?[[0,2.6,0,.85]]:dubPhrases[localBar%4]))tone(start+k*beat,beat*d,hz(base-12+v),.14*a,2,'bass','bass');}
 if(!finalBar){
 for(let k=0;k<4;k++)if((bar+k+mode)%5!==0&&!(section==='break'&&k%2===0)){const t=start+(k+.5)*beat;for(const interval of [0,3,7]){tone(t,beat*.12,hz(base+12+interval),.028,1,'chord','guitar');if((bar+k)%3===0)for(let e=1;e<=3;e++)tone(t+e*.75*beat,beat*.15,hz(base+12+interval),.014*Math.pow(.55,e-1),1,e%2?'lead':'chord','guitar');}}
 if(bar%8===3||bar%8===6){const t=start+beat*.75,f=hz(base+24+motif[bar%4]);tone(t,beat*.3,f,.055,1,'lead','organ');for(let e=1;e<=4;e++)tone(t+e*.75*beat,beat*.28,f,.035*Math.pow(.58,e-1),1,e%2?'chord':'lead','organ');}
@@ -416,7 +416,7 @@ if(Math.abs(delta)>=.12&&Math.abs(delta)<=.38){const shift=Math.sign(delta)*.04,
 }
 const accent=locked?1.12:.92;tone(start+pos*beat,beat*d,hz(base-12+v),.13*a*accent,2,'bass','bass');}
 if(phase===3&&section!=='break'&&!playedFillHits.length&&chordBars&&chordBars[bar+1]){const target=chordBars[bar+1].midi[0]-12,near=[target-12,target,target+12].reduce((a,b)=>Math.abs(a-(base-12))<=Math.abs(b-(base-12))?a:b);tone(start+3.75*beat,beat*.16,hz(near+(near>=base-12?-1:1)),.095,2,'bass','bass','approach');}
-}else for(let j=0;j<steps.length;j++)tone(start+steps[j]*beat,beat*.7,hz(base-12+notes[(j+bar)%notes.length]),.13,2,'bass','bass');
+}else{const third=activeChord?((activeChord.midi[1]-base+12)%12):3,soulPhrases=[[[0,1.1,0,1],[1.5,.65,7,.8],[3,.55,12,.85]],[[0,.65,0,1],[1.25,.8,third,.82],[2.75,.65,7,.9]],[[0,1.65,0,.95],[2.5,.7,12,.8]],[[0,.9,0,1],[1.5,.4,third,.75],[2.25,.45,7,.85],[3,.55,12,.9]]];for(const [k,d,v,a] of (section==='break'?[[0,2.4,0,.85]]:soulPhrases[localBar%4]))tone(start+k*beat,beat*d,hz(base-12+v),.13*a,2,'bass','bass');}
 for(const k of (funk?[.5,1.25,2.25,3.5]:[.5,2.5]))if(section!=='break'||k===.5)for(const v of [3,7,10])tone(start+k*beat,beat*.16,hz(base+12+v),.026,1,'chord','guitar');
 if(section!=='break')for(const k of [0,2.75])for(const v of [0,3,7,10])tone(start+k*beat,beat*(funk?.45:1.1),hz(base+12+v),.023,1,'chord','electricPiano');
 if(section==='chorus'||bar%4===3)for(const [k,v] of [[1,7],[1.75,10],[3,12]])tone(start+k*beat,beat*.35,hz(base+12+v),.035,1,'lead','organ');
