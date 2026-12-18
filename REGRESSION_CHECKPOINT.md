@@ -694,3 +694,6 @@ Parsed RIFF/sfbk pdta/phdr from bank blob 298b552d2e9d1307e03e5c5c99d2c046aaed9e
 
 ### C3.11 — Independent C/A genres
 CEO approved composing in one genre and arranging in another. Separate C selector; A defaults to C when A is Surprise me at composition generation, otherwise preserves explicit A selection. A generation retains C snapshot. Cache-bust patches.json and request no-store following live electricPiano error despite verified mapping. Commit 91b8a9ddb5ffd0efbb57b402e60a0df087cfd48a exact source readback verified. Editor caveat: stale cache is a hypothesis; live deployment and rendering unverified; no new metal genre added.
+
+### UI — Yellow doors
+CEO approved rounded-top yellow doors for hidden options. CSS applied to native details/summary controls, retaining keyboard interaction and open state, with visual opening effect. Commit 4b04f0fdb63b9cba505dabe47f7af9471fad9f63 source readback verified. Editor caveat: browser appearance unverified; advanced-control relocation and hybrid engine remain separate pending work.
