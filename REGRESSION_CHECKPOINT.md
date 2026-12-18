@@ -751,3 +751,7 @@ Commit 86645be2f9e32af3bb116c6a35416cbf3f728831, exact readback true. Alternate 
 
 ### M1 R4.5a — Cross-genre kick-responsive dynamics
 Commit d8d576a0a1f4cfd7205e1c33406816bba0af576e, exact source readback true. Shared bass tone path now applies genre-specific kick proximity accents for Dub, Jazz lounge, Indie melodic, Garage, Half-time soul, Slow electronic and Chamber pop. Funk existing logic and Motorik unchanged. R4.4 C3 run 50350362089 passed. Editor challenge: current-bar kick context assumes bass scheduling within current bar; gain values provisional; no new melodic phrases or cross-genre fill response yet. Runtime and listening pending.
+
+
+### M1 R4.5b — Dub, Soul and Garage bass phrases
+Commit c8c6505cfca7086de7479ef4832738a4e5f0f909, exact readback true. Distinct four-bar banks: Dub long roots, octave drops and rests; Half-time soul syncopated chord tones; Garage short octave/fifth riffs. Sparse break patterns, Funk/Indie unchanged. Editor challenge: deterministic banks repeat, Garage loses prior seed-dependent bass riff, provisional durations and accents; Jazz/Chamber/Motorik expansion not implemented. Runtime and listening pending.
