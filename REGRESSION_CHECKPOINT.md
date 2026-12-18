@@ -715,3 +715,7 @@ Optional renderer parameters c2359832e70fbf9362e55588f14f9c467f5caa99; per-bar s
 
 ### H1.06 — Hybrid controls integration (19 December 2026 JST)
 Commit 6d6aa0e36cfc7beabab4868711adbca26d3bdc93; source readback verified yellow-door controls and three renderer call sites forwarding secondaryStyle/blendPercent. C3 run 50327615530, job 155246551438, raw logs retrieved: 48 renders, 15 genres, 624 bars, 15102 events, 624 downbeat bars, 695 short weak ornaments, 55 valid bass approaches, peak 0.5533050894737244, PASS; explicit H1 determinism/harmony/endpoint PASS. Backing audio run 50327615539 in_progress. Live URL verification attempted via curl (DNS failure) and web fetch (inaccessible); deployment and browser interaction not verified. Editor: renderer regression does not exercise DOM controls or actual SAMP playback. Default 0%, secondary Dub, 5% increments. Technical renderer PASS, UI acceptance OPEN.
+
+
+### M1 R1 — Drum phrase variation pilot (19 December 2026)
+CEO audition identified mechanical drums, bass and pitched accompaniment. R1 renderer commit c7e57ac1b2238f27138a62e7c6278318c837d328; source readback verified. Four-bar deterministic kick variations for Dub, Funk, Jazz lounge, Indie melodic and Garage; generic variation for other non-Motorik styles, preserving break/outro and Motorik. Editor challenge: existing section rules can still suppress or duplicate hits; this is a limited groove pilot, not full drummer musicianship. Regression and listening acceptance pending. R2 fills, kit articulation and transitions remain open.
