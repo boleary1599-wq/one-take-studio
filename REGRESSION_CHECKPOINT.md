@@ -723,3 +723,7 @@ CEO audition identified mechanical drums, bass and pitched accompaniment. R1 ren
 
 ### M1 R3.4d — Drum groove clock integration (19 December 2026)
 Renderer commit ac500a61035c05f9563c322809a3720117d914d8; exact source readback verified. Shared grooveTime helper connected to kick/snare/hat scheduling, provisional genre profiles, bounded bar-local offsets. Editor challenge: Jazz pre-swung .67 positions must not be swung twice; helper leaves off-grid positions unchanged, but other Jazz offbeats and snare offsets need audition. Existing random jitter retained; Motorik profile adds no swing, boundary clamping may change original timing. Bass not connected. Regression and listening acceptance pending; no full pass claimed.
+
+
+### M1 R3.4e — Shared bass groove clock (19 December 2026)
+Commit 630689c9059ca46f221ad7aacc354394b665a7b2 exact source readback verified. Bass timing now passes through grooveTime before fitHarmonyEvent; active per-bar hybrid genre used, downbeat unchanged, adjusted duration bounded by bar end. Editor challenge: off-grid existing Indie phrasing receives additional bass offset; timing changes may affect strong-beat classification, note overlap and deterministic audio. Regression and listening pending; no melodic bass phrase expansion claimed.
