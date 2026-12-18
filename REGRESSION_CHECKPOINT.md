@@ -759,3 +759,7 @@ Commit c8c6505cfca7086de7479ef4832738a4e5f0f909, exact readback true. Distinct f
 
 ### M1 R4.5b second batch — Jazz, Chamber pop, Motorik
 Commit cb7b970a1d92597db6e183b8e883e39c0912e96f, exact readback true. Jazz walking chord-tone lines and short next-chord approach; Chamber lyrical four-bar phrases; Motorik quarter pulse preserved with eighth-bar octave and modest accents. Prior Dub/Soul/Garage C3 run 50350831670 passed. Editor challenge: Jazz walking contour repeats and approach clearance needs rendered audit; Motorik downbeat root changes old seed motif; provisional listening and runtime pending.
+
+
+### M1 R4.5c — Cross-genre harmony regression (19 December 2026)
+Commit cb7b970a1d92597db6e183b8e883e39c0912e96f tested by run 50351103592, job 155328283687. Raw logs inspected: 48 renders, 624 bars, 15,222 events, 624 downbeat bars, zero sparse bars, 695 short weak lead ornaments, 63 valid next-root bass approaches, peak 0.5067986249923706; verdict PASS; H1 hybrid determinism, C harmony and endpoint controls PASS. Backing audio run 50351103588 in progress when checked. Editor challenge: harmonic regression does not prove musical feel, bass note clearance or SAMP/browser listening acceptance. No renderer change. Next verify backing audio and expand remaining genre-specific bass phrases after confirming governing project requirements.
