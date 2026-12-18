@@ -719,3 +719,7 @@ Commit 6d6aa0e36cfc7beabab4868711adbca26d3bdc93; source readback verified yellow
 
 ### M1 R1 — Drum phrase variation pilot (19 December 2026)
 CEO audition identified mechanical drums, bass and pitched accompaniment. R1 renderer commit c7e57ac1b2238f27138a62e7c6278318c837d328; source readback verified. Four-bar deterministic kick variations for Dub, Funk, Jazz lounge, Indie melodic and Garage; generic variation for other non-Motorik styles, preserving break/outro and Motorik. Editor challenge: existing section rules can still suppress or duplicate hits; this is a limited groove pilot, not full drummer musicianship. Regression and listening acceptance pending. R2 fills, kit articulation and transitions remain open.
+
+
+### M1 R3.4d — Drum groove clock integration (19 December 2026)
+Renderer commit ac500a61035c05f9563c322809a3720117d914d8; exact source readback verified. Shared grooveTime helper connected to kick/snare/hat scheduling, provisional genre profiles, bounded bar-local offsets. Editor challenge: Jazz pre-swung .67 positions must not be swung twice; helper leaves off-grid positions unchanged, but other Jazz offbeats and snare offsets need audition. Existing random jitter retained; Motorik profile adds no swing, boundary clamping may change original timing. Bass not connected. Regression and listening acceptance pending; no full pass claimed.
