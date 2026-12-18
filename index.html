@@ -399,7 +399,18 @@ if(section==='chorus'&&bar%4<2)tone(start,beat*3.5,hz(base+7),.025,0,'pad','orga
 }else if(style.name==='Funk'||style.name==='Half-time soul'){
 const funk=style.name==='Funk',mode=(seed>>>0)%3,base=activeChord?chord:finalBar?root:chord,notes=[[0,7,12,3,5],[0,3,7,10,12],[0,12,7,5,3]][mode],steps=funk?[0,.75,1.5,2.5,3.25]:[0,1.5,2.75];
 if(finalBar){tone(start,beat*3.95,hz((activeChord?chord:root)-12),.12,2,'bass','bass');for(const v of [0,3,7,10])tone(start,beat*3.95,hz((activeChord?chord:root)+12+v),.025,1,'chord','organ');}
-else{for(let j=0;j<steps.length;j++)tone(start+steps[j]*beat,beat*(funk?.36:.7),hz(base-12+notes[(j+bar)%notes.length]),.13,2,'bass','bass');
+else{if(funk){
+const phase=localBar%4,third=activeChord?((activeChord.midi[1]-base+12)%12):3,fifth=activeChord?((activeChord.midi[2]-base+12)%12):7;
+const phrases=[
+[[0,.62,0,1],[.75,.18,fifth,.73],[1.5,.38,12,.91],[2.25,.20,third,.76],[3,.55,0,.93]],
+[[0,.35,0,1],[.5,.24,third,.72],[1.25,.62,fifth,.88],[2.5,.22,12,.79],[3.25,.38,fifth,.86]],
+[[0,1.1,0,.96],[1.5,.22,12,.8],[1.75,.18,fifth,.68],[2.5,.72,third,.88]],
+[[0,.46,0,1],[.75,.22,third,.76],[1.25,.30,fifth,.87],[2,.24,12,.95],[2.5,.20,fifth,.77],[3,.18,third,.71],[3.5,.19,0,.8]]
+];
+const phrase=section==='break'?[[0,1.35,0,.85],[2.5,.45,fifth,.72]]:phrases[phase];
+for(const [k,d,v,a] of phrase)tone(start+k*beat,beat*d,hz(base-12+v),.13*a,2,'bass','bass');
+if(phase===3&&section!=='break'&&chordBars&&chordBars[bar+1]){const target=chordBars[bar+1].midi[0]-12,near=[target-12,target,target+12].reduce((a,b)=>Math.abs(a-(base-12))<=Math.abs(b-(base-12))?a:b);tone(start+3.75*beat,beat*.16,hz(near+(near>=base-12?-1:1)),.095,2,'bass','bass','approach');}
+}else for(let j=0;j<steps.length;j++)tone(start+steps[j]*beat,beat*.7,hz(base-12+notes[(j+bar)%notes.length]),.13,2,'bass','bass');
 for(const k of (funk?[.5,1.25,2.25,3.5]:[.5,2.5]))if(section!=='break'||k===.5)for(const v of [3,7,10])tone(start+k*beat,beat*.16,hz(base+12+v),.026,1,'chord','guitar');
 if(section!=='break')for(const k of [0,2.75])for(const v of [0,3,7,10])tone(start+k*beat,beat*(funk?.45:1.1),hz(base+12+v),.023,1,'chord','electricPiano');
 if(section==='chorus'||bar%4===3)for(const [k,v] of [[1,7],[1.75,10],[3,12]])tone(start+k*beat,beat*.35,hz(base+12+v),.035,1,'lead','organ');
