@@ -735,3 +735,7 @@ Commit 9f2d5d934970419673b2dc385c3bceea77a2982a exact renderer readback verified
 
 ### M1 R4.1 — Funk kick-responsive bass accents
 Commit bd190460aa259ad7f50aeab8af2d22adc6f186e8 exact source readback verified. Record actual scheduled kick onsets after section suppression and human timing; Funk bass phrase notes within min(.09 beat,45ms) receive 1.12 gain, others .92. Previous Funk phrase C3 run 50349302147 completed success; backing audio in progress. Editor challenge: proximity only, not dynamic response to kick velocity or phrasing; provisional gain and window, no listening approval. New regression pending.
+
+
+### M1 R4.2 — Funk bass anticipation and response
+Commit e3e99518ba55efa5666ee1b3f20a9fa6d4d34c6a exact readback verified. Unlocked offbeats near actual kicks can shift .04 beat toward the kick, with nominal neighboring-note clearance; beats one and three, breaks and chromatic turnaround preserved. R4.1 C3 run 50349523082 passed. Editor challenge: shifted off-grid notes may bypass subdivision swing; nominal clearance is not proof of rendered clearance. Provisional timing, runtime and listening pending.
