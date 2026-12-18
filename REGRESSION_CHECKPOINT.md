@@ -688,3 +688,6 @@ CEO direction: composition underpins genre rules, not replaces them. C3.1 d4377a
 
 ### C3.3 — SAMP mapping repair
 CEO screenshot confirms live C chords and SAMP failure 'unmapped voice rhythm'. Added default rhythm and ten missing renderer voice aliases to GM patch map, preserving existing genre overrides. Commit 33fb59f538ad5fc302921ad867e427d93890a168; exact readback verified. Patch choices are provisional timbral approximations; live rendering and preset availability not yet verified.
+
+### C3.4 — Actual SoundFont preset audit
+Parsed RIFF/sfbk pdta/phdr from bank blob 298b552d2e9d1307e03e5c5c99d2c046aaed9ec3 after stripping base64 line breaks. 287 preset records, 128 bank-zero records. All 48 mappings (36 defaults, 12 overrides) present; bank 128 program 0 drum preset present. Static preset gate passed; actual rendering, voice quality and all-genre regression remain open.
