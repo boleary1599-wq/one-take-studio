@@ -739,3 +739,7 @@ Commit bd190460aa259ad7f50aeab8af2d22adc6f186e8 exact source readback verified. 
 
 ### M1 R4.2 — Funk bass anticipation and response
 Commit e3e99518ba55efa5666ee1b3f20a9fa6d4d34c6a exact readback verified. Unlocked offbeats near actual kicks can shift .04 beat toward the kick, with nominal neighboring-note clearance; beats one and three, breaks and chromatic turnaround preserved. R4.1 C3 run 50349523082 passed. Editor challenge: shifted off-grid notes may bypass subdivision swing; nominal clearance is not proof of rendered clearance. Provisional timing, runtime and listening pending.
+
+
+### M1 R4.3 — Space for late drum embellishments
+Commit a5da090a710fe69eb4bc902dd0265218bfbfc806, exact source readback true. Funk bass phrase yields to actual scheduled late non-eighth-grid snare/hat hits, shortening preceding notes and omitting later notes and chromatic approach; downbeat preserved. R4.2 C3 run 50349833116 passed. Editor challenge: heuristic detects embellishments rather than all fills; nominal clearance can be affected by groove timing; listening and regression pending.
