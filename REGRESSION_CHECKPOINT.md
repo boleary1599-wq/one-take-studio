@@ -743,3 +743,7 @@ Commit e3e99518ba55efa5666ee1b3f20a9fa6d4d34c6a exact readback verified. Unlocke
 
 ### M1 R4.3 — Space for late drum embellishments
 Commit a5da090a710fe69eb4bc902dd0265218bfbfc806, exact source readback true. Funk bass phrase yields to actual scheduled late non-eighth-grid snare/hat hits, shortening preceding notes and omitting later notes and chromatic approach; downbeat preserved. R4.2 C3 run 50349833116 passed. Editor challenge: heuristic detects embellishments rather than all fills; nominal clearance can be affected by groove timing; listening and regression pending.
+
+
+### M1 R4.4 — Alternating Funk turnarounds
+Commit 86645be2f9e32af3bb116c6a35416cbf3f728831, exact readback true. Alternate four-bar drum-led fills (hat/snare) and bass-led endings (late drums withdrawn), section endings favor drummer. Existing R4.3 fill response and R2 chromatic approach coordinate the bass. R4.3 C3 run 50350002996 passed. Editor challenge: short sections may never reach bass-led ending; existing verse suppression may remove fills; audio and listening pending.
