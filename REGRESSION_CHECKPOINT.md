@@ -747,3 +747,7 @@ Commit a5da090a710fe69eb4bc902dd0265218bfbfc806, exact source readback true. Fun
 
 ### M1 R4.4 — Alternating Funk turnarounds
 Commit 86645be2f9e32af3bb116c6a35416cbf3f728831, exact readback true. Alternate four-bar drum-led fills (hat/snare) and bass-led endings (late drums withdrawn), section endings favor drummer. Existing R4.3 fill response and R2 chromatic approach coordinate the bass. R4.3 C3 run 50350002996 passed. Editor challenge: short sections may never reach bass-led ending; existing verse suppression may remove fills; audio and listening pending.
+
+
+### M1 R4.5a — Cross-genre kick-responsive dynamics
+Commit d8d576a0a1f4cfd7205e1c33406816bba0af576e, exact source readback true. Shared bass tone path now applies genre-specific kick proximity accents for Dub, Jazz lounge, Indie melodic, Garage, Half-time soul, Slow electronic and Chamber pop. Funk existing logic and Motorik unchanged. R4.4 C3 run 50350362089 passed. Editor challenge: current-bar kick context assumes bass scheduling within current bar; gain values provisional; no new melodic phrases or cross-genre fill response yet. Runtime and listening pending.
