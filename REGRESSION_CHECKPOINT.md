@@ -763,3 +763,7 @@ Commit cb7b970a1d92597db6e183b8e883e39c0912e96f, exact readback true. Jazz walki
 
 ### M1 R4.5c — Cross-genre harmony regression (19 December 2026)
 Commit cb7b970a1d92597db6e183b8e883e39c0912e96f tested by run 50351103592, job 155328283687. Raw logs inspected: 48 renders, 624 bars, 15,222 events, 624 downbeat bars, zero sparse bars, 695 short weak lead ornaments, 63 valid next-root bass approaches, peak 0.5067986249923706; verdict PASS; H1 hybrid determinism, C harmony and endpoint controls PASS. Backing audio run 50351103588 in progress when checked. Editor challenge: harmonic regression does not prove musical feel, bass note clearance or SAMP/browser listening acceptance. No renderer change. Next verify backing audio and expand remaining genre-specific bass phrases after confirming governing project requirements.
+
+
+### M1 R4.5d.1–2 — Governing Bible recovered; backing audio verified (19 December 2026)
+Music Making Project Bible (https://docs.google.com/document/d/1cbWhxqc9G5WxJgP_iX0RRgZg7yRtbZBE/edit) and Universal Project Protocol read. Backing audio run 50351103588 job 155328283396 completed successfully on cb7b970a1d92597db6e183b8e883e39c0912e96f. Raw logs confirm all 15 C3.5 twelve-bar genre renders passed finite-sample, non-silence and peak below 1 assertions; peak range 0.250660181–0.463508159. Editor challenge: peak tests do not establish instrument balance, subjective groove or browser/SAMP playback. Next R4.5d.3 inspect remaining bass patterns. No renderer changes.
