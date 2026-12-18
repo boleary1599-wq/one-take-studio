@@ -45,11 +45,11 @@ let landed=0;for(const [i,events] of landingEvents.entries())for(const e of even
 assert.ok(landed>0);
 let total=0,barsTested=0,eventsTested=0,passingLead=0,approachBass=0,peak=0,downbeatBars=0,sparseBars=0;
 const genres=new Set();
-for(const {plan,seed,feel} of fixtures)for(let style=0;style<15;style++){
+for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...Array.from({length:15},(_,i)=>[i,-1,0]),[14,1,30]]){
  const snapshot=JSON.stringify(plan);
  const expected=plan.sections.flatMap(s=>s.chords.flatMap(c=>Array(c.bars).fill(c)));
- const log=[],song=synth(seed,style,1,feel,null,log,null,plan);
- const label=plan.genre+' → '+song.style;
+ const log=[],song=synth(seed,style,1,feel,null,log,null,plan,secondary,blend);
+ const label=plan.genre+' → '+song.style+(blend?' / Dub '+blend+'%':'');
  assert.equal(JSON.stringify(plan),snapshot,label+' input mutation');
  assert.equal(song.bars,expected.length,label+' bars');
  assert.deepEqual(song.sections,plan.sections.map(s=>[s.type,s.bars]),label+' sections');
@@ -96,3 +96,11 @@ if(process.argv[3]){
  }
 }
 console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
+
+// H1: compare actual PCM and event traces, not merely metadata.
+const renderHybrid=(primary,secondary,blend)=>{const trace=[];const song=synth(1599,primary,1,'medium',null,trace,null,fixtures[0].plan,secondary,blend);return {song,trace};};
+const equalRender=(a,b,label)=>{assert.deepEqual(a.trace,b.trace,label+' trace');assert.deepEqual(a.song.samples,b.song.samples,label+' left');assert.deepEqual(a.song.right,b.song.right,label+' right');assert.equal(a.song.tempo,b.song.tempo,label+' tempo');};
+const primary=renderHybrid(14,-1,0),secondary=renderHybrid(1,-1,0),hybrid=renderHybrid(14,1,30);
+equalRender(primary,renderHybrid(14,1,0),'zero blend');equalRender(secondary,renderHybrid(14,1,100),'full blend');equalRender(hybrid,renderHybrid(14,1,30),'determinism');
+assert.notDeepEqual(hybrid.trace,primary.trace,'hybrid must change events');assert.notDeepEqual(hybrid.trace,secondary.trace,'hybrid must differ from pure Dub');assert.equal(hybrid.song.tempo,primary.song.tempo);assert.deepEqual(hybrid.song.sections,primary.song.sections);
+console.log('H1 hybrid determinism, C harmony and endpoint controls PASS');
