@@ -787,3 +787,7 @@ User requested larger lyrics. Found 14px !important override in index.html defea
 
 ## LP3 F2 — 19 December 2026
 Duration selector was bypassed by fixed C section lengths. Interactive generation now opts into fitCompositionDuration at actual backing tempo, repeating approved section chord patterns and rebuilding bar indices to nearest whole bar. Both PRO and SAMP share synthBacking. Existing non-opt-in composition tests retain original lengths. Commit b6b907b9b547376a1ac8f2912afeff84e6132a35; exact source readback passed; 414 helper checks across 55–192 BPM and 1–3 minutes passed for duration rounding, coverage and chord preservation. Full audio rendering, deployment and listening remain unverified. Next F3 monitor/playback gain parity.
+
+
+## LP3 F3 — 19 December 2026
+Monitor uses .5 media gain while mix playback previously used 1 plus normalization. Preview now compensates baseline backing stem and applied master gain, capped at unity; per-blob preview level retained for original/edited comparisons. Export mastering unchanged; intentional backing edits retained. Commit 5bbc1d67a9b85155359278791ae60c894b29e703 exact source readback passed; 25 gain arithmetic cases passed. Actual perceived loudness, vocal contribution, EQ/limiter effects, browser and deployment remain unverified. Next F4 singable lyric transformation.
