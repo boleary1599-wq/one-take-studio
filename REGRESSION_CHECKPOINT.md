@@ -841,3 +841,7 @@ CEO requested one point smaller and a more literary italic serif. Lyric draft CS
 
 ## HB2a — expressive lead timing pilot (20 December 2026)
 Commit 3d1062842c9fa85f8516ec7166eb508e2f1fcd01 exact full source readback passed. Shared lead scheduling now applies existing genre groove clock, bounded anticipation, deterministic phrase accents and variable note gates before harmony fitting. Motorik and Minimal pulse timing remain straight; explicit landings retain timing. PRO and SAMP share event timing/gain trace. Editor challenge: fixed slot accents and gates are not true phrase-aware legato, and shifted ornaments can change harmony classification; actual overlap, regression and listening unverified. Vibrato, bends, slides and instrument-specific pitch control remain open. Next verify harmony/audio regression before extending pitch expression.
+
+
+## Dam0n — typography follow-up (20 December 2026)
+CEO liked the italic serif and requested +1.5pt and removal of the Random song structure · independent harmony caption. Responsive lyric size increased by 2 CSS px; caption text removed. Commit 6c2c5dbe33711aba79208552ad8b5754c74f0c40 exact source readback passed. Font and audio unchanged. Editor limitation: empty paragraph remains; live visual acceptance and deployment unverified.
