@@ -779,3 +779,7 @@ Commit c9665b0ac42d010a568c1588bf948fbb9045413d C3 run 50352412467 completed suc
 
 ### M1 R4.5d.5c — Country/Folk audio gate closed
 Backing audio run 50352412833 job 155332870498 completed success. Raw logs: Country 12 bars, 316 events, peak .2982954979; Folk 12 bars, 248 events, peak .3701841533. Technical audio and harmony gates passed; listening acceptance remains open. Next Experimental and Psychedelic. No renderer changes.
+
+
+## LP3 recording feedback F1 — 19 December 2026
+User requested larger lyrics. Found 14px !important override in index.html defeating earlier responsive rule. Replaced both lyricDraft and panel lyrics with clamp(24px,3vw,34px), line-height 1.5. Commit 6a365db5f9f9b5caa6fa911c69ca1c6b0081c6b5; exact full source readback matched. Scoped CSS-only change. Browser rendering and Pages deployment not yet verified; no listening approval claimed. Next F2: restore requested 120–180 second duration without breaking composition harmony authority.
