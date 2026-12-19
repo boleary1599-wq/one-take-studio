@@ -795,3 +795,7 @@ Monitor uses .5 media gain while mix playback previously used 1 plus normalizati
 
 ## LP3 F4 — 19 December 2026
 User specified light tweaks. Added conservative line polish to cut-up generation before locked-line merging: common contractions and stray edge punctuation only; no new imagery, no rewriting of unusual vocabulary. Source attribution retained. Commit 31c3ed4f7623ed60d77639c7a9978ee56836097e exact source readback passed; four helper examples passed. Browser and musical singability unverified; no claim of semantic word-order repair. Next F5 source diversity.
+
+
+## LP3 F5 — 19 December 2026
+Balanced fragment selection by work usage rather than entry count, retaining collage locality and keyword filtering. Commit 571f282aa64fa734c696d386f57668b39e12f2fa exact readback passed. Actual extracted generator tested 30 times with synthetic 100:5 skew, six works available, 6–6 works represented per result. Real corpus/browser listening not yet verified. Next F6 sleeve artwork.
