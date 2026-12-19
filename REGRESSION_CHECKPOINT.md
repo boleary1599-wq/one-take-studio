@@ -783,3 +783,7 @@ Backing audio run 50352412833 job 155332870498 completed success. Raw logs: Coun
 
 ## LP3 recording feedback F1 — 19 December 2026
 User requested larger lyrics. Found 14px !important override in index.html defeating earlier responsive rule. Replaced both lyricDraft and panel lyrics with clamp(24px,3vw,34px), line-height 1.5. Commit 6a365db5f9f9b5caa6fa911c69ca1c6b0081c6b5; exact full source readback matched. Scoped CSS-only change. Browser rendering and Pages deployment not yet verified; no listening approval claimed. Next F2: restore requested 120–180 second duration without breaking composition harmony authority.
+
+
+## LP3 F2 — 19 December 2026
+Duration selector was bypassed by fixed C section lengths. Interactive generation now opts into fitCompositionDuration at actual backing tempo, repeating approved section chord patterns and rebuilding bar indices to nearest whole bar. Both PRO and SAMP share synthBacking. Existing non-opt-in composition tests retain original lengths. Commit b6b907b9b547376a1ac8f2912afeff84e6132a35; exact source readback passed; 414 helper checks across 55–192 BPM and 1–3 minutes passed for duration rounding, coverage and chord preservation. Full audio rendering, deployment and listening remain unverified. Next F3 monitor/playback gain parity.
