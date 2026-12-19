@@ -541,13 +541,14 @@ async function studioSoundFont(spec){
     if(!Number.isFinite(vel)||off<0||off>=frames||len<=0||Math.abs(note-pitch)>.01)throw Error('event '+[off,len,inst,pitch]);
     counts[name]=(counts[name]||0)+1;
     queue.push([off,ch,note,vel],[Math.min(frames,off+len),ch,note,0]);
+    if(role==='lead'&&['strings','flute','brass','clarinet','trumpet','cello','steel','reed','electronic','guitar','acoustic'].includes(inst)&&len>rate*.22){const u=.5+.5*Math.sin(spec.seed*.001+off*.00071+note),delay=.10+.12*u,depth=240+340*u,speed=4.4+1.6*u;const bend=['steel','guitar','trumpet','electronic'].includes(inst)&&u>.65;for(let k=0;k<len;k+=Math.round(rate*.012)){const t=k/rate,remaining=(len-k)/rate,ramp=Math.min(1,Math.max(0,(t-delay)/.18),remaining/.04),slide=bend?-950*Math.max(0,1-t/.085):0;queue.push([off+k,ch,note,-1,Math.round(8192+slide+depth*ramp*Math.sin(2*Math.PI*speed*t))]);}queue.push([Math.min(frames,off+len),ch,note,-1,8192]);}
   }
   if(!Object.keys(patches).every(k=>counts[k]))throw Error(JSON.stringify(counts));
   const pcm=[new Float32Array(frames),new Float32Array(frames)];
   let pos=0;
   function advance(t){while(pos<t){const n=Math.min(128,t-pos);s.process(...pcm,pos,n);pos+=n}}
-  for(const [t,ch,key,v] of queue.sort((a,b)=>a[0]-b[0]||a[3]-b[3])){
-    advance(t);if(v)s.noteOn(ch,key,v);else s.noteOff(ch,key);
+  for(const [t,ch,key,v,pitch] of queue.sort((a,b)=>a[0]-b[0]||a[3]-b[3])){
+    advance(t);if(v===-1)s.pitchWheel(ch,pitch,key);else if(v)s.noteOn(ch,key,v);else s.noteOff(ch,key);
   }
   advance(frames);
 
