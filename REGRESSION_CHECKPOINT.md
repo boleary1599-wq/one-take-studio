@@ -791,3 +791,7 @@ Duration selector was bypassed by fixed C section lengths. Interactive generatio
 
 ## LP3 F3 — 19 December 2026
 Monitor uses .5 media gain while mix playback previously used 1 plus normalization. Preview now compensates baseline backing stem and applied master gain, capped at unity; per-blob preview level retained for original/edited comparisons. Export mastering unchanged; intentional backing edits retained. Commit 5bbc1d67a9b85155359278791ae60c894b29e703 exact source readback passed; 25 gain arithmetic cases passed. Actual perceived loudness, vocal contribution, EQ/limiter effects, browser and deployment remain unverified. Next F4 singable lyric transformation.
+
+
+## LP3 F4 — 19 December 2026
+User specified light tweaks. Added conservative line polish to cut-up generation before locked-line merging: common contractions and stray edge punctuation only; no new imagery, no rewriting of unusual vocabulary. Source attribution retained. Commit 31c3ed4f7623ed60d77639c7a9978ee56836097e exact source readback passed; four helper examples passed. Browser and musical singability unverified; no claim of semantic word-order repair. Next F5 source diversity.
