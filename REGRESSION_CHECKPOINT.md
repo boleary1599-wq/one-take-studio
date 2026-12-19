@@ -845,3 +845,7 @@ Commit 3d1062842c9fa85f8516ec7166eb508e2f1fcd01 exact full source readback passe
 
 ## Dam0n — typography follow-up (20 December 2026)
 CEO liked the italic serif and requested +1.5pt and removal of the Random song structure · independent harmony caption. Responsive lyric size increased by 2 CSS px; caption text removed. Commit 6c2c5dbe33711aba79208552ad8b5754c74f0c40 exact source readback passed. Font and audio unchanged. Editor limitation: empty paragraph remains; live visual acceptance and deployment unverified.
+
+
+## HB2b.1 — procedural lead vibrato pilot (20 December 2026)
+Commit 9fb2883022c36ef7daf76e8d6299d0c7f5f31e65 exact source readback passed. Lead modulation variable now has deterministic note-dependent depth, rate 4.4–6 Hz, onset delay .10–.22s and gradual ramp for selected sustained instruments. Editor challenge: phase modulation is not calibrated pitch vibrato; only oscillator branches consuming v are affected, plucked strings and SAMP unchanged. Runtime regression, listening, bends/slides and true phrase articulation remain open. No full musical acceptance claimed.
