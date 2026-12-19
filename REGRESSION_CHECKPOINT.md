@@ -803,3 +803,7 @@ Balanced fragment selection by work usage rather than entry count, retaining col
 
 ## LP3 C independent pilot — 19 December 2026
 User live feedback: two-minute duration restored, chords good, lyrics too large; midpoint CSS commit b629d56b3641e3e82e0ecb423ec6546332859121. Independent composition pilot uses five seeded song forms and seeded harmonic vocabulary banks, not arrangement genre. Legacy compose preserved. Engine commit 139ac5b6ee2633024589a97757d0e431e370d192; UI integration 738c0ff234bab9321e410abdf16a6cddb68f50f7; obsolete selector removed. 1500 deterministic comparisons passed across 100 seeds and 15 genre arguments; source readback passed. These are composition tests, not audio renders. Lyric-to-section mapping and minimal semantic adaptation need further work; full browser and audio regression pending. F6 sleeve remains open.
+
+
+## LP3 live feedback — compact lyric window
+Seven rows, 120–210px responsive height, internal scroll and vertical resize. Commit fc76662104335f98cf1a948818fe5b6807a6524a source readback passed. User reports SAMP still chunky/MIDI-like; prioritize performance realism. Viewport and listening checks pending.
