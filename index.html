@@ -797,12 +797,12 @@ function cutUp(songs,query='',size='mixed',random=Math.random,collage=50){
  if(!candidates.length)return null;
  const groups=new Map();
  for(const c of candidates){if(!groups.has(c.work))groups.set(c.work,[]);groups.get(c.work).push(c);}
- const tokens=[],used=new Set(),fragmentLengths=[];let lastWork=null,previousSong=null;
+ const tokens=[],used=new Set(),fragmentLengths=[],workUsage=new Map();let lastWork=null,previousSong=null;
  for(let attempts=0;tokens.length<160&&attempts<640;attempts++){
    const same=lastWork&&groups.get(lastWork);
    const local=same&&random()<(1-amount/100)*.85&&same.length>1;
    const preferred=local?same.filter(c=>c.song!==previousSong):candidates.filter(c=>c.song!==previousSong);
-   const chosen=pick(preferred.length?preferred:candidates);
+   const eligible=preferred.length?preferred:candidates;const availableWorks=[...new Set(eligible.map(c=>c.work))];const least=Math.min(...availableWorks.map(w=>workUsage.get(w)||0));const balanced=availableWorks.filter(w=>(workUsage.get(w)||0)<=least+Math.floor((100-amount)/50));const chosenWork=pick(balanced);const chosen=pick(eligible.filter(c=>c.work===chosenWork));
    let cap=Math.min(maxWords,chosen.words.length-1,160-tokens.length);
    // Never consume an entire source entry. Preserve contiguous source words.
    if(size==='phrase')cap=Math.min(cap,5);
@@ -816,7 +816,7 @@ function cutUp(songs,query='',size='mixed',random=Math.random,collage=50){
    used.add(key);
    const source=chosen.song.collection+' / '+chosen.song.title;
    for(const word of words)tokens.push({word,source});
-   fragmentLengths.push(words.length);lastWork=chosen.work;previousSong=chosen.song;
+   fragmentLengths.push(words.length);workUsage.set(chosen.work,(workUsage.get(chosen.work)||0)+1);lastWork=chosen.work;previousSong=chosen.song;
  }
  if(tokens.length<16)return null;
  const count=4*Math.max(1,Math.floor(tokens.length/20));
