@@ -837,3 +837,7 @@ CEO clarified: C (Composition) supplies the initial chords and song structure; A
 
 ## Dam0n — lyric typography refinement (20 December 2026)
 CEO requested one point smaller and a more literary italic serif. Lyric draft CSS now uses Baskerville with Palatino, Book Antiqua and Georgia fallbacks, italic, and a responsive size reduced by 1pt (1.333 CSS px). Existing height, scrolling and line height preserved. Commit 8506c77151ef524be38cc6e07363cfa2d73b1cab exact full source readback passed. Editor limitation: installed font varies by device; live deployment and visual acceptance unverified. No audio changes.
+
+
+## HB2a — expressive lead timing pilot (20 December 2026)
+Commit 3d1062842c9fa85f8516ec7166eb508e2f1fcd01 exact full source readback passed. Shared lead scheduling now applies existing genre groove clock, bounded anticipation, deterministic phrase accents and variable note gates before harmony fitting. Motorik and Minimal pulse timing remain straight; explicit landings retain timing. PRO and SAMP share event timing/gain trace. Editor challenge: fixed slot accents and gates are not true phrase-aware legato, and shifted ornaments can change harmony classification; actual overlap, regression and listening unverified. Vibrato, bends, slides and instrument-specific pitch control remain open. Next verify harmony/audio regression before extending pitch expression.
