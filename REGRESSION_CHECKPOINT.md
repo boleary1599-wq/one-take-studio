@@ -811,3 +811,7 @@ Seven rows, 120–210px responsive height, internal scroll and vertical resize. 
 
 ## PR1 — expressive chord attacks pilot
 Commit bbbf44304980496ad4759312c13120018b6087ad verified by exact source readback. Guitar/acoustic and keyboard chord events receive bounded pitch-class-dependent attack offsets, alternating direction by bar/stroke and accent variation. Other instruments unchanged. 2880 helper bounds checks passed. This is not physical string voicing; pitch-class ordering is a provisional approximation. Audio regression, SAMP trace playback and listening remain unverified. Next: true grouped chord voicing and instrument-specific articulation.
+
+
+## PR2a — instrument articulation pilot
+Commit 62747f593a2e9ae12d9429300aaacf96b4042579 exact source readback passed. Short guitar chords gated to 78%, sustained to 94%; keys 88/97%; bass 88/96%; offbeat accents differentiated. Lead/pad unaffected. 1728 helper bounds/scope checks passed. No audio or perceptual verification; physical voicing remains PR2b. Preserve existing harmony and sample selection.
