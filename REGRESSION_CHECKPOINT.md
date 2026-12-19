@@ -849,3 +849,7 @@ CEO liked the italic serif and requested +1.5pt and removal of the Random song s
 
 ## HB2b.1 — procedural lead vibrato pilot (20 December 2026)
 Commit 9fb2883022c36ef7daf76e8d6299d0c7f5f31e65 exact source readback passed. Lead modulation variable now has deterministic note-dependent depth, rate 4.4–6 Hz, onset delay .10–.22s and gradual ramp for selected sustained instruments. Editor challenge: phase modulation is not calibrated pitch vibrato; only oscillator branches consuming v are affected, plucked strings and SAMP unchanged. Runtime regression, listening, bends/slides and true phrase articulation remain open. No full musical acceptance claimed.
+
+
+## HB2b.2 — SAMP expressive pitch pilot (20 December 2026)
+Commit 3f275c603f4572b0eb4cf4af3d8dc48776d1aef1 exact source readback passed. Verified bundled SpessaSynth API pitchWheel(channel,pitch,midiNote). Added per-note delayed variable vibrato and selective upward scoops on longer lead notes, with neutral reset. Editor challenge: same-channel same-pitch overlaps and release tails may interfere; wheel range depends on patch, no calibrated cents or true inter-note slides yet. Runtime regression, live deployment and listening remain unverified. Next test same-seed PRO/SAMP, harmony, overlaps and audio before acceptance.
