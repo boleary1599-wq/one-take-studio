@@ -815,3 +815,7 @@ Commit bbbf44304980496ad4759312c13120018b6087ad verified by exact source readbac
 
 ## PR2a — instrument articulation pilot
 Commit 62747f593a2e9ae12d9429300aaacf96b4042579 exact source readback passed. Short guitar chords gated to 78%, sustained to 94%; keys 88/97%; bass 88/96%; offbeat accents differentiated. Lead/pad unaffected. 1728 helper bounds/scope checks passed. No audio or perceptual verification; physical voicing remains PR2b. Preserve existing harmony and sample selection.
+
+
+## PR2b — standard tuning guitar voicing pilot
+Commit bc69842120ab951a3ed717428c27bbec7402e767 exact source readback passed. Indie melodic chorus strokes now select guitar notes from six standard-tuned strings, bounded fret span and maximum four fretted strings; preserve all chord pitch classes when candidate found, otherwise retain previous notes. 72/72 chord coverage tests (12 roots x six chord qualities). Scope limited to indie chorus. Physical fingering ergonomics, performance cost, downstream harmony fit and audio/listening not verified. Next extend after render verification.
