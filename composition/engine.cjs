@@ -43,7 +43,8 @@ const chords=[];for(let b=0;b<bars;b+=hold){const token=pattern[Math.floor(b/hol
 const part={id,type,startBar:offset+1,bars,mood,cues,chords};offset+=bars;return part;});
 return {version:"C1",genre,tonic:notes[tonic],relationship,totalBars:offset,sections:result,method:"genre-conditioned lexical heuristic; not semantic analysis"};
 }
-return {compose,analyze,genres:Object.keys(profiles)};
+function composeIndependent({lyrics="",seed=1599,structureIndex}={}){const forms=[["intro","verse","chorus","verse","chorus","bridge","chorus","outro"],["verse","verse","bridge","verse"],["verse","chorus","verse","chorus","break","chorus"],["intro","verse","verse","chorus","outro"],["verse","bridge","chorus","break","verse","outro"]];const form=forms[structureIndex??((seed>>>0)%forms.length)];if(!form)throw Error("Unknown structure");const lines=lyrics.split(/\n+/).filter(x=>x.trim()),n=Math.max(1,Math.ceil(lines.length/3)),v=lines.slice(0,n).join("\n"),ch=lines.slice(n,2*n).join("\n")||v,br=lines.slice(2*n).join("\n")||v;const harmonicBanks=["Indie melodic","Chamber pop","Folk","Psychedelic","Half-time soul"];const bank=harmonicBanks[Math.floor((seed>>>0)/forms.length)%harmonicBanks.length];const plan=compose({genre:bank,seed,sections:form.map(type=>({type,id:type,lyrics:type==="chorus"?ch:type==="bridge"?br:type==="verse"?v:""}))});return {...plan,genre:"Independent",harmonicBank:bank,structure:form.join("-")};}
+return {compose,composeIndependent,analyze,genres:Object.keys(profiles)};
 }
 const api=makeCompositionEngine();
 if(typeof module!=="undefined")module.exports=api;
