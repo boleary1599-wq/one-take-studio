@@ -807,3 +807,7 @@ User live feedback: two-minute duration restored, chords good, lyrics too large;
 
 ## LP3 live feedback — compact lyric window
 Seven rows, 120–210px responsive height, internal scroll and vertical resize. Commit fc76662104335f98cf1a948818fe5b6807a6524a source readback passed. User reports SAMP still chunky/MIDI-like; prioritize performance realism. Viewport and listening checks pending.
+
+
+## PR1 — expressive chord attacks pilot
+Commit bbbf44304980496ad4759312c13120018b6087ad verified by exact source readback. Guitar/acoustic and keyboard chord events receive bounded pitch-class-dependent attack offsets, alternating direction by bar/stroke and accent variation. Other instruments unchanged. 2880 helper bounds checks passed. This is not physical string voicing; pitch-class ordering is a provisional approximation. Audio regression, SAMP trace playback and listening remain unverified. Next: true grouped chord voicing and instrument-specific articulation.
