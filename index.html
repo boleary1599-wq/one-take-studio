@@ -785,6 +785,7 @@ function lookup(){
 }
 el('undoSong').onclick=()=>{lyricDraft.value=previousDraft;lastDraft=previousDraft;lyricDraft.dispatchEvent(new Event('input'));el('undoSong').hidden=true;lyricNotice.textContent='Previous lyrics restored.'};
 
+function lightLyricPolish(line){return line.replace(/^[,;:]+|[,;:]+$/g,'').replace(/\s+/g,' ').trim().replace(/\bI am\b/g,"I'm").replace(/\bI have\b/g,"I've").replace(/\bI will\b/g,"I'll").replace(/\bdo not\b/g,"don't").replace(/\bcan not\b/g,"cannot").replace(/\bthat is\b/g,"that's").replace(/\bIt is\b/g,"It's").replace(/\bit is\b/g,"it's").replace(/^["“”]+|["“”]+$/g,'').trim();}
 function cutUp(songs,query='',size='mixed',random=Math.random,collage=50){
  const q=query.trim().toLowerCase(),usable=songs.filter(x=>x.body.trim()),matches=usable.filter(x=>(x.title+' '+x.body).toLowerCase().includes(q)),pool=q&&matches.length?matches:usable;
  if(!pool.length)return null;
@@ -823,7 +824,7 @@ function cutUp(songs,query='',size='mixed',random=Math.random,collage=50){
  const grouped=[],groupedSources=[];let offset=0;
  for(let i=0;i<count;i++){
    const size=Math.ceil((n-offset)/(count-i)),chunk=tokens.slice(offset,offset+size);offset+=size;
-   grouped.push(chunk.map(t=>t.word).join(' '));
+   grouped.push(lightLyricPolish(chunk.map(t=>t.word).join(' ')));
    groupedSources.push([...new Set(chunk.map(t=>t.source))].join(' + '));
    if((i+1)%4===0&&i+1<count){grouped.push('');groupedSources.push('');}
  }
