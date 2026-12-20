@@ -864,3 +864,6 @@ Typography commit 4226babbd9138cd87c6d93c7dcfa11791ecd4977 increases responsive 
 
 
 20 December: 95c0c37af49cd545979136d880ac7435b1479c52 removes separate Develop lyrics button and invokes existing phrasing pass automatically after generation; previous draft retained for undo. Exact source readback passed. Creative development, runtime and live verification outstanding. Author direction: OTS 3 finished; OTS 4 intended for prospective labels.
+
+
+20 December: ef3c2d4adc2297a950bdefe499f860cdde210743 increases lyrics by 0.5pt and transfers 0.08fr desktop width from C to R, A/E and mobile unchanged. Exact source readback passed; visual/live verification pending.
