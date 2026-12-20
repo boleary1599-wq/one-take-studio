@@ -870,3 +870,7 @@ Typography commit 4226babbd9138cd87c6d93c7dcfa11791ecd4977 increases responsive 
 
 
 20 December: 9dcccfe734a2f62d6ee5bd3bc71eccb3081485be adds another 0.5pt lyric size and transfers another 0.08fr from C to R. Exact source readback passed; visual verification pending.
+
+
+## HB3.1 — vintage keyboard palette pilot
+20 December: 5e6204176a6ea5e17108d1a47c39ba74bd27cb79 hides Play chords preserving bindings. af107fa9a710ea2f513925c98ce513f5e26aae1b adds genre-specific GM electric piano and organ patch choices in existing SoundFont map. Exact source readbacks passed. Editor challenge: GM presets are not authentic vintage emulators; genre overrides only affect instruments actually scheduled on SoundFont path; bank availability, cache, runtime, audio and licensing of any future external assets require verification. No new samples or external engines imported, zero expenditure. Next inspect bank presets and test controlled renders, then source licensed vintage assets.
