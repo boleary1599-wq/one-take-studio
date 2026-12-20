@@ -882,3 +882,7 @@ Author confirms OTS 3 finished; OTS 4 label-facing. Cheap and expensive keyboard
 
 ## HB3.2a — Rhodes-inspired procedural tine piano (20 December 2026)
 Commit ae0622482a098c31bcc0587b0156e3e05d467ddf exact full index readback passed. Existing PRO electricPiano voice now uses amplitude-dependent FM tine attack, decaying bell partial, longer release and gentle tremolo. Existing SAMP patches, event scheduling and Casio unchanged. Editor challenge: event amplitude is only a proxy for strike velocity; not a physical Rhodes model or licensed sample, no audio regression, live deployment or listening verification. Zero external assets or expenditure. Next controlled render and Wurlitzer as distinct voice.
+
+
+## D1 — Composition team portraits
+20 Dec: user explicitly approved generic representative portraits, no reference required. Commit a258c23ea13bd26a6f580fe572943a33cb545575 adds compact inline SVG Bob, MES and B portraits before Generate Lyrics in C. Exact full source readback passed. No new controls or external assets. Editor caveat: generic stylized faces, not likenesses; live deployment and visual layout not verified. D2 Rob arsenal next.
