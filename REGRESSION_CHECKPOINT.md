@@ -867,3 +867,6 @@ Typography commit 4226babbd9138cd87c6d93c7dcfa11791ecd4977 increases responsive 
 
 
 20 December: ef3c2d4adc2297a950bdefe499f860cdde210743 increases lyrics by 0.5pt and transfers 0.08fr desktop width from C to R, A/E and mobile unchanged. Exact source readback passed; visual/live verification pending.
+
+
+20 December: 9dcccfe734a2f62d6ee5bd3bc71eccb3081485be adds another 0.5pt lyric size and transfers another 0.08fr from C to R. Exact source readback passed; visual verification pending.
