@@ -932,3 +932,7 @@ CEO approved album-first campaign, not selling individual songs. Working LP name
 
 ## HB2e.1 — bass breathing-space pilot
 Commit 3abd3ddbadc516fd0d566f4155fda08603399606 blob and feature anchor readback verified. Shared tone path adds deterministic variable bass gates and offbeat dynamics; excludes Motorik, Minimal pulse and Dub; preserves longer notes preferentially. Editor challenge: gate variation is not phrase intelligence, compounds existing articulation, and may be too short for some patches. No runtime, listening or deployment verification. Sleep on It remains open; no recording code changed.
+
+
+## HB6.1 — Sleep on It pilot
+Commit 67969edf74742a1aaf6ce7b7d23fca0f03097a0a source blob and feature anchors read back; classic inline scripts parsed. Adds same-seed composition-preserving second pass with bass/chord gates and gain, pad attenuation and lead emphasis; original backing URL retained for restore. PRO and composition-based SAMP share tone path. Editor challenge: static dynamics rules, not five-musician collaboration or musical evaluation; drums unchanged, one-way restore rather than instant A/B toggle, no persistence, runtime and listening unverified. Existing recording code unchanged. Experimental only; verify live and audio next.
