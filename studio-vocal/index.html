@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DAM0N · Studio vocal</title>
+<title>DAM0N 4 · Studio vocal</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#16191a;color:#ece7dc;--accent:#dca454;--line:#424644}
 *{box-sizing:border-box}body{margin:0}main{max-width:930px;margin:auto;padding:32px 20px 45px}a{color:var(--accent)}header{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.8px;margin:0}h2{font-size:20px;margin:0 0 12px}p{line-height:1.5}small,.muted{color:#b9bcb2}section{background:#212526;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid section{min-width:0}label{display:block;font-size:14px;color:#d7d9cd;margin:12px 0 5px}input,select,button{font:inherit}input[type=file],select{width:100%;padding:9px;border:1px solid var(--line);background:#191d1e;border-radius:6px;color:inherit}button{border:1px solid #626761;padding:10px 14px;background:#333938;color:inherit;border-radius:7px;font-weight:650;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#17191a;border-color:var(--accent)}.record{background:#b51f32;border-color:#d65460;color:white}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}.clock{font-size:36px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-1px}.meter{height:16px;background:#101414;border-radius:4px;overflow:hidden;margin:10px 0}.meter div{width:0;height:100%;background:#7bba8d;transition:width .06s}.meter div.hot{background:#e25252}progress{width:100%;height:9px;accent-color:var(--accent)}audio{width:100%;margin-top:12px}.warning{color:#ffcb83}.status{min-height:1.5em}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px} @media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}main{padding:20px 14px}header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body><main>
-<header><div><div class="muted">OMS Industries / DAM0N</div><h1>Studio vocal</h1></div><a href="../">Back to DAM0N</a></header>
+<header><div><div class="muted">OMS Industries / DAM0N 4</div><h1>Studio vocal</h1></div><a href="../">Back to DAM0N</a></header>
 <p>Record an isolated, unprocessed mono vocal over your own backing track. Export a 24-bit PCM WAV from the beginning of the backing for your engineer. Use wired headphones; hardware input/output latency is not calibrated, so your engineer may need to adjust the vocal position.</p>
 <div class="grid">
 <section><h2>1. Backing</h2><label for="backingFile">MP3, WAV or other browser-supported audio</label><input id="backingFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac"><p id="backingInfo" class="status" aria-live="polite">No backing selected.</p><label for="volume">Headphone backing level</label><input id="volume" type="range" min="0" max="1" step=".01" value=".55"><small>Does not affect the exported vocal.</small></section>
