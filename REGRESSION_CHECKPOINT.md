@@ -861,3 +861,6 @@ Typography commit 4226babbd9138cd87c6d93c7dcfa11791ecd4977 increases responsive 
 
 ## Recording, lyrics and HB2d pilot (20 December 2026)
 9b88def63f08ef15c3bdd95cb8cfc6c91c5ada18 hides collage slider at 50, exposes BV readiness and silent guard messages, adds reversible word-preserving lyric line splitting. 3daf62ff0c95873ba4898bfb37c8a74eefdddd26 pilots bass chord-tone substitutions and delayed downbeats in selected genres with chord plans. Exact source readbacks passed. Editor: BV root cause not established, recording not tested; lyric pass is formatting rather than full creative development; bass substitutions may be overridden by harmony fitting, fixed eight-bar pattern may itself sound mechanical, delayed notes may overlap. Runtime regression and listening required; live unverified. Next verify these and develop coordinated drum/bass/chord/lead phrasing and mix depth.
+
+
+20 December: 95c0c37af49cd545979136d880ac7435b1479c52 removes separate Develop lyrics button and invokes existing phrasing pass automatically after generation; previous draft retained for undo. Exact source readback passed. Creative development, runtime and live verification outstanding. Author direction: OTS 3 finished; OTS 4 intended for prospective labels.
