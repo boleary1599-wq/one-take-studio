@@ -133,7 +133,7 @@ main{width:100%;max-width:none;border:0;box-shadow:none;margin:0;padding-inline:
 
 /* LP3 R4 */
 .mix-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.mix-actions button{width:100%;min-height:48px;margin:0}.mix-actions #listenMix{min-height:64px;font-size:23px}#mixStatus{padding:14px;font-weight:800;font-size:18px;border:2px solid #827b6b}#mixStatus[data-state=busy]{background:#72501d;color:#fff;border-color:#ffc46a}#mixStatus[data-state=ready]{background:#284b36;color:#fff}#mixStatus[data-state=failed]{background:#742e29;color:#fff}
-.care-rest{font-size:clamp(12px,1.5vw,24px);letter-spacing:0;overflow-wrap:anywhere}.care-letter{font-family:inherit;font-size:clamp(32px,4vw,58px);font-weight:900;letter-spacing:.08em;line-height:1;color:#f4e2bf;margin:0 0 12px;text-shadow:2px 2px 0 #66523d}</style></head>
+.care-rest{font-size:clamp(12px,1.5vw,24px);letter-spacing:0;overflow-wrap:anywhere}.care-letter{font-family:inherit;font-size:clamp(32px,4vw,58px);font-weight:900;letter-spacing:.08em;line-height:1;color:#f4e2bf;margin:0 0 12px;text-shadow:2px 2px 0 #66523d}.dolan-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:12px 10px;margin:0 0 12px;border:1px solid #f0c786;border-radius:4px;background:linear-gradient(180deg,#edc58c,#ba8549);color:#211a10;text-decoration:none!important;text-align:center;box-shadow:0 3px 0 #352616,inset 0 1px 0 #fff7;line-height:1.25}.dolan-launch:hover{background:linear-gradient(180deg,#f8d9a9,#d2a05c);color:#211a10}.dolan-launch:active{transform:translateY(2px);box-shadow:0 1px 0 #352616}.dolan-launch-name{font-size:clamp(19px,2.1vw,26px);font-weight:900;letter-spacing:.12em}.dolan-launch-detail{font-size:13px;font-weight:700;max-width:100%;overflow-wrap:anywhere}</style></head>
 <body>
 <main>
 <header class="studio-marquee"><div class="studio-name"><h1>DAM0N 4</h1></div></header>
@@ -204,7 +204,7 @@ Let the machinery run down</div></div>
 
 <p aria-live="polite" class="status" id="backingStatus"></p>
 </section>
-<section aria-label="Vocal recorder" class="panel"><div class="care-letter">R<span class="care-rest">ecording</span></div><p><a href="studio-vocal/" target="_blank" rel="noopener">Studio vocal · dry 24-bit WAV</a></p>
+<section aria-label="Vocal recorder" class="panel"><div class="care-letter">R<span class="care-rest">ecording</span></div><a class="dolan-launch" href="studio-vocal/" target="_blank" rel="noopener" aria-label="Dolan — record over your backing in a new tab, export dry 24-bit WAV"><span class="dolan-launch-name">DOLAN</span><span class="dolan-launch-detail">Record over your own backing · dry 24-bit WAV</span></a>
 
 <div aria-live="polite" class="countdown" id="countdown">—</div><div id="remainingPanel" hidden style="text-align:center;padding:12px"><div>Time remaining</div><div id="remainingTime" style="font-size:48px;font-weight:800;font-variant-numeric:tabular-nums">—</div><progress id="recordProgress" max="1" value="0" aria-label="Recording progress" style="width:100%;height:16px;accent-color:#d9aa65"></progress><div id="recordTiming" style="font-size:16px"></div></div>
 <div aria-label="Live microphone level" class="meter"><div id="meter"></div></div>
