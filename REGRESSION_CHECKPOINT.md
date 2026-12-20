@@ -904,3 +904,7 @@ CEO prioritised Fleck vocal session: import supplied backing, record and export 
 
 ## DOLAN D2 — synchronized overdub pilot
 20 December: d7b6b4ab7cdd5f8287eb7cd18e9a869414fc7712 source SHA and scheduling anchors verified. Prior dry WAVs decoded before count-in, selected takes scheduled at same context time as backing, individual hear checkbox and level, playback nodes cleaned on stop. Backing locked once takes exist to prevent mismatched sessions. Editor limitations: hardware latency uncalibrated, combined playback may clip with many tracks, memory/decode cost and browser runtime untested, checkbox applies to next recording, no deletion or persistence. Live deployment and hardware acceptance pending.
+
+
+## DOLAN D3 — live vocal mixer
+20 December: commit 0c6893edf9fa224d2564e4eed6fbf347fc8bb499 readback SHA and mixer anchors verified. All prior takes scheduled, live mute and exclusive solo update monitor gain only; backing remains audible. Muted track remains muted even when soloed. Editor challenge: no master limiter, individual audio previews independent, browser runtime and hardware timing untested; no persistence or deletion yet. Source verified only.
