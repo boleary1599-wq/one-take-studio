@@ -61,6 +61,35 @@
       "rhythm": 28,
       "bass": 33,
       "organ": 16
+    },
+    "Half-time soul": {
+      "epiano": 4,
+      "electricPiano": 4,
+      "organ": 16
+    },
+    "Jazz lounge": {
+      "epiano": 4,
+      "electricPiano": 4,
+      "organ": 17
+    },
+    "Slow electronic": {
+      "epiano": 5,
+      "electricPiano": 5,
+      "electronic": 89
+    },
+    "Psychedelic": {
+      "organ": 18,
+      "epiano": 4,
+      "electricPiano": 4
+    },
+    "Funk": {
+      "epiano": 4,
+      "electricPiano": 4,
+      "organ": 17
+    },
+    "Chamber pop": {
+      "epiano": 5,
+      "electricPiano": 5
     }
   }
 }
