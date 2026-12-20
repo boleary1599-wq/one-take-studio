@@ -357,7 +357,7 @@ case 'tapeOsc':attack=.018;release=.1;{const wobble=.9*Math.sin(2*Math.PI*.7*t+s
 case 'glass':attack=.012;release=.15;x=(.48*Math.sin(p)+.22*Math.sin(p*2.76)*Math.exp(-t*4)+.14*Math.sin(p*5.41)*Math.exp(-t*9))*Math.exp(-t*1.6);break;
 case 'reed':attack=.045;x=Math.tanh(.7*Math.sin(p+v)+.25*Math.sin(3*p)+.12*Math.sin(5*p))*(.85+.15*Math.sin(t*19+start));break;
 case 'drone':attack=.16;release=.22;x=.38*Math.sin(p)+.22*Math.sin(p*1.007)+.18*Math.sin(p*.5)+.12*Math.sin(p*2+.8*Math.sin(t*3+start));break;
-case 'electricPiano':attack=.006;x=(.7*Math.sin(p+1.8*Math.exp(-t*7)*Math.sin(2*p))+.16*Math.sin(p*2.01)*Math.exp(-t*5))*Math.exp(-t*1.5);break;
+case 'electricPiano':{attack=.004;release=.09;const strike=Math.min(1,Math.max(.15,amp*18)),bell=(.55+strike*.8)*Math.exp(-t*5.5),tine=.72*Math.sin(p+bell*Math.sin(2*p))+.12*Math.sin(p*2.003)*Math.exp(-t*3)+.055*Math.sin(p*7.01)*Math.exp(-t*24);x=tine*Math.exp(-t*1.25)*(.94+.06*Math.sin(2*Math.PI*4.7*t));break;}
 case 'acoustic':attack=.003;x=(.58*Math.sin(p)+.26*Math.sin(2*p)*Math.exp(-t*4)+.19*Math.sin(3*p)*Math.exp(-t*7)+.11*Math.sin(5*p)*Math.exp(-t*14)+.06*Math.sin(p*9.2)*Math.exp(-t*50))*Math.exp(-t*2.7);break;
 case 'steel':attack=.025;release=.14;x=(.6*Math.sin(p+.13*Math.sin(t*28))+.22*Math.sin(2*p)+.12*Math.sin(3*p)*Math.exp(-t*3))*Math.exp(-t*.8);break;
 case 'trumpet':attack=.055;x=Math.tanh((.5+Math.min(1,t*9))*(.55*Math.sin(p+v)+.34*Math.sin(2*p)+.26*Math.sin(3*p)+.18*Math.sin(4*p)+.13*Math.sin(5*p)+.08*Math.sin(7*p)));break;
