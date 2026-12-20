@@ -900,3 +900,7 @@ CEO prioritised Fleck vocal session: import supplied backing, record and export 
 
 ## DOLAN D1 — session take retention
 20 December: commit c3b183aa89fadd5e2f00da1dd58ea09541679c5d retains ten session vocal URLs with individual playback and WAV download; source SHA and feature anchors read back. Dry PCM encoder unchanged by scoped patch. Editor limitations: no deletion, persistence or synchronized overdubbing yet; memory retained until page closes, reload loses takes, backing changes not isolated, independent audio players may overlap. Browser runtime and deployment unverified. D2 next; not studio-certified.
+
+
+## DOLAN D2 — synchronized overdub pilot
+20 December: d7b6b4ab7cdd5f8287eb7cd18e9a869414fc7712 source SHA and scheduling anchors verified. Prior dry WAVs decoded before count-in, selected takes scheduled at same context time as backing, individual hear checkbox and level, playback nodes cleaned on stop. Backing locked once takes exist to prevent mismatched sessions. Editor limitations: hardware latency uncalibrated, combined playback may clip with many tracks, memory/decode cost and browser runtime untested, checkbox applies to next recording, no deletion or persistence. Live deployment and hardware acceptance pending.
