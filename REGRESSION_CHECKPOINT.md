@@ -968,3 +968,7 @@ CEO approved original virtual-band cartoon direction: Animal Kwackers 1970s unse
 
 ## 21 December — Owner musical fragment bank requirement
 CEO requests future Composition/Augmentation integration of his own real musical fragments and backing-track ideas. Preserve originals and provenance; proposed inputs include hummed melodies, riffs, chord sequences, rhythms, unfinished demos and backing audio. Develop arrangements around owner material rather than replacing it. Design and implementation pending; Swift and Jarry lyric corpus imports remain outstanding and take precedence.
+
+
+## 21 December — Swift/Jarry import continuation
+Swift source lead: https://www.gutenberg.org/ebooks/829 (Lilliput first). Jarry French original source lead: https://www.gutenberg.org/ebooks/16884; independent English translation or verified commercial-use translation required. Next action: extract and verify 20 Swift passages, insert into BULK_CUTUP, verify actual generator selection and attribution; repeat for Jarry, then expand. Neither author has been imported; no runtime acceptance or completed import claimed. Owner requests these imports before further development.
