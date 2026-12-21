@@ -964,3 +964,7 @@ Composition commit 5172c2c140291a68dd5847d80c338b04f867f031, backing/UI commit e
 
 ## 21 December — Dem0men4 pre-release visual direction
 CEO approved original virtual-band cartoon direction: Animal Kwackers 1970s unsettling oversized animal mascot heads, cheap costumes and fixed expressions, combined with underground British comic grotesquerie and the virtual-band promotional precedent of Gorillaz. Avoid copying existing character designs; retain distinctive musician-inspired silhouettes. Bongo and Bonzo drums, Jaco bass, Stephen guitar, Elton keys, Rob synths (especially grotesque). Characters take musicianship seriously despite absurd appearance. Image generation attempted but unavailable; no artwork approved or produced. Next visual task: original ensemble concept when image generation available. Swift and Jarry lyric-bank integration remains outstanding; no import claimed.
+
+
+## 21 December — Owner musical fragment bank requirement
+CEO requests future Composition/Augmentation integration of his own real musical fragments and backing-track ideas. Preserve originals and provenance; proposed inputs include hummed melodies, riffs, chord sequences, rhythms, unfinished demos and backing audio. Develop arrangements around owner material rather than replacing it. Design and implementation pending; Swift and Jarry lyric corpus imports remain outstanding and take precedence.
