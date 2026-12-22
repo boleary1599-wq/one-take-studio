@@ -975,3 +975,5 @@ Swift source lead: https://www.gutenberg.org/ebooks/829 (Lilliput first). Jarry 
 
 
 22 December 2026 — E reverb controls: commit 38ce06a9411829d2f0421147a72dbe0afc5976cd replaces single toggle with three exclusive levels (room multipliers 1.25, 1.6, 2); repeat selection restores baseline 1. Existing room processor and feedback/reset integration retained. Exact full source readback passed; old binding absent. Static challenge: baseline includes preset ambience, free-text feedback can select intermediate values, no independent editor, audio or live deployment verification yet. Zero spend.
+
+22 December — DOLAN launch moved below recordStatus at bottom of R, unchanged link and styling. Commit 35ae668b8060298e1482cf0a2a1cc6ae155e5eb3 exact source readback passed. No recording changes. Independent editor and live visual verification pending.
