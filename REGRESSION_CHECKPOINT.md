@@ -1030,3 +1030,35 @@ Inspired by Elton John, he possesses extraordinary melodic instincts and an insa
 Elton is the band's extravagant perfectionist: a provincial pantomime tiger with the aesthetic ambitions of Liberace and the emotional intensity of a great soul singer.
 
 Visual reference mapping confirmed in owner-supplied Animal Kwackers photograph: Bongo bloodhound, Twang orange monkey, Rory blue lion, Boots orange tiger with eyepatch. DAEMONZ interpretations are original and need not match reference colours. Owner recalls Elton or a close homage in Popland Storybook; cameo unverified. Personality material is approved fictional direction, not independently verified biography. Four character descriptions now approved; next Rob Brown of Autechre, original animal identity. No artwork or independent editorial assessment completed.
+
+
+## 22 December 2026 — DAEMONZ Rob and ensemble summary (owner approved)
+
+### ROB — The Extraterrestrial
+Rob is a benevolent extraterrestrial resembling a grotesquely oversized star-nosed mole. His enormous, misshapen head is covered in sparse greyish-green fur, with a fleshy pink nose surrounded by ridiculous rubber tentacles. His huge, permanently startled eyes give him an unexpectedly endearing expression. He wears a tatty silver spacesuit with peeling metallic fabric, oversized boots and an antenna fashioned from what appears to be a bent coat hanger. His appearance owes more to a financially struggling Sid and Marty Krofft production than advanced extraterrestrial civilisation.
+
+Despite originating somewhere beyond our solar system, Rob possesses the dry, understated personality of a bloke from Greater Manchester. He is friendly, resourceful, occasionally grumpy and entirely unimpressed by pretension. He hoards obsolete electronic equipment, becoming particularly excited when something malfunctions in an interesting way.
+
+Inspired by Rob Brown of Autechre, his musical contributions are endlessly inventive, rhythmically peculiar and surprisingly emotional. His long, spindly fingers manipulate an incomprehensible collection of synthesisers, samplers and homemade electronic devices.
+
+Rob is the band's benevolent experimentalist: an intergalactic visitor with the temperament of a Northern record collector, the ingenuity of a backstreet repairman and the physical appearance of a catastrophic children's television puppet.
+
+### DAEMONZ — condensed ensemble descriptions
+Terrible costumes. Extraordinary musicians.
+
+**BONGO — Drums**
+A shaggy bloodhound with drooping ears, circular spectacles, protruding tongue and a battered stovepipe hat. Combining Ringo Starr's dry humour and musical intelligence with John Bonham's thunderous power, Bongo is affectionate, understated and sentimental. The band's emotional heart, he transforms from lovable, decrepit mascot into an astonishingly expressive, physically commanding drummer.
+
+**JACO — Bass**
+A wiry, dishevelled monkey with enormous ears, restless fingers, battered trainers and a mischievous permanent grin. Inspired by Jaco Pastorius, he is competitive, charismatic, intellectually curious and outrageously confident. The band's creative catalyst, he constantly challenges his colleagues, delights in musical discovery and treats his fretless bass as an additional limb.
+
+**STEPHEN — Guitar**
+A scruffy, emaciated lion with a tangled mane, heavy eyelids, oversized corduroy jacket and permanently unimpressed expression. Inspired by Stephen Malkmus, he is sardonic, intelligent, irreverent and deceptively ambitious. His apparent indifference conceals extraordinary musical curiosity. He finds beauty in mistakes and the entire business of being a lion slightly embarrassing.
+
+**ELTON — Keyboards**
+An extravagant orange tiger sporting ridiculous spectacles, sequinned jackets, feather boas and enormous platform boots. Inspired by Elton John, he is emotionally sensitive, generous, gossipy, fastidious and occasionally volcanic. An obsessive record collector and extraordinary melodist, he combines the aesthetic ambitions of Liberace with the appearance of a provincial pantomime mascot.
+
+**ROB — Synthesisers**
+A benevolent extraterrestrial star-nosed mole with rubbery tentacles, enormous eyes and a dreadful silver spacesuit. Inspired by Rob Brown of Autechre and Sparky from The Bugaloos, he possesses a dry Mancunian temperament. Friendly, resourceful and mischievous, he creates astonishing electronic music from obsolete equipment, happy accidents and an inexhaustible sonic imagination.
+
+All five long profiles and condensed ensemble descriptions now owner-approved. Rob is a welcome visitor, not a sinister outsider; Sparky and Sid and Marty Krofft are visual/tonal references, not designs to replicate. Personality material is fictional direction, not independently verified biography. No artwork, studio roster implementation or independent editorial assessment completed.
