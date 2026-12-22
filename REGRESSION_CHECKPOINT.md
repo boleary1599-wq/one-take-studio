@@ -979,3 +979,5 @@ Swift source lead: https://www.gutenberg.org/ebooks/829 (Lilliput first). Jarry 
 22 December — DOLAN launch moved below recordStatus at bottom of R, unchanged link and styling. Commit 35ae668b8060298e1482cf0a2a1cc6ae155e5eb3 exact source readback passed. No recording changes. Independent editor and live visual verification pending.
 
 22 December — Hide Restore saved song and Reconsider backing controls; retain existing handlers and Sleep on it. Commit 6d3d2e07dfa740728c8f6bac21dcbb22e34c4d1c exact source readback passed. Live UI and independent Editor verification pending.
+
+22 December — commit b557a92c541015699c491cc5df4396ea87e3d932: procedural flute voice now tape-flute inspired with wobble, breath harmonics and amplitude flutter; keyboard ensemble slot and Psychedelic candidate updated; RECORD label responsive sizing. Exact source readback passed. Not authentic Mellotron samples; existing flute timbre also changes, selection seed-dependent, SAMP not upgraded. Audio, browser and independent Editor acceptance pending.
