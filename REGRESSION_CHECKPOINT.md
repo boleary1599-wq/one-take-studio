@@ -987,3 +987,23 @@ Swift source lead: https://www.gutenberg.org/ebooks/829 (Lilliput first). Jarry 
 
 ## 22 December 2026 — DAEMONZ character decisions (owner approved)
 DAEMONZ remains governed by the DAM0N / One Take Studio Bible; no separate Bible required for now. Five-piece roster supersedes earlier six-piece concept: Bongo (drums), Jaco (bass), Stephen (guitar), Elton (keys), Rob (synthesisers). Bonzo retired as separate character; Bongo combines Ringo Starr and John Bonham: dry humour, sensitivity, modesty, sentimentality, song-serving economy, power, swing and groove. Visual reference: original Animal Kwackers bloodhound Bongo, oversized muzzle, protruding tongue, round glasses, shaggy ears, brown stovepipe hat with white star. Jaco combines Jaco Pastorius-inspired confidence, wit, competitiveness, generosity, restless energy, curiosity, musical independence and melodic counterpoint; monkey mascot inspired by Twang. The Catalyst is a provisional character motif. Preserve handmade unsettling 1970s mascot aesthetic, original designs rather than replicas, serious musicianship beneath absurd appearances. Personality traits are approved creative direction, not independently verified biographical findings. Next: 150+ word visual descriptions for each, then remaining characters. No artwork, source-code roster changes or formal assessment claimed. Owner approval recorded; independent editorial assessment remains pending.
+
+
+## 22 December — DAEMONZ visual descriptions approved
+### BONGO — The Bloodhound
+Bongo is a magnificent, slightly decrepit bloodhound with an enormous head, pendulous ears and a permanently protruding pink tongue. His shaggy brown fur resembles an ancient carpet salvaged from a provincial theatre. A pair of small, circular spectacles sits precariously above his oversized muzzle, giving him an unexpectedly scholarly appearance. His battered brown stovepipe hat, decorated with a faded white star, is slightly too tall for his proportions. He wears a threadbare burgundy waistcoat, flared trousers and enormous, cumbersome shoes.
+
+There is something tremendously endearing about Bongo. His drooping features suggest permanent disappointment, although he is frequently the funniest person in the room. His movements are generally economical and unhurried, punctuated by occasional bursts of extraordinary physical energy. Behind the drums, his entire personality transforms: shoulders rolling, ears flapping, enormous paws executing remarkably delicate rhythms before unleashing thunderous fills.
+
+Combining Ringo Starr's dry humour, modesty and musical intelligence with John Bonham's physical power, swing and emotional intensity, Bongo is the band's sentimental heart. He should look simultaneously ridiculous, lovable, faintly disturbing and completely believable as a world-class drummer.
+
+### JACO — The Monkey
+Jaco is a wiry, long-limbed monkey with an oversized, slightly misshapen head, unruly dark-brown fur and enormous protruding ears. His pale, rubbery face possesses a permanently mischievous expression, somewhere between a knowing smirk and an unsettling grimace. His eyebrows are exaggerated, his eyes intensely alert, and his hair sticks upwards in a chaotic arrangement resembling an abandoned bird's nest. He wears a faded, sleeveless basketball jersey beneath an ill-fitting seventies jacket, narrow trousers and battered trainers.
+
+His disproportionately long fingers are almost always moving, tapping rhythms against furniture or absent-mindedly exploring the neck of his battered, natural-wood fretless bass. He rarely stands still. Even when another band member is speaking, Jaco appears to be conducting an entirely separate musical conversation inside his head.
+
+He possesses tremendous confidence, infectious enthusiasm and an irresistible competitive streak. He is a natural provocateur, constantly challenging his bandmates, but delights in their successes. His humour is quick, unpredictable and occasionally exhausting.
+
+Inspired by Jaco Pastorius, he is the band's creative catalyst: an irreverent, intellectually curious virtuoso trapped inside a wonderfully unconvincing monkey costume. His appearance should communicate restless intelligence rather than conventional cartoon cuteness.
+
+Owner approved banking both descriptions. No artwork or independent editorial assessment completed. Next character: Stephen Malkmus-inspired guitarist; personality research first.
