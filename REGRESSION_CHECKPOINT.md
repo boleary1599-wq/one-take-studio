@@ -1007,3 +1007,26 @@ He possesses tremendous confidence, infectious enthusiasm and an irresistible co
 Inspired by Jaco Pastorius, he is the band's creative catalyst: an irreverent, intellectually curious virtuoso trapped inside a wonderfully unconvincing monkey costume. His appearance should communicate restless intelligence rather than conventional cartoon cuteness.
 
 Owner approved banking both descriptions. No artwork or independent editorial assessment completed. Next character: Stephen Malkmus-inspired guitarist; personality research first.
+
+
+## 22 December 2026 — DAEMONZ Stephen and Elton visual descriptions (owner approved)
+
+### STEPHEN — The Lion
+Stephen is a tall, slightly emaciated lion with a disproportionately enormous head and a tangled, nicotine-yellow mane resembling a collection of discarded seventies wigs. His faded orange face has heavy eyelids, a crooked nose and a permanently unimpressed expression. One ear sits considerably higher than the other. His costume appears to have been assembled by an enthusiastic amateur with limited access to photographs of actual lions.
+
+He wears a faded striped polo shirt, an oversized brown corduroy jacket, ill-fitting jeans and ancient canvas trainers. His tail hangs limply behind him, occasionally becoming entangled in his guitar lead. His battered electric guitar is covered in peeling stickers.
+
+Stephen rarely stands upright, preferring to lean against amplifiers with the air of somebody waiting for a particularly disappointing bus. His apparent indifference conceals considerable intelligence, curiosity and musical ambition. He delivers devastatingly funny observations without changing his facial expression.
+
+Inspired by Stephen Malkmus, he approaches music with playful irreverence, deliberately introducing unexpected chords, peculiar melodies and beautiful imperfections. Stephen is the band's sardonic intellectual: a magnificently unconvincing king of the jungle who finds the entire concept of being a lion slightly embarrassing.
+
+### ELTON — The Tiger
+Elton is a gloriously extravagant orange tiger with an enormous, misshapen head, ludicrously fluffy cheeks and a rather alarming permanent grin. His black stripes appear to have been painted onto his costume by hand. His extravagant collection of oversized spectacles includes star-shaped frames, enormous tinted lenses and rhinestone-encrusted monstrosities. His wardrobe consists of sequinned jackets, feather boas, enormous platform boots and spectacularly unconvincing velvet capes. Everything looks simultaneously expensive and incredibly cheap.
+
+Behind his keyboards, Elton becomes a magnificent theatrical presence, throwing his entire body into emotionally charged performances. Away from the stage, he fusses endlessly over his record collection, porcelain ornaments and treasured household objects. He is affectionate, generous, gossipy and wonderfully indiscreet, although minor inconveniences occasionally provoke spectacular tantrums.
+
+Inspired by Elton John, he possesses extraordinary melodic instincts and an insatiable enthusiasm for music. His flamboyance conceals considerable emotional sensitivity and an unexpectedly domestic nature. He loves being ridiculed almost as much as he loves ridiculing others.
+
+Elton is the band's extravagant perfectionist: a provincial pantomime tiger with the aesthetic ambitions of Liberace and the emotional intensity of a great soul singer.
+
+Visual reference mapping confirmed in owner-supplied Animal Kwackers photograph: Bongo bloodhound, Twang orange monkey, Rory blue lion, Boots orange tiger with eyepatch. DAEMONZ interpretations are original and need not match reference colours. Owner recalls Elton or a close homage in Popland Storybook; cameo unverified. Personality material is approved fictional direction, not independently verified biography. Four character descriptions now approved; next Rob Brown of Autechre, original animal identity. No artwork or independent editorial assessment completed.
