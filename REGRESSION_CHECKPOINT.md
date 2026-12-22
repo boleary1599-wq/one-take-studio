@@ -972,3 +972,6 @@ CEO requests future Composition/Augmentation integration of his own real musical
 
 ## 21 December — Swift/Jarry import continuation
 Swift source lead: https://www.gutenberg.org/ebooks/829 (Lilliput first). Jarry French original source lead: https://www.gutenberg.org/ebooks/16884; independent English translation or verified commercial-use translation required. Next action: extract and verify 20 Swift passages, insert into BULK_CUTUP, verify actual generator selection and attribution; repeat for Jarry, then expand. Neither author has been imported; no runtime acceptance or completed import claimed. Owner requests these imports before further development.
+
+
+22 December 2026 — E reverb controls: commit 38ce06a9411829d2f0421147a72dbe0afc5976cd replaces single toggle with three exclusive levels (room multipliers 1.25, 1.6, 2); repeat selection restores baseline 1. Existing room processor and feedback/reset integration retained. Exact full source readback passed; old binding absent. Static challenge: baseline includes preset ambience, free-text feedback can select intermediate values, no independent editor, audio or live deployment verification yet. Zero spend.
