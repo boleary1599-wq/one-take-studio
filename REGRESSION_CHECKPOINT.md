@@ -1105,3 +1105,6 @@ Owner Mac Apple Silicon: Python 3.12 virtual environment, Pedalboard 0.9.26, Sur
 
 ### 2026-12-24 — UII-005 local audio integrity follow-up
 Owner terminal output confirms 312 exported events, stereo WAV at 44100 Hz, duration 23.801678 s, peak 0.8781091, RMS 0.1557590, all samples finite, zero clipped samples. Basic file integrity passes on owner machine; raw files not independently inspected. Editor: duration differs from prior 524827-frame fixture (~11.90 s); investigate exported rate/frames, pad event counts and timing before alignment or full-band recombination. No production changes. Next: inspect event role counts, metadata and event endpoints; reconcile duration and then test isolated pad substitution preserving other roles.
+
+### UII-005 timing clarification — 2026-12-24
+Owner terminal confirms source rate 22050 Hz, 524827 frames, 12 bars, duration 23.801678 s, last event endpoint 524278. Output at 44100 Hz has matching duration; earlier 11.90 s inference used wrong rate. Third-field roles: kit 127, guitar 88, bass 51, strings 36, organ 8, vibes 2; no literal pad in field 3. Inspect field 6 and role pairs before asserting which events were rendered. File-duration alignment passes; note-level alignment and recombination remain unverified.
