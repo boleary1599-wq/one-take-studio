@@ -36,7 +36,9 @@ jobs:
               return r.abort();
             });
             await page.goto('http://localhost/');
-            await page.addScriptTag({content:source.slice(a,b)});
+            const sfStart=source.indexOf('async function studioSoundFont('),sfEnd=source.indexOf('async function studioSample(',sfStart);
+            if(sfStart<0||sfEnd<sfStart)throw Error('SoundFont source anchors');
+            await page.addScriptTag({content:source.slice(a,b)+(sfStart>=b?'\\n'+source.slice(sfStart,sfEnd):'')});
             const result=await page.evaluate(async()=>{
               const composition={sections:['verse','chorus','verse'].map(type=>({type,bars:4,chords:[[57,60,64],[65,69,72],[60,64,67],[67,71,74]].map(midi=>({midi,bars:1}))}))};
               const spec={seed:1599,styleIndex:14,minutes:1,feel:'medium',composition};
