@@ -36,7 +36,7 @@ jobs:
               return r.abort();
             });
             await page.goto('http://localhost/');
-            const sfStart=source.indexOf('async function studioSoundFont('),sfEnd=source.indexOf('async function studioSample(',sfStart);
+            const sfStart=source.indexOf('async function studioSoundFont('),sfEnd=source.indexOf('function studioSample(',sfStart);
             if(sfStart<0||sfEnd<sfStart)throw Error('SoundFont source anchors');
             await page.addScriptTag({content:source.slice(a,b)+(sfStart>=b?'\\n'+source.slice(sfStart,sfEnd):'')});
             const result=await page.evaluate(async()=>{
