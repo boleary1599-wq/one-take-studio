@@ -1108,3 +1108,6 @@ Owner terminal output confirms 312 exported events, stereo WAV at 44100 Hz, dura
 
 ### UII-005 timing clarification — 2026-12-24
 Owner terminal confirms source rate 22050 Hz, 524827 frames, 12 bars, duration 23.801678 s, last event endpoint 524278. Output at 44100 Hz has matching duration; earlier 11.90 s inference used wrong rate. Third-field roles: kit 127, guitar 88, bass 51, strings 36, organ 8, vibes 2; no literal pad in field 3. Inspect field 6 and role pairs before asserting which events were rendered. File-duration alignment passes; note-level alignment and recombination remain unverified.
+
+### UII-005 role mapping confirmation — 2026-12-24
+Owner terminal confirms field 3 instrument / field 6 function pairs: kit/kit 127, bass/bass 51, guitar/chord 45, guitar/lead 43, strings/pad 36, organ/pad 8, vibes/lead 2. Pad selection by field 6 yields 44 events; 268 non-pad events. Mapping verified from terminal output, not proof of exact MIDI render fidelity. Next inspect source render path for isolated non-pad export and preserve normal mix processing; no production changes.
