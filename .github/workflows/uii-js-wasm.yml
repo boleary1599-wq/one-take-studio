@@ -1,0 +1,71 @@
+name: UII JS WASM instrument bridge pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uii-js-wasm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y wabt
+          cat > voice.wat <<'WAT'
+          (module (func (export "voice") (param $phase f64) (param $gain f64) (result f64)
+            (f64.mul (f64.sub (f64.mul (local.get $phase) (f64.const 2)) (f64.const 1)) (local.get $gain))))
+          WAT
+          wat2wasm voice.wat -o voice.wasm
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright-core';
+          import fs from 'node:fs';
+          const source=fs.readFileSync('index.html','utf8');
+          const a=source.indexOf('function durationSections('), b=source.indexOf('let lastEngine=',a);
+          if(a<0||b<a)throw Error('source anchors');
+          const browser=await chromium.launch({channel:'chrome'});
+          try {
+            const page=await browser.newPage();
+            await page.route('http://localhost/',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
+            await page.goto('http://localhost/');
+            await page.addScriptTag({content:source.slice(a,b)});
+            const result=await page.evaluate(async(bytes)=>{
+              const start=performance.now();
+              const {instance}=await WebAssembly.instantiate(new Uint8Array(bytes));
+              const voice=instance.exports.voice;
+              if(voice(0,.5)!==-.5||voice(.5,.5)!==0)throw Error('WASM voice');
+              const c={sections:['verse','chorus','verse'].map(type=>({type,bars:4,chords:[[57,60,64],[65,69,72],[60,64,67],[67,71,74]].map(midi=>({midi,bars:1}))}))};
+              const traceA=[],traceB=[];
+              const x=synthBacking(1599,14,1,'medium',null,traceA,null,c);
+              const pcm=[new Float32Array(x.samples.length),new Float32Array(x.samples.length)];
+              let rendered=0;
+              for(const [off,len,inst,pitch,amp] of traceA){
+                if(!Number.isFinite(pitch)||!Number.isFinite(amp)||off<0||len<=0)throw Error('invalid event');
+                const freq=440*2**((pitch-69)/12);
+                for(let j=0;j<len&&off+j<pcm[0].length;j++){
+                  const env=Math.min(1,j/128,(len-j)/128);
+                  const v=voice((j*freq/x.rate)%1,Math.min(.08,amp)*env);
+                  pcm[0][off+j]+=v;pcm[1][off+j]+=v;
+                }
+                rendered++;
+              }
+              const y=synthBacking(1599,14,1,'medium',null,traceB,pcm,c);
+              let peak=0,difference=0;
+              for(let i=0;i<y.samples.length;i++){
+                if(!Number.isFinite(y.samples[i])||!Number.isFinite(y.right[i]))throw Error('nonfinite');
+                peak=Math.max(peak,Math.abs(y.samples[i]),Math.abs(y.right[i]));
+                difference+=Math.abs(x.samples[i]-y.samples[i]);
+              }
+              if(JSON.stringify(traceA)!==JSON.stringify(traceB)||rendered!==312||y.bars!==12||y.samples.length!==x.samples.length||peak<=.01||peak>=1||difference===0)throw Error('bridge render');
+              return {rendered,peak,difference,frames:y.samples.length,renderMs:performance.now()-start};
+            },Array.from(fs.readFileSync('voice.wasm')));
+            console.log('UII_JS_WASM',JSON.stringify(result));
+          }finally{await browser.close();}
+          NODE
