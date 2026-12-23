@@ -1,0 +1,50 @@
+name: UII FLAC baseline
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uii-flac.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright-core';
+          import fs from 'node:fs';
+          const source=fs.readFileSync('index.html','utf8');
+          const a=source.indexOf('function durationSections('), b=source.indexOf('let lastEngine=',a);
+          if(a<0||b<a)throw Error('source anchors');
+          const browser=await chromium.launch({channel:'chrome'});
+          try {
+            const page=await browser.newPage();
+            await page.route('http://localhost/',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
+            await page.goto('http://localhost/');
+            await page.addScriptTag({content:source.slice(a,b)});
+            const result=await page.evaluate(async()=>{
+              const start=performance.now(), bank=await loadSampleBank();
+              const regions=Object.entries(bank).flatMap(([kind,rs])=>rs.map(r=>({kind,key:r.key,frames:r.data.length,rate:r.rate,finite:r.data.every(Number.isFinite),peak:r.data.reduce((p,v)=>Math.max(p,Math.abs(v)),0)})));
+              if(regions.length!==26||regions.some(r=>!r.finite||r.peak<.79||r.peak>.81||!r.frames))throw Error('invalid bank');
+              if(await loadSampleBank()!==bank)throw Error('cache');
+              const loadMs=performance.now()-start;
+              const c={sections:['verse','chorus','verse'].map(type=>({type,bars:4,chords:[[57,60,64],[65,69,72],[60,64,67],[67,71,74]].map(midi=>({midi,bars:1}))}))};
+              const traceA=[],traceB=[];
+              const x=synthBacking(1599,14,1,'medium',null,traceA,null,c),y=synthBacking(1599,14,1,'medium',bank,traceB,null,c);
+              let peak=0,difference=0;
+              for(const ch of [y.samples,y.right])for(const v of ch){if(!Number.isFinite(v))throw Error('nonfinite');peak=Math.max(peak,Math.abs(v));}
+              if(x.samples.length!==y.samples.length||y.bars!==12||peak<=.01||peak>=1)throw Error('render');
+              for(let i=0;i<y.samples.length;i++)difference+=Math.abs(x.samples[i]-y.samples[i]);
+              if(difference===0)throw Error('sample path no audible difference');
+              return {regions,loadMs,peak,difference,frames:y.samples.length,events:[traceA.length,traceB.length],sameTrace:JSON.stringify(traceA)===JSON.stringify(traceB)};
+            });
+            console.log('UII_FLAC',JSON.stringify(result));
+          }finally{await browser.close();}
+          NODE
