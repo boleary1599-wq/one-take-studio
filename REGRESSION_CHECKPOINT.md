@@ -1111,3 +1111,6 @@ Owner terminal confirms source rate 22050 Hz, 524827 frames, 12 bars, duration 2
 
 ### UII-005 role mapping confirmation — 2026-12-24
 Owner terminal confirms field 3 instrument / field 6 function pairs: kit/kit 127, bass/bass 51, guitar/chord 45, guitar/lead 43, strings/pad 36, organ/pad 8, vibes/lead 2. Pad selection by field 6 yields 44 events; 268 non-pad events. Mapping verified from terminal output, not proof of exact MIDI render fidelity. Next inspect source render path for isolated non-pad export and preserve normal mix processing; no production changes.
+
+### UII-005 raw isolation — 2026-12-24
+Owner terminal reports exact equality of all 312 events and original rate/frame count for full and pad-muted renders. Raw stereo buffers exported before genre processing using local in-memory instrumentation after trace capture. Next validate buffer integrity and difference, resample Surge stereo to 22050 Hz, RMS-match against native pad difference, and pass combined buffer through existing swap hook. No production changes; listening and note fidelity remain open.
