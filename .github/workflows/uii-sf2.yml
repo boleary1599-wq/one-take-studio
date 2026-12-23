@@ -38,7 +38,11 @@ jobs:
             await page.goto('http://localhost/');
             const sfStart=source.indexOf('async function studioSoundFont('),sfEnd=source.indexOf('function studioSample(',sfStart);
             if(sfStart<0||sfEnd<sfStart)throw Error('SoundFont source anchors');
-            await page.addScriptTag({content:source.slice(a,b)+(sfStart>=b?'\\n'+source.slice(sfStart,sfEnd):'')});
+            const script=source.slice(a,b)+';'+source.slice(sfStart,sfEnd);
+            new Function(script);
+            page.on('pageerror',e=>console.error('PAGE ERROR',e));
+            await page.addScriptTag({content:script});
+            console.log('Loaded functions',await page.evaluate(()=>[typeof synthBacking,typeof studioSoundFont]));
             const result=await page.evaluate(async()=>{
               const composition={sections:['verse','chorus','verse'].map(type=>({type,bars:4,chords:[[57,60,64],[65,69,72],[60,64,67],[67,71,74]].map(midi=>({midi,bars:1}))}))};
               const spec={seed:1599,styleIndex:14,minutes:1,feel:'medium',composition};
