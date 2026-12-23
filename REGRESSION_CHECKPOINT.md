@@ -1114,3 +1114,6 @@ Owner terminal confirms field 3 instrument / field 6 function pairs: kit/kit 127
 
 ### UII-005 raw isolation — 2026-12-24
 Owner terminal reports exact equality of all 312 events and original rate/frame count for full and pad-muted renders. Raw stereo buffers exported before genre processing using local in-memory instrumentation after trace capture. Next validate buffer integrity and difference, resample Surge stereo to 22050 Hz, RMS-match against native pad difference, and pass combined buffer through existing swap hook. No production changes; listening and note fidelity remain open.
+
+### UII-005 hybrid raw mix — 2026-12-24
+Owner terminal confirms finite aligned stereo buffers, native pad difference RMS 0.01390377367542165, resampled Surge RMS 0.1547132184391951, gain 0.08986803982030835, hybrid peak 0.35128853. Raw hybrid exported. RMS matching provisional; note fidelity and listening remain open. Next run original synthBacking with swap and compare against native processed baseline. No production changes.
