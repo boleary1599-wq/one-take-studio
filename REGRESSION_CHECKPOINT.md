@@ -1117,3 +1117,6 @@ Owner terminal reports exact equality of all 312 events and original rate/frame 
 
 ### UII-005 hybrid raw mix — 2026-12-24
 Owner terminal confirms finite aligned stereo buffers, native pad difference RMS 0.01390377367542165, resampled Surge RMS 0.1547132184391951, gain 0.08986803982030835, hybrid peak 0.35128853. Raw hybrid exported. RMS matching provisional; note fidelity and listening remain open. Next run original synthBacking with swap and compare against native processed baseline. No production changes.
+
+### UII-005 stopping checkpoint — 2026-12-24
+Owner confirmed hybrid WAV playback using macOS afplay after GUI opening did not play. Local files dam0n-original-final.wav and dam0n-hybrid-final.wav are intended A/B outputs; hybrid playback owner-confirmed, final render diagnostic output and original playback not supplied. Raw hybrid integrity and 312-event isolation previously verified. Resume with final render diagnostics and original/hybrid A/B listening, then MIDI overlap/pitch fidelity and patch selection before any production integration. No live changes. Owner requested bank and stop.
