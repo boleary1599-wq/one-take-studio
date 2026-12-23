@@ -1,0 +1,36 @@
+name: UII WAV conversion pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uii-wav.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import re,json,urllib.request,urllib.parse
+          s=open('index.html').read()
+          bank=json.loads(re.search(r'const sampleRegions=(\{[^\n]+\});',s).group(1))
+          base='https://raw.githubusercontent.com/boleary1599-wq/one-take-sample-bank/bad4a9b22b7747dbc1658196ab35c9816ae37921/'
+          for kind in ['bass','guitar']:
+              urllib.request.urlretrieve(base+urllib.parse.quote(bank[kind][0]['path']), 'out/'+kind+'.flac')
+          PY
+          for kind in bass guitar; do
+            ffmpeg -v error -i "out/$kind.flac" -c:a pcm_s32le "out/$kind.wav"
+            ffmpeg -v error -i "out/$kind.flac" -f s32le -c:a pcm_s32le "out/$kind.original.raw"
+            ffmpeg -v error -i "out/$kind.wav" -f s32le -c:a pcm_s32le "out/$kind.converted.raw"
+            cmp "out/$kind.original.raw" "out/$kind.converted.raw"
+            rm "out/$kind.original.raw" "out/$kind.converted.raw"
+            ffprobe -v error -show_entries stream=codec_name,sample_rate,channels,bits_per_sample -of json "out/$kind.wav"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UII-WAV-pilot
+          path: out/
+          retention-days: 7
