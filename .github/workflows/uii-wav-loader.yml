@@ -1,0 +1,88 @@
+name: UII WAV FLAC loader parity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/uii-wav-loader.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright-core';
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const source=fs.readFileSync('index.html','utf8');
+          const manifest=JSON.parse(source.match(/const sampleRegions=(\{[^\n]+\});/)[1]);
+          const base='https://raw.githubusercontent.com/boleary1599-wq/one-take-sample-bank/bad4a9b22b7747dbc1658196ab35c9816ae37921/';
+          const wavs=new Map();
+          for(const kind of ['bass','guitar']){
+            const path=manifest[kind][0].path.split('/').map(encodeURIComponent).join('/');
+            const res=await fetch(base+path);
+            if(!res.ok)throw Error('download '+res.status);
+            fs.writeFileSync(kind+'.flac',Buffer.from(await res.arrayBuffer()));
+            execFileSync('ffmpeg',['-v','error','-i',kind+'.flac','-c:a','pcm_s32le',kind+'.wav']);
+            wavs.set(base+path.replace(/\.flac$/,'.wav'),fs.readFileSync(kind+'.wav'));
+          }
+          const a=source.indexOf('function durationSections('),b=source.indexOf('let lastEngine=',a);
+          if(a<0||b<a)throw Error('source anchors');
+          const browser=await chromium.launch({channel:'chrome'});
+          try{
+            const page=await browser.newPage();
+            let served=0;
+            await page.route('http://localhost/',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
+            await page.route('**/*.wav',r=>{
+              const body=wavs.get(r.request().url());
+              if(!body)return r.abort();
+              served++;
+              return r.fulfill({body,contentType:'audio/wav',headers:{'access-control-allow-origin':'*'}});
+            });
+            await page.goto('http://localhost/');
+            await page.addScriptTag({content:source.slice(a,b)});
+            const result=await page.evaluate(async()=>{
+              const original=await loadSampleBank();
+              for(const kind of ['bass','guitar'])sampleRegions[kind][0].path=sampleRegions[kind][0].path.replace(/\.flac$/,'.wav');
+              sampleCache=null;
+              const mixed=await loadSampleBank();
+              let maxSampleDelta=0,count=0;
+              for(const kind of ['bass','guitar'])for(let i=0;i<original[kind].length;i++){
+                const x=original[kind][i],y=mixed[kind][i];
+                if(x.rate!==y.rate||x.data.length!==y.data.length||x.key!==y.key)throw Error('region mismatch');
+                for(let j=0;j<x.data.length;j++){
+                  if(!Number.isFinite(y.data[j]))throw Error('nonfinite sample');
+                  maxSampleDelta=Math.max(maxSampleDelta,Math.abs(x.data[j]-y.data[j]));
+                }
+                count++;
+              }
+              if(count!==26||maxSampleDelta>1e-6)throw Error('sample parity '+maxSampleDelta);
+              const c={sections:['verse','chorus','verse'].map(type=>({type,bars:4,chords:[[57,60,64],[65,69,72],[60,64,67],[67,71,74]].map(midi=>({midi,bars:1}))}))};
+              const ta=[],tb=[];
+              const x=synthBacking(1599,14,1,'medium',original,ta,null,c),y=synthBacking(1599,14,1,'medium',mixed,tb,null,c);
+              if(JSON.stringify(ta)!==JSON.stringify(tb)||x.bars!==12||y.bars!==12)throw Error('event mismatch');
+              let delta=0,peak=0;
+              for(const k of ['samples','right']){
+                if(x[k].length!==y[k].length)throw Error('length mismatch');
+                for(let i=0;i<x[k].length;i++){
+                  if(!Number.isFinite(y[k][i]))throw Error('nonfinite render');
+                  delta=Math.max(delta,Math.abs(x[k][i]-y[k][i]));
+                  peak=Math.max(peak,Math.abs(y[k][i]));
+                }
+              }
+              if(delta>1e-5||peak<=.01||peak>=1)throw Error('render parity '+delta);
+              return {regions:count,wav:2,flac:24,maxSampleDelta,maxRenderDelta:delta,peak,events:ta.length,frames:y.samples.length};
+            });
+            if(served!==2)throw Error('WAV requests '+served);
+            console.log('UII_WAV_LOADER',JSON.stringify({...result,served}));
+          }finally{await browser.close();}
+          NODE
