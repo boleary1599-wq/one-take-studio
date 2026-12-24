@@ -1132,3 +1132,6 @@ Owner live test: more lyrics needed; chord print/display needs prettier presenta
 
 ### 2026-12-24 — Recording tail and Sleep On It visibility
 Source patch a992000988b716e75453d9e5d7f7e1f2bdb89099 verified by exact readback: automatic backing-ended capture stop delayed four seconds, manual stop clears timer, restore button exposed and saving status added. Editor review: manual stop cancels pending tail; actual microphone timing and IndexedDB save/restore still require browser testing; hidden restore was confirmed, underlying save failure not reproduced. No sound-engine change. Deployment not verified.
+
+### 2026-12-24 — Chord display readability
+Commit 97d7104b7dcb1c8f3af12239929282630e914c88 exact source readback verified. Chord plan now uses larger 17px monospace type, increased line spacing, mint text and bordered dark panel; empty panel hidden. Editor: CSS-only change, no harmony or section grouping changes; actual browser appearance and printing not verified. Lyrics remain open.
