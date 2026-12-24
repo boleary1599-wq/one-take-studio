@@ -1139,3 +1139,7 @@ Commit 97d7104b7dcb1c8f3af12239929282630e914c88 exact source readback verified. 
 
 ## 2026-12-24 — Merl1n Power-up M1
 Visible branding DAM0N 4 → DAEM0N 4 in title, marquee, house-band aria-label and footer. Commit 8b04a7fc40dba11cdd76b39941ab8ea58ca2de3c; exact source readback passed. Browser regression and deployment not yet verified. Shared laboratory and yellow doors remain pending. Existing repository URL retained.
+
+
+## 2026-12-24 — MERL1N POWER-UP M2–M3
+Shared laboratory copied from existing LIFTED merlin.html into DAEM0N merlin.html, retaining local server and absolute LIFTED asset/transcription links. Both homepages have yellow entrance links; both return routes included. Source readback verified: lab 45ea5b4dbfd2dfbf57ea820c856956580ff95aff; DAEM0N entrance 5c5a6a0d7234197bc22fe0b0d94f814eba6613f2; LIFTED entrance ebf9f5be7b000e1325811a579d640abcfa7b318e. Original LIFTED workbench retained; no engine integration or live browser regression claimed. Next: live navigation and local audio test, consolidate shared engine without breaking existing tools.
