@@ -1135,3 +1135,7 @@ Source patch a992000988b716e75453d9e5d7f7e1f2bdb89099 verified by exact readback
 
 ### 2026-12-24 — Chord display readability
 Commit 97d7104b7dcb1c8f3af12239929282630e914c88 exact source readback verified. Chord plan now uses larger 17px monospace type, increased line spacing, mint text and bordered dark panel; empty panel hidden. Editor: CSS-only change, no harmony or section grouping changes; actual browser appearance and printing not verified. Lyrics remain open.
+
+
+## 2026-12-24 — Merl1n Power-up M1
+Visible branding DAM0N 4 → DAEM0N 4 in title, marquee, house-band aria-label and footer. Commit 8b04a7fc40dba11cdd76b39941ab8ea58ca2de3c; exact source readback passed. Browser regression and deployment not yet verified. Shared laboratory and yellow doors remain pending. Existing repository URL retained.
