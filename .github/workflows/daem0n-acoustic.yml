@@ -25,6 +25,7 @@ jobs:
           import assert from 'node:assert/strict';
           const root=process.cwd(),source=fs.readFileSync('index.html','utf8');
           const server=http.createServer((req,res)=>{
+            if(req.url==='/test-harness.html'){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><body></body>');}
             const u=new URL(req.url,'http://localhost'),rel=u.pathname==='/'?'index.html':u.pathname.slice(1),p=path.join(root,rel);
             if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}
             res.writeHead(200,{'Content-Type':rel.endsWith('.html')?'text/html':rel.endsWith('.js')||rel.endsWith('.cjs')?'text/javascript':rel.endsWith('.json')?'application/json':'application/octet-stream'});
