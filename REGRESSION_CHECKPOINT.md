@@ -1208,3 +1208,6 @@ Local revised C3: 48 renders / 15 genres / 624 bars / 11,613 events, 85 distinct
 
 ### 2026-12-26 — SAMP-only user interface
 Owner audition found SAMP substantially better than PRO and explicitly requested removal of PRO as a selectable engine. Source commit a570ab1a41616865a14966753d1efec4663ccbf6 removes engine buttons, forces sampled generation, hides/disables comparison handler and excludes engine selection from saved settings. Exact source readback verified. Procedural renderer retained internally; existing saved audio preserved. Editor challenge: hidden legacy reconsider handler still retains historical engine for old saved backing; no new user-facing PRO selection. No live browser or new regression verification yet. Lyrics doubling remains unchanged. Next verify deployment and audition sampled arrangement; address high-register random phrasing separately.
+
+
+2026-12-26 — Lower-register experiment: commit 8eca1e16b05fda7157c5ff95085ae1ce2ea102ba narrows melody window from 16 to 11 semitones and lowers target register. Regression suite requested by push; results not yet verified. SAMP remains mandatory. No listening verdict or independent editor approval.
