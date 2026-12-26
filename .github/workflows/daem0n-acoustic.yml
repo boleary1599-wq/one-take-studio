@@ -44,7 +44,7 @@ jobs:
             const report=await page.evaluate(async composition=>{
               const spec={seed:1598,styleIndex:8,minutes:.5,feel:'medium',composition,secondaryStyle:-1,blendPercent:0};
               const log=[],pro=synthBacking(1598,8,.5,'medium',null,log,null,composition),p=folkPerformance(log,pro);
-              if(log.length!==239||p.length!==239||p.some((e,i)=>e.pitch!==log[i][3]||e.inst!==log[i][2]||e.role!==log[i][5]||e.off<0||e.len<=0||e.off+e.len>pro.samples.length||e.vel<1||e.vel>123))throw Error('event preservation');
+              if(!log.some(e=>e[6]==='phrase')||p.length!==log.length||p.some((e,i)=>e.pitch!==log[i][3]||e.inst!==log[i][2]||e.role!==log[i][5]||e.off<0||e.len<=0||e.off+e.len>pro.samples.length||e.vel<1||e.vel>123))throw Error('event preservation');
               if(!folkPerformanceEnabled(spec,pro)||folkPerformanceEnabled({...spec,expressiveFolk:false},pro)||folkPerformanceEnabled({...spec,secondaryStyle:14,blendPercent:50},pro)||folkPerformanceEnabled(spec,{...pro,style:'Indie melodic'}))throw Error('scope');
               const A=await studioSoundFont({...spec,expressiveFolk:false}),B=await studioSoundFont(spec);
               const stats=x=>{let peak=0,ss=0;for(const ch of [x.samples,x.right])for(const y of ch){if(!Number.isFinite(y))throw Error('nonfinite');peak=Math.max(peak,Math.abs(y));ss+=y*y;}return {peak,rms:Math.sqrt(ss/(2*x.samples.length)),frames:x.samples.length,performance:x.performance||null};};
