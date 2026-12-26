@@ -1,0 +1,64 @@
+name: DAEM0N acoustic performance regression
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', '.github/workflows/daem0n-acoustic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {chromium} from 'playwright-core';
+          import http from 'node:http';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          const root=process.cwd(),source=fs.readFileSync('index.html','utf8');
+          const server=http.createServer((req,res)=>{
+            const u=new URL(req.url,'http://localhost'),rel=u.pathname==='/'?'index.html':u.pathname.slice(1),p=path.join(root,rel);
+            if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}
+            res.writeHead(200,{'Content-Type':rel.endsWith('.html')?'text/html':rel.endsWith('.js')||rel.endsWith('.cjs')?'text/javascript':rel.endsWith('.json')?'application/json':'application/octet-stream'});
+            fs.createReadStream(p).pipe(res);
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+          const chords={C:[48,52,55],Am:[45,48,52],F:[41,45,48],G:[43,47,50],Dm:[50,53,57],Em:[52,55,59]};
+          const form=[['verse',['C','Am','Dm','G']],['chorus',['F','C','Em','G']],['verse',['Am','F','G','C']]];
+          const composition={totalBars:12,sections:form.map(([type,cs],i)=>({type,bars:4,startBar:i*4+1,chords:cs.map(c=>({symbol:c,midi:chords[c],bars:1}))}))};
+          try {
+            const page=await browser.newPage();
+            await page.goto(url+'/test-harness.html');
+            const a=source.indexOf('function durationSections('),b=source.indexOf('function studioSample(',a);
+            assert(a>=0&&b>a);await page.addScriptTag({content:source.slice(a,b)});
+            const report=await page.evaluate(async composition=>{
+              const spec={seed:1598,styleIndex:8,minutes:.5,feel:'medium',composition,secondaryStyle:-1,blendPercent:0};
+              const log=[],pro=synthBacking(1598,8,.5,'medium',null,log,null,composition),p=folkPerformance(log,pro);
+              if(log.length!==239||p.length!==239||p.some((e,i)=>e.pitch!==log[i][3]||e.inst!==log[i][2]||e.role!==log[i][5]||e.off<0||e.len<=0||e.off+e.len>pro.samples.length||e.vel<1||e.vel>123))throw Error('event preservation');
+              if(!folkPerformanceEnabled(spec,pro)||folkPerformanceEnabled({...spec,expressiveFolk:false},pro)||folkPerformanceEnabled({...spec,secondaryStyle:14,blendPercent:50},pro)||folkPerformanceEnabled(spec,{...pro,style:'Indie melodic'}))throw Error('scope');
+              const A=await studioSoundFont({...spec,expressiveFolk:false}),B=await studioSoundFont(spec);
+              const stats=x=>{let peak=0,ss=0;for(const ch of [x.samples,x.right])for(const y of ch){if(!Number.isFinite(y))throw Error('nonfinite');peak=Math.max(peak,Math.abs(y));ss+=y*y;}return {peak,rms:Math.sqrt(ss/(2*x.samples.length)),frames:x.samples.length,performance:x.performance||null};};
+              let difference=0;for(let i=0;i<A.samples.length;i++)difference+=Math.abs(A.samples[i]-B.samples[i])+Math.abs(A.right[i]-B.right[i]);
+              const result={A:stats(A),B:stats(B),difference,events:p.length};if(A.performance||B.performance!=='Expressive acoustic'||A.samples.length!==B.samples.length||difference<=1||result.A.peak<=.001||result.B.peak<=.001||result.A.peak>=1||result.B.peak>=1)throw Error(JSON.stringify(result));return result;
+            },composition);
+            console.log('ACOUSTIC RENDER',JSON.stringify(report));
+            const ui=await browser.newPage();ui.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+            await ui.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
+            await ui.goto(url,{waitUntil:'domcontentloaded'});
+            await ui.evaluate(c=>{window.OTSApprovedComposition=c;document.getElementById('songMinutes').value='1';document.getElementById('backingStyle').value='8';document.getElementById('backingStyle').dispatchEvent(new Event('change'));},composition);
+            await ui.locator('#engineSamp').click();await ui.locator('#generateSource').click();
+            await ui.waitForFunction(()=>document.getElementById('sourceHelp').textContent.includes('Expressive acoustic')||document.getElementById('backingStatus').textContent.startsWith('Generation failed'),{},{timeout:90000});
+            await ui.waitForFunction(()=>document.getElementById('backing').readyState>=2||document.getElementById('backingStatus').textContent.startsWith('Generation failed'),{},{timeout:90000});
+            const ux=await ui.evaluate(()=>({status:document.getElementById('backingStatus').textContent,help:document.getElementById('sourceHelp').textContent,duration:document.getElementById('backing').duration,ready:document.getElementById('backing').readyState,engine:document.getElementById('soundEngine').value}));
+            console.log('ACOUSTIC UI',JSON.stringify(ux));assert(ux.help.includes('Expressive acoustic')&&ux.duration>0&&ux.ready>=2&&ux.engine==='sampled');
+          } finally {await browser.close();server.close();}
+          NODE
