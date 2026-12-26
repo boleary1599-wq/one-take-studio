@@ -1175,3 +1175,7 @@ User listening complaint: everything starts on beat one. Commit 1a56de86775606ae
 
 ### 2026-12-26 — 32-slot rhythm pilot integrated
 Commit 4f937102e37f846a4186ebb24f3c79e49ab7ef0d replaces Indie melodic bass and guitar attack patterns with independently seeded four-bar motif development on 32 slots per bar; removes previous arbitrary global entrance delay. 100 seeds x 32 bars x 2 roles planner test passed deterministic repeatability and in-bar positive durations; 16,804 odd thirty-second slot attacks and 21,256 off-quarter attacks. Renderer syntax and exact source readback passed. Editor caveats: finite motif vocabulary, no cross-bar ties/triplets yet, bass approach and other styles remain legacy, full rendered audio/overlap/deployment unverified.
+
+
+### 2026-12-26 — Indie riff foreground
+Commit b4bf859b082f336e45e733ee3a663521d4ad01ac replaces regular indie chord attacks with recurring single-note guitar riffs, varied over four bars, and existing melodic answers in bars three/four. Chord punctuation limited to one chorus bar per four. Planner tested 100 seeds x 16 bars for multiple pitches and valid durations; renderer syntax and source readback passed. Editor: harmony fitting can flatten contour, lead overlap in bar three and audio balance remain untested; no deployment or listening verification. Indie only.
