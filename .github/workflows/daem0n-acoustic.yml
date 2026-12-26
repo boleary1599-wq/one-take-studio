@@ -56,7 +56,7 @@ jobs:
             await ui.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
             await ui.goto(url,{waitUntil:'domcontentloaded'});
             await ui.evaluate(c=>{window.OTSApprovedComposition=c;document.getElementById('songMinutes').value='1';document.getElementById('backingStyle').value='8';document.getElementById('backingStyle').dispatchEvent(new Event('change'));},composition);
-            await ui.locator('#engineSamp').click();await ui.locator('#generateSource').click();
+            assert.equal(await ui.locator('#engineSamp').count(),0);assert.equal(await ui.locator('#enginePro').count(),0);assert.equal(await ui.locator('#soundEngine').inputValue(),'sampled');await ui.locator('#generateSource').click();
             await ui.waitForFunction(()=>document.getElementById('sourceHelp').textContent.includes('Expressive acoustic')||document.getElementById('backingStatus').textContent.startsWith('Generation failed'),{},{timeout:90000});
             await ui.waitForFunction(()=>document.getElementById('backing').readyState>=2||document.getElementById('backingStatus').textContent.startsWith('Generation failed'),{},{timeout:90000});
             const ux=await ui.evaluate(()=>({status:document.getElementById('backingStatus').textContent,help:document.getElementById('sourceHelp').textContent,duration:document.getElementById('backing').duration,ready:document.getElementById('backing').readyState,engine:document.getElementById('soundEngine').value}));
