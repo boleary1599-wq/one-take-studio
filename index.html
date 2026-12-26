@@ -363,8 +363,8 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
   [0,3,5,2,4,2], [0,-3,-1,2,-1,-3], [0,2,0,4,3,0],
   [0,-2,1,4,2,0], [0,3,1,-2,0,2]
  ][(h>>>3)%8];
- const base=clamp(root+14+(h>>>6)%5,voice==='guitar'?57:61,voice==='guitar'?72:77);
- const low=base-7,high=base+9,tonic=pc(root);
+ const base=clamp(root+9+(h>>>6)%3,voice==='guitar'?52:57,voice==='guitar'?64:70);
+ const low=base-5,high=base+6,tonic=pc(root);
  const chords=chordBars||Array.from({length:total},()=>({midi:[root,root+3,root+7]}));
  const chordAt=t=>chords[clamp(Math.floor(t/4),0,total-1)].midi.map(pc);
  const scale=new Set([0,2,3,4,5,7,9,10,11].map(v=>pc(tonic+v)));
