@@ -1183,3 +1183,7 @@ Commit b4bf859b082f336e45e733ee3a663521d4ad01ac replaces regular indie chord att
 
 ### 2026-12-26 — Isolated guitar listening gate
 Offline eight-bar original guitar hook/answer/return test rendered with FluidSynth TimGM6mb clean electric guitar, 112 BPM, 34 notes, 18.143 seconds, peak 1786/32768, no clipping. Deliberate rhythmic contour, rests, velocity and microtiming. No bass, drums or chords. Sample tone remains GM; not production integration or human-performance acceptance. Await user listening before layering.
+
+
+### 2026-12-26 — Continuous motif clock
+Commit 85a6709902797ed1134a76dfb3fd2930af7cca7a replaces Indie riff bar resets with 20/24/28 thirty-second-slot motif cycles against 32-slot bars. Absolute bar clock preserves displacement; occasional cycle ending variation. Tested 100 seeds x 16 bars for ordered attacks, positive durations and multiple onset positions; syntax and readback passed. Editor: downstream lead gating/harmony can still truncate or reshape notes, no audio or deployment verification; other genres unchanged. Previous childlike guitar listening test failed.
