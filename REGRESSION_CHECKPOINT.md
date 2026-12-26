@@ -1211,3 +1211,5 @@ Owner audition found SAMP substantially better than PRO and explicitly requested
 
 
 2026-12-26 — Lower-register experiment: commit 8eca1e16b05fda7157c5ff95085ae1ce2ea102ba narrows melody window from 16 to 11 semitones and lowers target register. Regression suite requested by push; results not yet verified. SAMP remains mandatory. No listening verdict or independent editor approval.
+
+Verification: lower-register commit 8eca1e16 passed harmony and backing audio regressions. Acoustic render passed but old UI test timed out on removed selector. Test-only fix 4bc8a3a7 asserts both buttons absent and sampled default; acoustic workflow 51960284163 completed successfully. Live deployment and owner listening verdict remain unverified.
