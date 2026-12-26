@@ -190,7 +190,7 @@ Let the machinery run down</div></div>
 <p class="tiny">Full provisional lyrics. Cues follow the 118 BPM grid; arrangement alignment is not yet listening-verified.</p></details>
 </section>
 <section aria-label="Backing track" class="panel"><div class="care-letter">A<span class="care-rest">ugmentation</span></div><section id="otsHouseBand" aria-label="DAEM0N 4 House Band"><h3>House Band</h3><div class="band-roster"><button class="band-member" type="button" data-member="ringo" aria-expanded="false" aria-controls="otsBandProfile"><span class="band-portrait" aria-hidden="true" style="background-position:100% 0%"></span><strong>Bongo</strong><span class="band-role">Drums</span></button><button class="band-member" type="button" data-member="jaco" aria-expanded="false" aria-controls="otsBandProfile"><span class="band-portrait" aria-hidden="true" style="background-position:0% 50%"></span><strong>Jaco</strong><span class="band-role">Bass</span></button><button class="band-member" type="button" data-member="stephen" aria-expanded="false" aria-controls="otsBandProfile"><span class="band-portrait" aria-hidden="true" style="background-position:33.3333% 50%"></span><strong>Stephen</strong><span class="band-role">Guitar</span></button><button class="band-member" type="button" data-member="elton" aria-expanded="false" aria-controls="otsBandProfile"><span class="band-portrait" aria-hidden="true" style="background-position:66.6667% 50%"></span><strong>Elton</strong><span class="band-role">Keys</span></button><button class="band-member" type="button" data-member="rob" aria-expanded="false" aria-controls="otsBandProfile"><span class="band-portrait" aria-hidden="true" style="background-position:100% 50%"></span><strong>Rob</strong><span class="band-role">Electronics</span></button></div><div class="band-profile" id="otsBandProfile" hidden aria-live="polite"><strong id="otsBandName"></strong><p id="otsBandFocus"></p><p class="tiny">Individual performance controls coming later.</p></div></section>
-<h2 id="trackTitle" hidden></h2><div style="display:grid;gap:12px;margin:12px 0"><label style="display:grid;gap:5px;font-size:18px;font-weight:bold">ARRANGEMENT GENRE <select style="width:100%;font-size:22px;min-height:48px" id="backingStyle"><option value="-1">Surprise me</option><option value="0">Motorik</option><option value="1">Dub</option><option value="2">Slow electronic</option><option value="3">Garage</option><option value="4">Chamber pop</option><option value="5">Half-time soul</option><option value="6">Minimal pulse</option><option value="7">Country</option><option value="8">Folk</option><option value="9">Jazz lounge</option><option value="10">Psychedelic</option><option value="11">Experimental</option><option value="12">Funk</option><option value="13">Cinematic</option><option value="14">Indie melodic</option></select></label><select id="soundEngine" hidden><option value="procedural">Procedural</option><option value="sampled">Sampled (all genres)</option></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" id="enginePro" aria-pressed="true" style="font-size:22px;min-height:52px">PRO</button><button type="button" id="engineSamp" aria-pressed="false" style="font-size:22px;min-height:52px">SAMP</button></div><button id="generateSource" style="font-size:26px;min-height:58px">GENERATE</button><button type="button" id="sleepOnIt" style="min-height:48px">☾ SLEEP ON IT</button><button type="button" id="sleepRestore">Restore saved song</button><p id="sleepStatus" class="status" role="status" aria-live="polite"></p><button hidden style="display:none" type="button" id="sleepReconsider">Reconsider backing</button><button type="button" id="sleepUndo" hidden>Restore original backing</button><style id="otsHouseBandStyle">
+<h2 id="trackTitle" hidden></h2><div style="display:grid;gap:12px;margin:12px 0"><label style="display:grid;gap:5px;font-size:18px;font-weight:bold">ARRANGEMENT GENRE <select style="width:100%;font-size:22px;min-height:48px" id="backingStyle"><option value="-1">Surprise me</option><option value="0">Motorik</option><option value="1">Dub</option><option value="2">Slow electronic</option><option value="3">Garage</option><option value="4">Chamber pop</option><option value="5">Half-time soul</option><option value="6">Minimal pulse</option><option value="7">Country</option><option value="8">Folk</option><option value="9">Jazz lounge</option><option value="10">Psychedelic</option><option value="11">Experimental</option><option value="12">Funk</option><option value="13">Cinematic</option><option value="14" selected>Indie melodic</option></select></label><select id="soundEngine" hidden><option value="procedural">Procedural</option><option value="sampled">Sampled (all genres)</option></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" id="enginePro" aria-pressed="true" style="font-size:22px;min-height:52px">PRO</button><button type="button" id="engineSamp" aria-pressed="false" style="font-size:22px;min-height:52px">SAMP</button></div><button id="generateSource" style="font-size:26px;min-height:58px">GENERATE</button><button type="button" id="sleepOnIt" style="min-height:48px">☾ SLEEP ON IT</button><button type="button" id="sleepRestore">Restore saved song</button><p id="sleepStatus" class="status" role="status" aria-live="polite"></p><button hidden style="display:none" type="button" id="sleepReconsider">Reconsider backing</button><button type="button" id="sleepUndo" hidden>Restore original backing</button><style id="otsHouseBandStyle">
 #otsHouseBand{min-width:0;display:grid;gap:8px;margin:4px 0 0}
 #otsHouseBand h3{font-size:14px;line-height:1.2;margin:0;color:var(--mint);text-transform:uppercase;letter-spacing:.1em}
 #otsHouseBand .band-roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
@@ -221,7 +221,7 @@ Let the machinery run down</div></div>
 <section aria-label="Finished mix" class="panel full edit-bay"><div class="care-letter">E<span class="care-rest">diting</span></div><div class="crew-strip" aria-label="Editing team"><div class="crew-person"><span class="crew-photo" aria-hidden="true" style="background-position:33.3333% 100%"></span><strong>Conny</strong><small>Mix / production</small></div><div class="crew-person"><span class="crew-photo" aria-hidden="true" style="background-position:66.6667% 100%"></span><strong>Lee</strong><small>Dub / spatial editing</small></div></div><p id="mixStatus" aria-live="polite"></p><div class="mix-actions"><button id="listenMix" class="primary" disabled>▶ Play mix</button><button id="mixSave" hidden style="display:none" disabled>Save MP3 to folder…</button><button id="downloadMP3" disabled>Download MP3</button><button id="mixWav" disabled>Save WAV</button></div><button id="rebuildMix" hidden disabled>Retry mix</button><audio id="mixAudio" hidden preload="none"></audio><div hidden><button id="originalMix" disabled>Original mix</button><button id="editedMix" disabled>Edited mix</button></div><p id="compareStatus" hidden></p><div class="productionBank"><button id="editBV" hidden>Add backing vocals</button><button id="correctPitch" aria-pressed="false">Correct pitch</button><div role="group" aria-label="Added reverb" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px"><span style="grid-column:1/-1">REVERB</span><button type="button" id="editRoom1" aria-label="Reverb level 1" aria-pressed="false" style="padding:4px;text-align:center">1</button><button type="button" id="editRoom2" aria-label="Reverb level 2" aria-pressed="false" style="padding:4px;text-align:center">2</button><button type="button" id="editRoom3" aria-label="Reverb level 3" aria-pressed="false" style="padding:4px;text-align:center">3</button></div><button id="editQuiet">Quieter vocals</button><button id="editLoud">Louder vocals</button></div><details><summary>More options</summary><button id="editReset">Restore original</button><details><summary>My Songs — local recovery</summary><select id="songArchive" aria-label="Saved takes"></select><button id="refreshArchive">Refresh songs</button><button id="openArchive">Open saved take</button><button id="deleteArchive">Delete selected snapshot</button><p id="archiveStatus" aria-live="polite"></p><p id="recoveryNotice" aria-live="polite"></p></details><label>Refresh 1599 from a plain text export of the songbook<input type="file" accept=".txt" id="loadBook"></label><label for="vocalFX">Vocal character</label><select id="vocalFX"><option value="clean" selected>Clean</option><option value="warm">Warm</option><option value="gritty">Gritty</option><option value="spacious">Spacious</option></select><label for="productionBrief">Optional production feedback</label><textarea id="productionBrief" rows="3" placeholder="Quieter vocals, louder backing, more reverb…"></textarea><button id="applyFeedback">Apply feedback</button><button id="resetFeedback">Reset production feedback</button><button id="driveSetup" hidden>Configure Google Drive</button><button id="discardRecovered" disabled>Discard take</button></details><div hidden><p id="pitchStatus"></p><p id="phraseStatus"></p><button id="editPitch"></button><audio id="take"></audio><input id="mixBacking" type="range" value="70"><input id="mixVocal" type="range" value="100"><button id="mixPlay" disabled></button><button id="producerRequest"></button><button id="producerBacking"></button><input id="revisionFile" type="file"><div id="revisionList"></div><p id="takeDetails"></p><p id="takeStatus"></p><button id="save"></button><button id="share"></button><button id="discard"></button></div></section>
 
 </div>
-<footer>DAEM0N 4 · Melody Engine II · No tracking, backend, or automatic microphone upload · Browser recording requires HTTPS or localhost<small class="persona-notice">Fictional studio personas with AI-generated portraits; no actual artist participation implied.</small><div><a class="care-doorway" href="https://docs.google.com/document/d/1xHJy0NXU9Pk-mADG520jgMmtL8gFbcryV2Bh5nEijh4/edit" target="_blank" rel="noopener noreferrer"><span class="care-door-icon" aria-hidden="true"></span><span>Wanna read about the CARE process? Click here.<small>Private manuscript — restricted access.</small></span></a></div><div style="margin-top:16px"><a href="https://boleary1599-wq.github.io/one-take-studio/merlin.html" style="display:inline-block;background:#f4ce42;color:#171717;border:2px solid #9c7800;padding:10px 16px;font-weight:bold;text-decoration:none" aria-label="Enter Merl1n shared laboratory">▣ Merl1n's laboratory</a></div></footer>
+<footer>DAEM0N 4 · Melody Engine III · No tracking, backend, or automatic microphone upload · Browser recording requires HTTPS or localhost<small class="persona-notice">Fictional studio personas with AI-generated portraits; no actual artist participation implied.</small><div><a class="care-doorway" href="https://docs.google.com/document/d/1xHJy0NXU9Pk-mADG520jgMmtL8gFbcryV2Bh5nEijh4/edit" target="_blank" rel="noopener noreferrer"><span class="care-door-icon" aria-hidden="true"></span><span>Wanna read about the CARE process? Click here.<small>Private manuscript — restricted access.</small></span></a></div><div style="margin-top:16px"><a href="https://boleary1599-wq.github.io/one-take-studio/merlin.html" style="display:inline-block;background:#f4ce42;color:#171717;border:2px solid #9c7800;padding:10px 16px;font-weight:bold;text-decoration:none" aria-label="Enter Merl1n shared laboratory">▣ Merl1n's laboratory</a></div></footer>
 <div style="text-align:center;margin:18px 0"><button type="button" disabled>MAX/MSP Generative Studio — Coming Soon</button></div>
 </main>
 <script>
@@ -340,82 +340,129 @@ function indieLeadPlan(seed,root,sections,chordBars=null){
 }
 function grooveTime(genre,instrument,position,beat){const profiles={Funk:[.25,.56,8,4],Dub:[.5,.555,12,8],'Half-time soul':[.5,.57,15,10],'Jazz lounge':[.5,2/3,8,4],'Slow electronic':[.5,.535,0,0],'Indie melodic':[.5,.52,4,-4],Garage:[.5,.5,0,-3],Motorik:[.5,.5,0,0]};if(!Number.isFinite(beat)||beat<=0||!Number.isFinite(position)||position<0||position>=4)throw new RangeError('Invalid timing');const [subdivision,ratio,snareMs,bassMs]=profiles[genre]||[.5,.5,0,0];if(position===0)return 0;const slot=Math.round(position/subdivision),onGrid=Math.abs(position-slot*subdivision)<1e-6;const swing=onGrid&&slot%2===1?subdivision*(2*ratio-1):0;const offset=instrument==='snare'?snareMs:instrument==='bass'?bassMs:0;return Math.max(0,Math.min(4*beat-1e-6,(position+swing)*beat+offset/1000));}
 
- // DAEM0N Melodic Engine II — deterministic phrase composer, not a bank of riffs.
+ // DAEM0N Melody Engine III: one composed theme, antecedent/consequent and reserved space.
 function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
- const total=sections.reduce((a,x)=>a+x[1],0),end=(total-1)*4;
+ const total=sections.reduce((a,x)=>a+x[1],0),end=Math.max(0,(total-1)*4);
  const bars=Array.from({length:total},()=>[]),pc=n=>((n%12)+12)%12;
- let state=(seed^0x6ef372fe)>>>0;
- const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
- const pick=a=>a[Math.floor(rnd()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
- const anchor=clamp(root+12,voice==='guitar'?55:60,voice==='guitar'?72:78),low=anchor-7,high=anchor+13;
- const harmony=t=>{const i=clamp(Math.floor(t/4),0,total-1);return chordBars?chordBars[i].midi.map(pc):[root,root+3,root+7,root+10].map(pc);};
- const near=(p,pcs)=>{let best=null;for(let n=low;n<=high;n++)if(pcs.includes(pc(n))&&(best===null||Math.abs(n-p)<Math.abs(best-p)))best=n;return best??anchor;};
- const intervalWeights=[-5,-3,-2,-2,-1,0,1,2,2,3,5,7];
- // Construct several original motifs from generative rhythm and interval vocabularies.
- function candidate(){
-   const count=4+Math.floor(rnd()*5),notes=[];let t=pick([0,0,.25,.375,.5,.75,1]),offset=0;
-   for(let i=0;i<count;i++){
-     if(i)offset=clamp(offset+pick(intervalWeights),-7,12);
-     const dur=pick([.25,.375,.5,.625,.75,1,1.25,1.5,2]);
-     notes.push({t,dur,offset});
-     t+=dur+pick([.125,.125,.25,.375,.5,.75]);
+ const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+ let h=(seed^0xb5297a4d)>>>0; h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);h=(h^(h>>>16))>>>0;
+ // Original two-bar themes. The first three attacks are the identifying motif;
+ // the rest is a shaped answer, never random notes or independent per-bar resets.
+ const rhythm=[
+  [[.5,.53],[1.25,.28],[1.75,1.37],[3.5,1.08],[5.125,.52],[6,1.18]],
+  [[.25,.30],[.75,.68],[1.75,1.04],[3.25,1.12],[4.875,.48],[5.75,1.43]],
+  [[.75,.40],[1.5,.32],[2,1.25],[3.625,.92],[5,.43],[5.75,1.40]],
+  [[0,.86],[1.25,.39],[1.875,.94],[3.375,1.25],[5,.69],[6.125,1.05]],
+  [[.375,.61],[1.25,.40],[2,1.08],[3.625,.75],[4.875,.65],[6,1.30]],
+  [[1,.41],[1.625,.36],[2.25,1.03],[3.625,.92],[5.125,.43],[5.875,1.40]],
+  [[.5,.95],[1.875,.33],[2.375,.82],[3.625,.95],[5.125,.46],[6,1.28]],
+  [[.125,.38],[.75,.35],[1.25,1.56],[3.375,1.18],[4.875,.55],[5.75,1.54]]
+ ][h%8];
+ const shape=[
+  [0,2,4,2,0,-2], [0,0,3,5,3,1], [0,-2,-4,-2,1,3],
+  [0,3,5,2,4,2], [0,-3,-1,2,-1,-3], [0,2,0,4,3,0],
+  [0,-2,1,4,2,0], [0,3,1,-2,0,2]
+ ][(h>>>3)%8];
+ const base=clamp(root+14+(h>>>6)%5,voice==='guitar'?57:61,voice==='guitar'?72:77);
+ const low=base-7,high=base+9,tonic=pc(root);
+ const chords=chordBars||Array.from({length:total},()=>({midi:[root,root+3,root+7]}));
+ const chordAt=t=>chords[clamp(Math.floor(t/4),0,total-1)].midi.map(pc);
+ const scale=new Set([0,2,3,4,5,7,9,10,11].map(v=>pc(tonic+v)));
+ const timeline=[];
+ let cursor=0,serial=0,themeNo=0;
+ for(const [section,count] of sections){
+  const start=cursor*4,stop=Math.min((cursor+count)*4,end);
+  for(let origin=start;origin<stop-.85;origin+=8){
+   const answer=themeNo%2===1,fragment=section==='intro'||section==='break'||section==='outro';
+   const shift=section==='chorus'?2:section==='break'?-2:0;
+   const available=Math.min(8,stop-origin);
+   const motif=rhythm.map(([at,dur],i)=>({at,dur,offset:shape[i],i}));
+   // The consequent repeats the motif's rhythm and contour verbatim, then resolves lower.
+   // Breaks expose the same motif in half-empty texture, not a replacement theme.
+   let phrase=fragment?motif.filter(x=>[0,1,2,5].includes(x.i)):motif;
+   if(answer&&!fragment)phrase=phrase.map(x=>x.i===3?{...x,at:x.at+.125,dur:x.dur*.82}:x.i===4?{...x,at:x.at-.125,dur:x.dur*.86}:x.i===5?{...x,at:x.at-.25,dur:x.dur+.20}:x);
+   if(fragment&&available>=5)phrase=phrase.map(x=>x.i===5?{...x,at:5.375,dur:1.45}:x);
+   phrase=phrase.filter(x=>x.at<available-.22);
+   for(let j=0;j<phrase.length;j++){
+    const x=phrase[j],first=x.i===0,last=j===phrase.length-1;
+    const beat=origin+x.at,next=phrase[j+1],room=available-x.at;
+    let dur=Math.min(x.dur*(last?1.02:1),room-.08,next?next.at-x.at-.07:room-.08);
+    if(dur<.14)continue;
+    const endingOffset=answer&&x.i>=3?[shape[2]-2,shape[0]-1,shape[0]-2][x.i-3]:x.offset;
+    const target=clamp(base+shift+endingOffset,low,high);
+    const level=(section==='chorus'?.112:section==='break'?.083:.096)*([.84,.65,1,.80,.70,.91][x.i])*(answer?.98:1);
+    timeline.push({t:beat,dur,target,offset:endingOffset,level,landing:last,phrase:serial,motif:x.i<3,answer,first});
    }
-   return {notes,span:t+pick([.5,.75,1,1.5])};
+   serial++;themeNo++;
+  }
+  cursor+=count;
  }
- function grade(m){
-   const ns=m.notes,range=Math.max(...ns.map(n=>n.offset))-Math.min(...ns.map(n=>n.offset));
-   const variety=new Set(ns.map(n=>n.dur)).size,pitches=new Set(ns.map(n=>n.offset)).size;
-   const changes=ns.slice(1).map((n,i)=>n.offset-ns[i].offset);
-   return Math.min(8,pitches)*2+variety+Math.min(range,12)*.45- Math.max(0,range-12)*.8
-      -changes.filter(v=>Math.abs(v)>5).length*1.2+ns.filter(n=>n.t%1!==0).length*.4
-      -Math.abs(m.span-7.5)*.35;
- }
- const candidates=Array.from({length:12},candidate).sort((a,b)=>grade(b)-grade(a));
- const motif=candidates[0],alternate=candidates[1];let previous=anchor,cursor=0,serial=0;
- for(const [section,len] of sections){
-   const stop=Math.min((cursor+len)*4,end);let t=cursor*4,phrase=0;
-   if(section==='intro')t+=pick([.5,1,1.5,2]);
-   if(section==='break')t+=pick([.75,1.5,2.25]);
-   while(t<stop-.5){
-     const source=(section==='break'||(phrase%4===2))?alternate:motif;
-     const variation=phrase%4,shift=section==='chorus'?3:0;
-     const reverse=(variation===2&&section!=='chorus'),fragment=variation===3&&source.notes.length>5;
-     const notes=fragment?source.notes.slice(0,Math.ceil(source.notes.length*.7)):source.notes;
-     const stretch=variation===1?pick([.875,1,1.125]):variation===3?1.125:1;
-     const origin=t;let lastEnd=origin-.04;
-     for(let i=0;i<notes.length;i++){
-       const n=notes[i],at=Math.max(lastEnd+.04,origin+Math.round(n.t*stretch*8)/8);
-       if(at>=stop-.22)break;
-       const nextAt=i+1<notes.length?origin+Math.round(notes[i+1].t*stretch*8)/8:stop;
-       const dur=Math.min(n.dur*stretch*(.88+rnd()*.12),nextAt-at-.09,stop-at);
-       if(dur<.12)continue;
-       const pcs=harmony(at),strong=Math.abs(at%2)<.065,landing=i===notes.length-1||at+dur>=stop-.4;
-       const offset=(reverse?-n.offset:n.offset)+(variation===1&&i>=notes.length-2?2:0);
-       const target=clamp(anchor+offset+shift,low,high);
-       let allowed=pcs;
-       // Short weak passing tones are allowed, with a next-note resolution target.
-       if(!strong&&!landing&&dur<=.72&&i>0&&i<notes.length-1){
-         const aim=near(anchor+(reverse?-notes[i+1].offset:notes[i+1].offset)+shift,harmony(nextAt));
-         allowed=[...new Set([...pcs,pc(aim-1),pc(aim+1),pc(aim-2),pc(aim+2)])];
-       }
-       const crossing=at+dur>(Math.floor(at/4)+1)*4+.02;
-       if(crossing){const common=pcs.filter(p=>harmony(at+dur-.001).includes(p));if(common.length)allowed=common;}
-       const pitches=Array.from({length:high-low+1},(_,j)=>low+j).filter(p=>allowed.includes(pc(p)));
-       const score=p=>Math.abs(p-target)*1.35+Math.abs(p-previous)*.60+Math.max(0,Math.abs(p-previous)-7)*2+(i&&p===previous?1.5:0)+(landing&&!pcs.includes(pc(p))?12:0);
-       const midi=pitches.reduce((a,b)=>score(a)<=score(b)?a:b, pitches[0]??near(target,pcs));
-       const level=(section==='chorus'?.105:.085)*(.76+.22*Math.sin(Math.PI*(i+1)/(notes.length+1))+rnd()*.13);
-       const b=Math.floor(at/4);
-       bars[b].push({at:at-b*4,dur,midi,level,landing,phrase:serial});
-       lastEnd=at+dur;previous=midi;
-     }
-     serial++;phrase++;
-     t=Math.max(origin+source.span*stretch,lastEnd+pick([.75,1,1.25,1.75,2]));
-     // Quantise phrase entrances to 32nd-note resolution, never to bar boundaries.
-     t=Math.ceil(t*8)/8;
+ // Solve pitch *for the continuous passage* with a contour-aware shortest path.
+ // Weak ornaments must enter and leave by step; accented/held/landing notes are consonant.
+ // Held notes prefer common tones; if none exist they release at the change.
+ let previous=base;
+ for(let a=0;a<timeline.length;){
+  let b=a+1;while(b<timeline.length&&timeline[b].phrase===timeline[a].phrase)b++;
+  const ns=timeline.slice(a,b),layers=[];
+  for(let i=0;i<ns.length;i++){
+   const n=ns[i],pcs=chordAt(n.t),pos=n.t%4,strong=pos===0||pos===2;
+   let through=pcs;for(let t=(Math.floor(n.t/4)+1)*4;t<n.t+n.dur-1e-6;t+=4)through=through.filter(pc=>chordAt(t).includes(pc));
+   if(!through.length)n.dur=Math.min(n.dur,(Math.floor(n.t/4)+1)*4-n.t-.025);
+   const allowed=through.length?through:pcs,ornament=!n.landing&&!n.first&&!strong&&n.dur<=.72;
+   const choices=[];
+   for(let p=low;p<=high;p++){
+    const consonant=allowed.includes(pc(p));
+    if(!consonant&&(!ornament||!scale.has(pc(p))||!Array.from({length:5},(_,i)=>pc(p+i-2)).some(v=>pcs.includes(v))))continue;
+    const landingTarget=n.answer?chordAt(n.t)[0]:chordAt(n.t)[1]??chordAt(n.t)[0];
+    const own=Math.abs(p-n.target)*1.15+(n.landing&&pc(p)!==landingTarget?1.9:0)+(!consonant?1.2:0);
+    if(!i){if(consonant)choices.push({p,consonant,cost:own+Math.abs(p-previous)*.27,prev:-1});continue;}
+    const old=layers[i-1],wanted=n.offset-ns[i-1].offset;let best=Infinity,at=-1;
+    for(let j=0;j<old.length;j++){
+     const q=old[j],delta=p-q.p;
+     if(!q.consonant&&(!consonant||Math.abs(delta)<1||Math.abs(delta)>2))continue;
+     if(!consonant&&(!q.consonant||Math.abs(delta)<1||Math.abs(delta)>2))continue;
+     const movement=Math.abs(delta-wanted)*1.1+(wanted&&Math.sign(delta)!==Math.sign(wanted)?2.5:0)+Math.max(0,Math.abs(delta)-5)*2.5;
+     const cost=q.cost+own+movement;
+     if(cost<best){best=cost;at=j;}
+    }
+    if(at>=0)choices.push({p,consonant,cost:best,prev:at});
    }
-   cursor+=len;
+   layers.push(choices);
+  }
+  let idx=layers.at(-1).reduce((best,x,i,l)=>best<0||x.cost<l[best].cost?i:best,-1);
+  if(idx<0)throw Error('No melodic voice-leading path');
+  const selected=[];for(let i=layers.length-1;i>=0;i--){const x=layers[i][idx];selected[i]=x.p;idx=x.prev;}
+  for(let i=0;i<ns.length;i++){
+   const n=ns[i],measure=Math.floor(n.t/4),pos=n.t-measure*4;
+   // Hand-shaped attacks: the initial pickup is light, the apex leans in,
+   // and the cadence relaxes. The beat map itself does not drift randomly.
+   const delay=n.first?.012:n.landing?.018:n.motif?0:.009;
+   const at=pos+delay,dur=Math.max(.10,n.dur-delay);
+   bars[measure].push({at,dur,midi:selected[i],level:n.level,landing:n.landing,phrase:n.phrase,motif:n.motif});
+  }
+  previous=selected.at(-1);a=b;
  }
  return bars;
+}
+function daemonPhraseGaps(plan,bar,min=.35){
+ const sounding=plan[bar].map(e=>[e.at,Math.min(4,e.at+e.dur)]);
+ if(bar)for(const e of plan[bar-1])if(e.at+e.dur>4)sounding.push([0,e.at+e.dur-4]);
+ sounding.sort((a,b)=>a[0]-b[0]);const gaps=[];let end=0;
+ for(const [a,b] of sounding){if(a-end>=min)gaps.push([end,a]);end=Math.max(end,b);}
+ if(4-end>=min)gaps.push([end,4]);return gaps;
+}
+function daemonCounterline(plan,bar,chordMidi,register,previous,quiet=false){
+ const gaps=daemonPhraseGaps(plan,bar,.58),out=[];
+ if(quiet&&bar%2===0)return out;
+ const pitches=Array.from({length:17},(_,i)=>register-8+i).filter(p=>chordMidi.some(c=>((p-c)%12+12)%12===0));
+ for(const [a,b] of gaps.sort((x,y)=>(y[1]-y[0])-(x[1]-x[0])).slice(0,1)){
+  const at=Math.ceil((a+.10)*8)/8,dur=Math.min(1.35,b-at-.16);
+  if(dur<.26)continue;
+  const prior=previous??register,target=prior+(bar%4===1?2:bar%4===3?-2:0);
+  const midi=pitches.reduce((best,p)=>Math.abs(p-target)+(p===prior?.35:0)<Math.abs(best-target)+(best===prior?.35:0)?p:best,pitches[0]??register);
+  out.push({at,dur,midi,level:quiet?.022:.033});
+ }
+ return out;
 }
 function daemonRhythm(seed,bar,role,quiet=false,chorus=false){
  const salt=role==='bass'?19:role==='guitar'?47:73, phrase=Math.floor(bar/4), phase=bar%4;
@@ -471,7 +518,15 @@ default:x=Math.tanh(.82*Math.sin(p)+.32*Math.sin(2*p)*Math.exp(-t*3)+.19*Math.si
 const env=Math.min(1,t/attack)*Math.min(1,(dur-t)/release);put(off+i,amp*env*x*velocity*arrangementGain,role==='bass'?0:role==='pad'?(f<300?-.55:.55):role==='chord'?(f<400?-.42:.42):.28);}}
 
 const melodicStyles=['Indie melodic','Folk','Country','Jazz lounge'];
-const phrasePlan=(melodicStyles.includes(style.name)||melodicStyles.includes(hybridStyle?.name))?daemonMelody(seed,root,sections,chordBars,style.name==='Indie melodic'?'guitar':'wind'):null;
+const plannedChords=chordBars||sections.flatMap(([section,len],si)=>Array.from({length:len},(_,localBar)=>{
+ const b=sections.slice(0,si).reduce((a,x)=>a+x[1],0)+localBar,slot=((Math.imul((b+1)>>>0,0x9e3779b1)+(seed>>>0))>>>0)/4294967296*100;
+ const name=hybridStyle&&slot<blend?hybridStyle.name:style.name;
+ const seq=section==='chorus'?plan[1]:section==='break'?plan[2]:section==='outro'?[5,7,0,0]:prog;
+ const d=b===bars-1?0:name==='Indie melodic'?[[0,5,9,7,0,4,5,7],[0,2,5,0,9,8,5,7],[0,7,5,4,9,5,2,7]][(seed>>>0)%3][b%8]:seq[localBar%seq.length];
+ return {midi:[root+d,root+d+([2,4,9,11].includes(d)?3:4),root+d+7]};
+}));
+const phrasePlan=(melodicStyles.includes(style.name)||melodicStyles.includes(hybridStyle?.name))?daemonMelody(seed,root,sections,plannedChords,style.name==='Indie melodic'?'guitar':'wind'):null;
+let indieCounterPitch=null;
 const primaryStyle=style;
 for(let bar=0;bar<bars;bar++){const hybridSlot=((Math.imul((bar+1)>>>0,0x9e3779b1)+(seed>>>0))>>>0)/4294967296*100;const style=hybridStyle&&hybridSlot<blend?hybridStyle:primaryStyle;let cursor=0;const section=sections.find(x=>{cursor+=x[1];return bar<cursor})[0],localBar=bar-(cursor-sections.find((x,i)=>sections.slice(0,i+1).reduce((a,y)=>a+y[1],0)===cursor)[1]),
  sequence=chordBars?null:section==='chorus'?plan[1]:section==='break'?plan[2]:section==='outro'?[5,7,0,0]:prog,degree=chordBars?prog[bar]:bar===bars-1?0:sequence[localBar%sequence.length],chord=chordBars?chordBars[bar].midi[0]:root+degree,start=bar*4*beat;activeChord=chordBars?chordBars[bar]:null;phraseStage=Math.min(3,Math.floor(localBar/4));grooveGenre=style.name;const grooves={Motorik:[[0,1,2,3],[1,3],[0,.5,1,1.5,2,2.5,3,3.5]],Dub:[[2],[2],[.5,1.5,2.5,3.5]],'Slow electronic':[[0,2.5],[2],[.75,1.75,3.5]],Garage:[[0,1.5,2,3.5],[1,3],[0,.5,1,1.5,2,2.5,3,3.5]],'Chamber pop':[[0,2],[1,3],[0,.5,1,1.5,2,2.5,3,3.5]],'Half-time soul':[[0,1.75,3.25],[2],[.5,1.5,2.5,3.5]],'Minimal pulse':[[0,2.75],[3],[1.5,3.5]],"Country":[[0,2],[1,3],[0,1,2,3]],"Folk":[[0],[2],[0,1,2,3]],"Jazz lounge":[[0,2],[1,3],[0,0.67,1,1.67,2,2.67,3,3.67]],"Psychedelic":[[0,2.5],[1,3],[0,0.5,1,1.5,2,2.5,3,3.5]],"Experimental":[[0,2.75],[3],[0.75,2.25]],"Funk":[[0,0.75,2,2.75],[1,3],[0,0.5,1,1.5,2,2.5,3,3.5]],"Cinematic":[[0,2],[3],[1.5,3.5]],"Indie melodic":[[0,1.5,2.75],[1,3],[0,.5,1,1.5,2,2.5,3,3.5]]};const arc=(seed>>>20)%4;arrangementGain=section==='intro'?.65+Math.min(.3,localBar*.12):section==='break'?(arc===1?.9:.65):section==='chorus'?(arc===2?.88:1.12):section==='outro'?(arc===3?1:.78):.88;const groove=grooves[style.name].map(x=>x.slice());const lastBar=bar===cursor-1,finalBar=bar===bars-1; if(section==='verse'){groove[2]=groove[2].filter((_,i)=>i%2===0);if(localBar<2)groove[0]=groove[0].filter(k=>k<2.5);}if(section==='chorus'){groove[2]=style.name==='Dub'?[.5,1.5,2.5,3.5]:style.name==='Slow electronic'?[.75,1.75,2.75,3.5]:style.name==='Minimal pulse'?[.5,1.5,3.5]:style.name==='Half-time soul'?[.5,1.5,2.5,3,3.5]:groove[2];if(style.name==='Garage')groove[0]=[0,1.5,2,3,3.5];else if(style.name==='Chamber pop')groove[0]=[0,2,2.75];else if(style.name==='Slow electronic')groove[0]=[0,2,2.5];}if(section==='break'){groove[1]=[];groove[2]=localBar<2?[]:[1.5,3.5];if(style.name==='Dub')groove[0]=[2];else if(style.name==='Garage'&&localBar>=2)groove[0]=[0,2];else if(style.name==='Slow electronic')groove[0]=[0];}if(section==='outro'){groove[2]=[];if(finalBar){groove[0]=[0];groove[1]=[];}}if(lastBar&&!finalBar&&section!=='break'){if(style.name==='Garage'||style.name==='Motorik')groove[1].push(3,3.5,3.75);else if(style.name==='Chamber pop')groove[1].push(3.5,3.75);else if(style.name==='Half-time soul')groove[1].push(3.5);else groove[2]=groove[2].filter(k=>k<3);}// M1 R1: deterministic four-bar drummer phrases, preserving deliberate Motorik pulse.
@@ -596,45 +651,34 @@ if(section==='chorus'||bar%4===2)for(const [j,k] of [0,1.5,2.75].entries())tone(
 else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead','reverseGlass');
 }
 }else if(style.name==='Indie melodic'){
-const mode=(seed>>>0)%3,degree=finalBar?0:[[0,5,9,7,0,4,5,7],[0,2,5,0,9,8,5,7],[0,7,5,4,9,5,2,7]][mode][bar%8],base=activeChord?chord:root+degree,third=[2,4,9].includes(degree)?3:4,voicing=[0,third,7,14],hook=[[7,12,9,7],[4,7,12,11],[12,9,7,4]][mode];
-if(finalBar){tone(start,beat*3.95,hz((activeChord?chord:root)-12),.11,2,'bass','bass');for(const v of [0,4,7])tone(start,beat*3.95,hz((activeChord?chord:root)+12+v),.035,0,'pad','organ');}
-else{
-const phase=localBar%8,chapter=Math.floor(localBar/8)%2,chorus=section==='chorus',quiet=section==='break'||section==='intro';
-const progression=[[0,5,9,7,0,4,5,7],[0,2,5,0,9,8,5,7],[0,7,5,4,9,5,2,7]][mode],nextBase=chordBars?chordBars[bar+1].midi[0]:root+(bar===bars-2?0:progression[(bar+1)%8]);
-const near=(note,target)=>[note-12,note,note+12].reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);
-const nextBass=near(nextBase-12,base-12),approach=nextBass+(nextBass>base-12?-1:1);
-const bassPatterns=[
- [[0,1.18,0],[1.32,.28,7],[1.72,.78,third],[2.77,.58,7]],
- [[0,1.62,0],[1.92,.45,third],[2.65,.54,7]],
- [[0,.7,0],[.79,.52,third],[1.51,.78,7],[2.53,.78,0]],
- [[0,1.83,0],[2.12,.45,7],[2.76,.50,third]],
- [[0,.94,0],[1.21,.48,third],[1.88,.52,7],[2.65,.64,0]],
- [[0,1.45,0],[1.82,.58,7],[2.62,.58,third]],
- [[0,.73,0],[.99,.57,7],[1.83,.67,third],[2.76,.54,7]],
- [[0,1.68,0],[1.96,.46,third],[2.66,.57,0]]
-];
-for(const [k,d,v] of daemonRhythm(seed,localBar,'bass',quiet,chorus).map(([k,d,i])=>[k,d,[0,7,third,0,7][i%5]]))tone(start+(k===0?0:k-.018)*beat,beat*d,hz(near(base-12+v,base-12+2)),k===0?.11:.072+(v===7?.006:0),2,'bass','bass');
-if(!quiet||phase%2===1)tone(start+3.5*beat,beat*.44,hz(approach),.076,2,'bass','bass','approach');
-const anchor=root+17,notes=(activeChord?activeChord.midi.slice(0,3).map(n=>n-base):voicing.slice(0,3)).map(v=>near(base+12+v,anchor)).sort((a,b)=>a-b);
-const arp=[[[0,1.4,0],[.75,1.2,1],[1.75,1.65,2]],[[.25,1.1,1],[1.5,2.25,2]],[[0,1.7,0],[1.25,1.1,2],[2.75,1.2,1]],[[.5,2.9,1]],[[0,1.5,2],[1,1.3,1],[2.25,1.7,0]],[[.5,1.8,0],[2.5,1.3,2]],[[0,1.25,1],[.75,1.5,2],[2.25,1.5,0]],[[0,3.65,2]]];
-// Riff foreground; melodic answer occupies a different bar, chords are punctuation.
-for(const event of phrasePlan[bar])tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level,1,'lead','guitar','phrase');
-if(chorus&&localBar%4===1&&!phrasePlan[bar].some(e=>e.at<3.2&&e.at+e.dur>2.5)){const guitarNotes=notes.slice(-2);for(const [j,v] of guitarNotes.entries())tone(start+(2.5+j*.05)*beat,beat*(.6-j*.05),hz(v),.019,1,'chord','guitar');}
-if(chorus||phase===3||phase===7){tone(start,beat*3.9,hz(near(base+7,root+9)),.024,0,'pad','organ');if(phase===3||phase===7)tone(start+3.15*beat,beat*.65,hz(near(base+24+hook[0],root+29)),.025,1,'lead','vibes');}
-}
+ const chordMidi=plannedChords[bar].midi,base=chordMidi[0],quiet=section==='break'||section==='intro',chorus=section==='chorus';
+ const nearest=(note,target)=>[note-12,note,note+12].reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);
+ if(finalBar){
+  tone(start,beat*3.95,hz(base-12),.10,2,'bass','bass');
+  // A staggered two-note resolution, not the former three-note organ block.
+  tone(start+.375*beat,beat*3.35,hz(nearest(chordMidi[1]+12,root+12)),.031,0,'chord','organ');
+  tone(start+1.125*beat,beat*2.60,hz(nearest(chordMidi[2]+12,root+19)),.035,0,'lead','guitar','landing');
+ }else{
+  const phase=localBar%4,lead=phrasePlan[bar],gaps=daemonPhraseGaps(phrasePlan,bar,.55).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+  // A bass player anchors the harmony and lets notes ring underneath the lead.
+  // On alternate bars the bass enters late; a short reply is optional and comes from actual space.
+  const entrance=[0,.375,0,.625][phase],hold=[2.40,2.70,3.15,1.70][phase];
+  const bassEnd=Math.min(3.8,entrance+hold);
+  tone(start+entrance*beat,beat*(bassEnd-entrance),hz(base-12),quiet?.085:.108,2,'bass','bass');
+  const reply=gaps.find(([a,b])=>b-Math.max(a,bassEnd+.09)>.48);
+  if(reply&&!quiet){
+   const k=Math.ceil(Math.max(reply[0]+.08,bassEnd+.09)*8)/8,d=Math.min(.88,reply[1]-k-.14);
+   if(d>.27)tone(start+k*beat,beat*d,hz(nearest(chordMidi[phase%2===0?2:1]-12,base-10)),.073,2,'bass','bass');
+  }
+  for(const event of lead)tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level,1,'lead','guitar','phrase');
+  const replies=daemonCounterline(phrasePlan,bar,chordMidi,root+10,indieCounterPitch,quiet);
+  for(const event of replies){tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level*(chorus?1.10:1),1,'chord','electricPiano');indieCounterPitch=event.midi;}
+ }
 }else{if(['Country','Folk'].includes(style.name)&&!finalBar){const country=style.name==='Country',third=activeChord?((activeChord.midi[1]-chord+12)%12):3;const countryLines=[[[0,.72,0,1],[2,.65,7,.9]],[[0,.65,0,1],[1.5,.32,7,.7],[2,.65,0,.9]],[[0,.72,0,1],[2,.65,7,.9],[3,.35,12,.72]],[[0,.65,0,1],[2,.55,7,.88],[3,.35,third,.72]]],folkLines=[[[0,2.6,0,1]],[[0,1.7,0,1],[2,.95,7,.7]],[[0,3.3,0,.9]],[[0,1.9,0,1],[2.5,.85,third,.65]]];const line=section==='break'||section==='intro'?[[0,country?1.5:3.2,0,.8]]:(country?countryLines:folkLines)[localBar%4];for(const [k,d,v,a] of line)tone(start+k*beat,beat*d,hz(chord-12+v),.10*a,style.wave,'bass');}else if(style.name==='Jazz lounge'&&!finalBar&&section!=='break'&&!(section==='intro'&&localBar<2)){const third=activeChord?((activeChord.midi[1]-chord+12)%12):3,walks=[[0,third,7,12],[0,7,third,7],[0,12,7,third],[0,third,7,0]],line=walks[localBar%4];const jazzLines=[[[0,.87,0],[1,.61,1],[2,.88,2],[3,.63,3]],[[0,1.38,0],[1.5,.29,1],[2,.8,2],[3,.6,3]],[[0,.43,0],[.5,.22,1],[1,.78,1],[2,1.36,2],[3.5,.26,3]],[[0,1.6,0],[2,.65,2],[3,.48,3]]];for(const [k,d,note] of jazzLines[localBar%4])tone(start+k*beat,beat*d,hz(chord-12+line[note]),.10*(k===0?1:k%1?.77:k%2?.87:.96),style.wave,'bass');if(localBar%4===3&&chordBars&&chordBars[bar+1]){const target=chordBars[bar+1].midi[0]-12;tone(start+3.75*beat,beat*.16,hz(target-1),.065,style.wave,'bass',null,'approach');}}else if((section!=='break'||localBar>=2)&&!(arc===1&&section==='verse'&&localBar===0))for(const k of (finalBar?[0]:section==='intro'&&localBar<2?[]:section==='verse'?(pool?style.bass:[0,2]):section==='chorus'?style.bass:section==='break'?[0]:style.bass))tone(start+k*beat,beat*(style.name==='Garage'?.38:style.name==='Jazz lounge'?.82:style.name==='Funk'?.32:.65),hz(chord-12+(k>=3?7:0)),.10,style.wave,'bass');if(section!=='break'&&!(arc===2&&section==='verse'&&localBar%4===0)){
  if(melodicStyles.includes(style.name)&&!finalBar){
  // Sparse accompaniment answers the lead rather than repeating complete chord voicings.
- const chordNotes=(activeChord?activeChord.midi:[chord,chord+4,chord+7]).map(n=>n+12);
- const occupied=phrasePlan[bar].concat(bar?phrasePlan[bar-1].filter(e=>e.at+e.dur>4).map(e=>({...e,at:e.at-4})):[]);
- const starts=daemonRhythm(seed^0x37c6ef,localBar,'guitar',section==='intro',section==='chorus');
- const open=starts.filter(([k,d])=>!occupied.some(e=>e.at<k+d&&e.at+e.dur>k));
- const chosen=open.length?open:starts.filter(([k,d],i)=>i===starts.length-1);
- for(const [j,[k,d]] of chosen.entries()){
-   const note=chordNotes[(j+localBar)%chordNotes.length];
-   tone(start+k*beat,beat*Math.min(d,4-k-.02),hz(note),section==='chorus'?.031:.024,style.wave,'chord');
-   if(section==='chorus'&&j===0&&open.length>1)tone(start+(k+.04)*beat,beat*Math.min(d*.8,4-k-.06),hz(chordNotes[(j+localBar+2)%chordNotes.length]),.018,style.wave,'chord');
- }
+ const replies=daemonCounterline(phrasePlan,bar,plannedChords[bar].midi,root+12,indieCounterPitch,section==='intro');
+ for(const event of replies){tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level,style.wave,'chord');indieCounterPitch=event.midi;}
 }else{
  const attacks=(finalBar?[0]:section==='verse'?(pool?style.chord:[0,2.5]):style.chord),heldKeys=['piano','electricPiano','organ'].includes(ensemble[1])&&!['Dub','Funk','Garage'].includes(style.name);
  for(const [i,k] of attacks.entries()){const next=attacks[i+1]??4,original=finalBar?3.8:section==='verse'?1.5:style.name==='Slow electronic'?3.8:style.name==='Dub'?.22:style.name==='Funk'?.25:style.name==='Folk'?1.2:.8,hold=heldKeys&&!finalBar?Math.min(next-k-.12,[1.8,.72,2.8,1.25][(localBar+i)%4]):original;
@@ -647,8 +691,8 @@ if(!finalBar){for(const [j,[k,note,length,level]] of phrase.entries()){const swa
 if(section==='chorus'&&phrase.length&&interaction===0&&localBar%2===0){const [k,note,length]=phrase[phrase.length-1],at=k+length+.18;if(at<3.65)tone(start+at*beat,beat*Math.min(.6,4-at),hz(chord+note-5),.021,style.wave,'pad');}
 if(!hasMelody&&section==='break'&&interaction===3){const partner=ensemble[1];tone(start+.25*beat,beat*1.2,hz(chord+19),.028,style.wave,'lead');tone(start+2*beat,beat*1.4,hz(chord+12),.026,style.wave,'chord',partner);}
 if(!hasMelody&&section==='chorus'&&interaction===4&&localBar%4===1){tone(start+.5*beat,beat*2.7,hz(chord+7),.018,style.wave,'pad','glass');tone(start+2.5*beat,beat*1.1,hz(chord+24),.017,style.wave,'lead','reed');}}
-if(!finalBar){const arrangement=(seed>>>0)%4;if(section==='verse'&&localBar%4===2&&arrangement===0){tone(start+2.75*beat,.65*beat,hz(chord+19),.025,2,'pad');}if(section==='chorus'&&localBar%4===3&&arrangement===1){for(const [k,note] of [[1,12],[2.5,7],[3.25,12]])tone(start+k*beat,.3*beat,hz(chord+note),.022,1,'chord');}if(section==='break'&&arrangement===2){tone(start,beat*3.5,hz(chord+7),.028,2,'pad');tone(start+2*beat,beat*1.5,hz(chord+14),.018,2,'pad');}if(section==='outro'&&arrangement===3&&localBar%2===0){tone(start+.5*beat,beat*1.1,hz(chord+24),.025,1);tone(start+2.5*beat,beat*.8,hz(chord+19),.019,1);}}
-if(section==='break'&&localBar%2===0){tone(start,beat*3.5,hz(chord+12),.035,style.wave,'pad');if(!hasMelody&&(arc===1||arc===3))for(const [k,note] of [[.5,19],[1.75,14],[3,12]])tone(start+k*beat,beat*.65,hz(chord+note),.032,style.wave,'lead');}if(!hasMelody&&(section==='chorus'||section==='outro')){for(const interval of (finalBar?[0,7,12]:[0,7,12,14]))tone(start,beat*3.9,hz(chord+interval),.012,0,'pad');}else if(hasMelody&&!finalBar&&section==='chorus'&&phrasePlan[bar].length===0&&localBar%2===0){tone(start+.75*beat,beat*2.8,hz(chord+7),.017,0,'pad');}
+if(!finalBar&&!hasMelody){const arrangement=(seed>>>0)%4;if(section==='verse'&&localBar%4===2&&arrangement===0){tone(start+2.75*beat,.65*beat,hz(chord+19),.025,2,'pad');}if(section==='chorus'&&localBar%4===3&&arrangement===1){for(const [k,note] of [[1,12],[2.5,7],[3.25,12]])tone(start+k*beat,.3*beat,hz(chord+note),.022,1,'chord');}if(section==='break'&&arrangement===2){tone(start,beat*3.5,hz(chord+7),.028,2,'pad');tone(start+2*beat,beat*1.5,hz(chord+14),.018,2,'pad');}if(section==='outro'&&arrangement===3&&localBar%2===0){tone(start+.5*beat,beat*1.1,hz(chord+24),.025,1);tone(start+2.5*beat,beat*.8,hz(chord+19),.019,1);}}
+if(!hasMelody&&section==='break'&&localBar%2===0){tone(start,beat*3.5,hz(chord+12),.035,style.wave,'pad');if(!hasMelody&&(arc===1||arc===3))for(const [k,note] of [[.5,19],[1.75,14],[3,12]])tone(start+k*beat,beat*.65,hz(chord+note),.032,style.wave,'lead');}if(!hasMelody&&(section==='chorus'||section==='outro')){for(const interval of (finalBar?[0,7,12]:[0,7,12,14]))tone(start,beat*3.9,hz(chord+interval),.012,0,'pad');}
 }
 // The approved harmony constrains composition; it is not an obligatory audible block chord.
 // Each instrument's arrangement supplies its own cadential harmony.
@@ -749,7 +793,7 @@ function studioSample(spec){
    w.postMessage(spec);
  });
 }
-async function newBacking(reuse=false){if(active||countTimer||requesting||loadingSamples)return;loadingSamples=true;el('generateSource').disabled=true;el('compareSample').disabled=true;chooseSource('generated');audioReady=false;backing.pause();el('originalDescription').hidden=true;el('originalPills').hidden=true;el('originalGuide').hidden=true;el('backingStatus').textContent='Generating new instrumental…';const seed=reuse===true&&lastBackingSpec?lastBackingSpec.seed:crypto.getRandomValues(new Uint32Array(1))[0];try{const selected=Number(el('backingStyle').value),sampled=el('soundEngine').value==='sampled',spec=reuse===true&&lastBackingSpec?lastBackingSpec:{seed,styleIndex:selected>=0?selected:nextBackingStyle(lastGeneratedStyle,seed/4294967296),minutes:Number(el('songMinutes').value),feel:el('tempoFeel').value,composition:window.OTSApprovedComposition?{...window.OTSApprovedComposition,fitRequestedDuration:true}:null,secondaryStyle:Number(el('hybridSecondary').value),blendPercent:Number(el('hybridBlend').value)};const styleIndex=spec.styleIndex;if(!spec.composition)throw Error('Generate chords in C first');if(sampled)el('backingStatus').textContent='Loading instruments and rendering SAMP…';if(active||countTimer||sourceMode!=='generated')throw Error('Generation cancelled');const song=sampled?await studioSample(spec):synthBacking(seed,styleIndex,spec.minutes,spec.feel,null,null,null,spec.composition,spec.secondaryStyle,spec.blendPercent);if(active||countTimer||sourceMode!=='generated')throw Error('Generation cancelled');lastEngine=sampled?'sampled':'procedural';lastBackingSpec=spec;lastGeneratedStyle=styleIndex;generatedArrangement=song.sections;if(importUrl)URL.revokeObjectURL(importUrl);importUrl=URL.createObjectURL(wav({length:song.samples.length,numberOfChannels:2,sampleRate:song.rate,getChannelData:i=>i===0?song.samples:song.right}));backing.src=importUrl;el('sourceBpm').value=song.tempo;el('trackTitle').textContent=song.style+(sampled?' · SAMP · ':' · PRO · ')+seed.toString(16);el('sourceHelp').textContent=(song.performance|| (sampled?'Sampled stereo backing':'New stereo synthesized backing'))+' · '+song.tempo+' BPM · '+song.bars+' bars. Generate again for another arrangement.';}catch(e){el('backingStatus').textContent='Generation failed: '+e.message;}finally{loadingSamples=false;el('generateSource').disabled=false;el('compareSample').disabled=!lastBackingSpec;}}
+async function newBacking(reuse=false){if(active||countTimer||requesting||loadingSamples)return;loadingSamples=true;el('generateSource').disabled=true;el('compareSample').disabled=true;chooseSource('generated');audioReady=false;backing.pause();el('originalDescription').hidden=true;el('originalPills').hidden=true;el('originalGuide').hidden=true;el('backingStatus').textContent='Generating new instrumental…';const seed=reuse===true&&lastBackingSpec?lastBackingSpec.seed:crypto.getRandomValues(new Uint32Array(1))[0];try{const selected=Number(el('backingStyle').value),sampled=el('soundEngine').value==='sampled',spec=reuse===true&&lastBackingSpec?lastBackingSpec:{seed,styleIndex:selected>=0?selected:nextBackingStyle(lastGeneratedStyle,seed/4294967296),minutes:Number(el('songMinutes').value),feel:el('tempoFeel').value,composition:window.OTSApprovedComposition?{...window.OTSApprovedComposition,fitRequestedDuration:true}:null,secondaryStyle:Number(el('hybridSecondary').value),blendPercent:Number(el('hybridBlend').value)};const styleIndex=spec.styleIndex;if(!spec.composition)throw Error('Generate chords in C first');if(sampled)el('backingStatus').textContent='Loading instruments and rendering SAMP…';if(active||countTimer||sourceMode!=='generated')throw Error('Generation cancelled');const song=sampled?await studioSample(spec):synthBacking(seed,styleIndex,spec.minutes,spec.feel,null,null,null,spec.composition,spec.secondaryStyle,spec.blendPercent);if(active||countTimer||sourceMode!=='generated')throw Error('Generation cancelled');lastEngine=sampled?'sampled':'procedural';lastBackingSpec=spec;lastGeneratedStyle=styleIndex;generatedArrangement=song.sections;if(importUrl)URL.revokeObjectURL(importUrl);importUrl=URL.createObjectURL(wav({length:song.samples.length,numberOfChannels:2,sampleRate:song.rate,getChannelData:i=>i===0?song.samples:song.right}));backing.src=importUrl;el('sourceBpm').value=song.tempo;el('trackTitle').textContent=song.style+(['Indie melodic','Country','Folk','Jazz lounge'].includes(song.style)?' · Melody III':'')+(sampled?' · SAMP · ':' · PRO · ')+seed.toString(16);el('sourceHelp').textContent=(song.performance|| (sampled?'Sampled stereo backing':'New stereo synthesized backing'))+' · '+song.tempo+' BPM · '+song.bars+' bars. Generate again for another arrangement.';}catch(e){el('backingStatus').textContent='Generation failed: '+e.message;}finally{loadingSamples=false;el('generateSource').disabled=false;el('compareSample').disabled=!lastBackingSpec;}}
 let sleepOriginal=null;el('sleepReconsider').onclick=async()=>{if(active||countTimer||requesting||loadingSamples||sourceMode!=='generated'||!audioReady||!lastBackingSpec||!importUrl||sleepOriginal){el('sleepStatus').textContent='Generate a backing and wait until it is ready before reconsidering.';return;}loadingSamples=true;const original={spec:lastBackingSpec,url:importUrl,sections:generatedArrangement,title:el('trackTitle').textContent};el('sleepReconsider').disabled=true;el('backingStatus').textContent='Reconsidering the arrangement…';try{const spec={...original.spec,composition:{...original.spec.composition,sleepPass:true}},song=lastEngine==='sampled'?await studioSample(spec):synthBacking(spec.seed,spec.styleIndex,spec.minutes,spec.feel,null,null,null,spec.composition,spec.secondaryStyle,spec.blendPercent);if(active||countTimer||sourceMode!=='generated'||importUrl!==original.url)throw Error('Revision cancelled');const revised=URL.createObjectURL(wav({length:song.samples.length,numberOfChannels:2,sampleRate:song.rate,getChannelData:i=>i===0?song.samples:song.right}));sleepOriginal=original;backing.pause();audioReady=false;importUrl=revised;backing.src=revised;lastBackingSpec=spec;generatedArrangement=song.sections;el('trackTitle').textContent=original.title+' · Sleep on It';el('sleepUndo').hidden=false;}catch(e){el('backingStatus').textContent=e.message;}finally{loadingSamples=false;el('sleepReconsider').disabled=false;}};el('sleepUndo').onclick=()=>{if(active||countTimer||requesting||loadingSamples||!sleepOriginal)return;backing.pause();audioReady=false;URL.revokeObjectURL(importUrl);importUrl=sleepOriginal.url;backing.src=importUrl;lastBackingSpec=sleepOriginal.spec;generatedArrangement=sleepOriginal.sections;el('trackTitle').textContent=sleepOriginal.title;sleepOriginal=null;el('sleepUndo').hidden=true;};function clearSleep(){if(sleepOriginal){URL.revokeObjectURL(sleepOriginal.url);sleepOriginal=null;el('sleepUndo').hidden=true;}}el('generateSource').onclick=()=>{if(!active&&!countTimer&&!requesting&&!loadingSamples){clearSleep();newBacking();}};el('compareSample').onclick=()=>{if(loadingSamples||sleepOriginal)return;el('soundEngine').value=lastEngine==='sampled'?'procedural':'sampled';el('soundEngine').dispatchEvent(new Event('change'));newBacking(true);};el('uploadSource').onclick=()=>{if(!active&&!countTimer&&!requesting&&!loadingSamples){clearSleep();chooseSource('upload');}};el('tempoFeel').onchange=()=>{if(sourceMode!=='generated')el('sourceBpm').value=({slow:85,medium:110,fast:140}[el('tempoFeel').value]||110);};sourceFile.onchange=()=>{if(active||countTimer||sourceMode==='generated')return;const f=sourceFile.files[0];if(!f)return;if(!validImport(f)){el('backingStatus').textContent='Choose a non-empty supported audio file.';return;}backing.pause();audioReady=false;if(importUrl)URL.revokeObjectURL(importUrl);importUrl=URL.createObjectURL(f);backing.muted=false;backing.volume=.5;backing.src=importUrl;backing.load();el('sourceBpm').value=({slow:85,medium:110,fast:140}[el('tempoFeel').value]||110);el('trackTitle').textContent=f.name;el('backingStatus').textContent='Loading audio…';};backing.addEventListener('canplay',()=>{audioReady=true;el('backingStatus').textContent='Backing ready.'+(Number.isFinite(backing.duration)?' '+Math.floor(backing.duration/60)+':'+String(Math.floor(backing.duration%60)).padStart(2,'0'):'')+(sourceMode!=='generated'?' · Set count-in BPM before recording.':'');});
 
 const sleepKey='sleep-song-v1',sleepFields=['backingStyle','soundEngine','songMinutes','tempoFeel','hybridSecondary','hybridBlend','sourceBpm'];
