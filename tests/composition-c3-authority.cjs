@@ -6,10 +6,10 @@ function extract(filename,extra=false){
  const source=fs.readFileSync(filename,'utf8'), start=source.indexOf('function durationSections(');
  const marker='return {tempo,root,prog,samples,right,rate,style:style.name,sections,bars,ensemble};}',end=source.indexOf(marker);
  assert.ok(start>=0&&end>start,'renderer extraction markers');
- return new Function(source.slice(start,end+marker.length)+';return '+(extra?'{synthBacking,fitHarmonyEvent,expandCompositionHarmony,indieLeadPlan}':'synthBacking')+';')();
+ return new Function(source.slice(start,end+marker.length)+';return '+(extra?'{synthBacking,fitHarmonyEvent,expandCompositionHarmony,daemonMelody}':'synthBacking')+';')();
 }
 const filename=process.argv[2]||path.join(__dirname,'..','index.html');
-const {synthBacking:synth,fitHarmonyEvent:fit,expandCompositionHarmony:expand,indieLeadPlan:indie}=extract(filename,true);
+const {synthBacking:synth,fitHarmonyEvent:fit,expandCompositionHarmony:expand,daemonMelody:melody}=extract(filename,true);
 const pc=n=>((Math.round(n)%12)+12)%12;
 const c=(bar,bars,symbol,midi)=>({bar,bars,symbol,midi});
 const custom={genre:'Custom control',tonic:'C',totalBars:7,sections:[
@@ -40,10 +40,21 @@ for(const bad of [
  {...custom,sections:[{...custom.sections[0],chords:[c(1,4,'bad',[48,52])]}]},
  {...custom,sections:[{...custom.sections[0],chords:[c(1,4,'bad',[100,104,107])]}]}
 ])assert.throws(()=>expand(bad));
-const landingEvents=indie(42,48,custom.sections.map(x=>[x.type,x.bars]),chordBars);
-let landed=0;for(const [i,events] of landingEvents.entries())for(const e of events)if(e.landing){landed++;assert.ok(chordBars[i].midi.map(pc).includes(pc(e.midi)), 'Indie landing not in actual C chord');}
+const landingEvents=melody(42,48,custom.sections.map(x=>[x.type,x.bars]),chordBars);
+let landed=0;for(const [i,events] of landingEvents.entries())for(const e of events)if(e.landing){landed++;assert.ok(chordBars[i].midi.map(pc).includes(pc(e.midi)), 'Melody II landing not in actual C chord');}
 assert.ok(landed>0);
-let total=0,barsTested=0,eventsTested=0,passingLead=0,approachBass=0,peak=0,downbeatBars=0,sparseBars=0;
+// Original full-downbeat-pad policy intentionally replaced by independent arrangement.
+const melodicSignatures=new Set();
+for(let seed=0;seed<100;seed++){
+ const form=[['verse',4],['chorus',4],['break',4],['verse',4]],chords=Array.from({length:16},(_,i)=>({midi:[[48,52,55],[53,57,60],[55,59,62],[57,60,64]][i%4]}));
+ const plan=melody(seed,48,form,chords),flat=plan.flatMap((b,i)=>b.map(n=>({...n,t:i*4+n.at})));
+ assert.deepEqual(plan,melody(seed,48,form,chords),'melodic determinism');
+ assert.ok(flat.length>0&&flat.every((e,i)=>e.dur>0&&e.t+e.dur<=60+1e-8&&(!i||flat[i-1].t+flat[i-1].dur<=e.t+1e-8)),'melodic timeline');
+ assert.ok(flat.some(e=>e.t>=32&&e.t<48),'break melody');
+ melodicSignatures.add(JSON.stringify(flat.map(e=>[Math.round(e.t*8),Math.round(e.dur*8),e.midi-48])));
+}
+assert.ok(melodicSignatures.size>=95,'melodic diversity');
+let total=0,fullPadBars=0,barsTested=0,eventsTested=0,passingLead=0,approachBass=0,peak=0,downbeatBars=0,sparseBars=0;
 const genres=new Set();
 for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...Array.from({length:15},(_,i)=>[i,-1,0]),[14,1,30]]){
  const snapshot=JSON.stringify(plan);
@@ -54,13 +65,14 @@ for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...
  assert.equal(song.bars,expected.length,label+' bars');
  assert.deepEqual(song.sections,plan.sections.map(s=>[s.type,s.bars]),label+' sections');
  const width=song.rate*240/song.tempo;
- const states=expected.map(c=>({pcs:new Set(c.midi.map(pc)),root:pc(c.midi[0]),anchor:new Set(),down:false}));
+ const states=expected.map(c=>({pcs:new Set(c.midi.map(pc)),root:pc(c.midi[0]),anchor:new Set(),down:false,heard:false}));
  for(const [off,len,inst,pitch,amp,role,intent] of log){
   assert.ok(Number.isInteger(off)&&Number.isInteger(len)&&off>=0&&off<song.samples.length&&len>0&&(role==='kit'||off+len<=song.samples.length),label+' range');
   assert.ok(Number.isFinite(amp)&&amp>0&&Math.abs(pitch-Math.round(pitch))<.001&&pitch>=0&&pitch<=127,label+' valid event');
   if(role==='kit')continue;
   const i=Math.min(states.length-1,Math.floor((off+1.00001)/width)),s=states[i],note=pc(pitch);
   const onset=(off-i*width)*4/width,length=len*4/width,down=Math.abs(onset)<.0599, strong=down||Math.abs(onset-2)<.0599,inChord=s.pcs.has(note);
+  if(inChord)s.heard=true;
   if(role==='pad'&&Math.abs(onset)<.001)s.anchor.add(note);
   if(role==='chord'||role==='pad')assert.ok(inChord,label+' chord/pad outside C at '+(i+1));
   if(role==='bass'){
@@ -77,9 +89,10 @@ for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...
   for(let j=i+1;j<states.length&&off+len>j*width+1;j++)assert.ok(states[j].pcs.has(note),label+' incompatible held pitched note across bar '+(j+1));
  }
  for(const [i,s] of states.entries()){
-  assert.ok([...s.pcs].every(p=>s.anchor.has(p)),label+' incomplete chord anchor at '+(i+1));
+  if([...s.pcs].every(p=>s.anchor.has(p)))fullPadBars++;
   if(s.down)downbeatBars++;else sparseBars++;
  }
+ let sectionStart=0;for(const section of plan.sections){assert.ok(states.slice(sectionStart,sectionStart+section.bars).some(s=>s.heard),label+' no harmonic member in section '+section.type);sectionStart+=section.bars;}
  let leftE=0,rightE=0;for(let i=0;i<song.samples.length;i++){const l=song.samples[i],r=song.right[i];assert.ok(Number.isFinite(l)&&Number.isFinite(r),label+' nonfinite audio');peak=Math.max(peak,Math.abs(l),Math.abs(r));leftE+=l*l;rightE+=r*r;}
  assert.ok(leftE>0&&rightE>0,label+' silent channel');
  total++;barsTested+=song.bars;eventsTested+=log.length;genres.add(song.style);
@@ -95,7 +108,7 @@ if(process.argv[3]){
   assert.deepEqual(x.right,y.right,'legacy right changed '+style);legacy++;
  }
 }
-console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
+console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,fullPadBars,melodicSignatures:melodicSignatures.size,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
 
 // H1: compare actual PCM and event traces, not merely metadata.
 const renderHybrid=(primary,secondary,blend)=>{const trace=[];const song=synth(1599,primary,1,'medium',null,trace,null,fixtures[0].plan,secondary,blend);return {song,trace};};
