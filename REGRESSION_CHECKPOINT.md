@@ -1187,3 +1187,7 @@ Offline eight-bar original guitar hook/answer/return test rendered with FluidSyn
 
 ### 2026-12-26 — Continuous motif clock
 Commit 85a6709902797ed1134a76dfb3fd2930af7cca7a replaces Indie riff bar resets with 20/24/28 thirty-second-slot motif cycles against 32-slot bars. Absolute bar clock preserves displacement; occasional cycle ending variation. Tested 100 seeds x 16 bars for ordered attacks, positive durations and multiple onset positions; syntax and readback passed. Editor: downstream lead gating/harmony can still truncate or reshape notes, no audio or deployment verification; other genres unchanged. Previous childlike guitar listening test failed.
+
+
+### 2026-12-26 — Double lyric length
+Commit c7e417e5e4f765f203da3dfa6e24563cdb79e56c doubles active Generate Lyrics cut-up token target 160 to 320 and attempt limit 640 to 1280, yielding up to 64 lines rather than 32 before phrasing pass. Syntax and source readback passed. Small corpus may yield fewer unique fragments; live output and deployment unverified.
