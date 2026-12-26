@@ -1179,3 +1179,7 @@ Commit 4f937102e37f846a4186ebb24f3c79e49ab7ef0d replaces Indie melodic bass and 
 
 ### 2026-12-26 — Indie riff foreground
 Commit b4bf859b082f336e45e733ee3a663521d4ad01ac replaces regular indie chord attacks with recurring single-note guitar riffs, varied over four bars, and existing melodic answers in bars three/four. Chord punctuation limited to one chorus bar per four. Planner tested 100 seeds x 16 bars for multiple pitches and valid durations; renderer syntax and source readback passed. Editor: harmony fitting can flatten contour, lead overlap in bar three and audio balance remain untested; no deployment or listening verification. Indie only.
+
+
+### 2026-12-26 — Isolated guitar listening gate
+Offline eight-bar original guitar hook/answer/return test rendered with FluidSynth TimGM6mb clean electric guitar, 112 BPM, 34 notes, 18.143 seconds, peak 1786/32768, no clipping. Deliberate rhythmic contour, rests, velocity and microtiming. No bass, drums or chords. Sample tone remains GM; not production integration or human-performance acceptance. Await user listening before layering.
