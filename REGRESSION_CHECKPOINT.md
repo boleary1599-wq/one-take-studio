@@ -1163,3 +1163,7 @@ Merl1n yellow entrance moved from header to footer, preserving URL and styling; 
 
 ### 2026-12-26 — Drum variation incremental patch
 Commit 2a03583454e9165a9225ae9ad85f2d938ea566fe adds seeded per-bar kick displacement, hat omission and optional snare pickup independent of existing four-bar template. Preserves final/section-end bars, break/outro and Motorik. Patch syntax and exact source readback passed. Editor caveat: stochastic variation is not phrase-aware musicianship; altered drum rendering may change downstream shared RNG state. Full renderer regression, audio and live deployment unverified. Next test fixed composition traces and then bass/guitar variation separately.
+
+
+### 2026-12-26 — Bass/guitar pattern decoupling
+Commit 1da7e9b0eaf34b88edfc7aed272df6240227eed5 changes Garage/Dub/soul bass and Indie melodic bass, arpeggio and chorus stroke pattern selection to independently salted deterministic bar hashes rather than fixed cycles. Renderer script syntax and exact source readback passed. Editor: selection may still repeat by chance, not a full phrase-aware arranger; full audio, harmonic regression and deployment unverified. No listening acceptance.
