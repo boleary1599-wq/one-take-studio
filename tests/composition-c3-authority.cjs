@@ -44,7 +44,7 @@ const landingEvents=melody(42,48,custom.sections.map(x=>[x.type,x.bars]),chordBa
 let landed=0;for(const [i,events] of landingEvents.entries())for(const e of events)if(e.landing){landed++;assert.ok(chordBars[i].midi.map(pc).includes(pc(e.midi)), 'Melody II landing not in actual C chord');}
 assert.ok(landed>0);
 // Original full-downbeat-pad policy intentionally replaced by independent arrangement.
-const melodicSignatures=new Set();
+const melodicSignatures=new Set();let repeatedMotifs=0,passingResolved=0;
 for(let seed=0;seed<100;seed++){
  const form=[['verse',4],['chorus',4],['break',4],['verse',4]],chords=Array.from({length:16},(_,i)=>({midi:[[48,52,55],[53,57,60],[55,59,62],[57,60,64]][i%4]}));
  const plan=melody(seed,48,form,chords),flat=plan.flatMap((b,i)=>b.map(n=>({...n,t:i*4+n.at})));
@@ -52,8 +52,15 @@ for(let seed=0;seed<100;seed++){
  assert.ok(flat.length>0&&flat.every((e,i)=>e.dur>0&&e.t+e.dur<=60+1e-8&&(!i||flat[i-1].t+flat[i-1].dur<=e.t+1e-8)),'melodic timeline');
  assert.ok(flat.some(e=>e.t>=32&&e.t<48),'break melody');
  melodicSignatures.add(JSON.stringify(flat.map(e=>[Math.round(e.t*8),Math.round(e.dur*8),e.midi-48])));
+ const motifs=Array.from(new Set(flat.map(e=>e.phrase))).map(id=>flat.filter(e=>e.phrase===id&&e.motif));
+ const signature=m=>m.map(e=>Math.round((e.t-m[0].t)*8)).join(',');
+ assert.ok(motifs.length>=2&&motifs.every(m=>m.length===3),'three-note motif survives phrase development');
+ assert.ok(motifs.every(m=>signature(m)===signature(motifs[0])),'recognizable rhythm throughout the form');repeatedMotifs+=motifs.length-1;
+ for(let i=0;i<flat.length;i++){const e=flat[i],pcs=chords[Math.floor(e.t/4)].midi.map(pc);if(pcs.includes(pc(e.midi)))continue;
+  const q=flat[i+1];assert.ok(q&&q.phrase===e.phrase&&Math.abs(q.midi-e.midi)>=1&&Math.abs(q.midi-e.midi)<=2&&chords[Math.floor(q.t/4)].midi.map(pc).includes(pc(q.midi)),'weak note resolves by step');passingResolved++;}
+
 }
-assert.ok(melodicSignatures.size>=95,'melodic diversity');
+assert.ok(melodicSignatures.size>=24,'varied themes without maximizing randomness');assert.ok(repeatedMotifs>=500,'theme returns across the form');
 let total=0,fullPadBars=0,barsTested=0,eventsTested=0,passingLead=0,approachBass=0,peak=0,downbeatBars=0,sparseBars=0;
 const genres=new Set();
 for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...Array.from({length:15},(_,i)=>[i,-1,0]),[14,1,30]]){
@@ -101,14 +108,15 @@ for(const {plan,seed,feel} of fixtures)for(const [style,secondary,blend] of [...
 let legacy=0;
 if(process.argv[3]){
  const old=extract(process.argv[3]);
- for(const style of [0,1,3,4,7,11,14]){
+ // Engine III deliberately changes Country and Indie even without a C plan.
+ for(const style of [0,1,3,4,11]){
   const a=[],b=[],x=old(456,style,.25,'medium',null,a),y=synth(456,style,.25,'medium',null,b);
   assert.deepEqual(a,b,'legacy trace changed '+style);
   assert.deepEqual(x.samples,y.samples,'legacy left changed '+style);
   assert.deepEqual(x.right,y.right,'legacy right changed '+style);legacy++;
  }
 }
-console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,fullPadBars,melodicSignatures:melodicSignatures.size,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
+console.log(JSON.stringify({renders:total,genres:genres.size,bars:barsTested,events:eventsTested,fullPadBars,melodicSignatures:melodicSignatures.size,repeatedMotifs,passingResolved,downbeatBars,sparseBars,shortWeakLeadOrnaments:passingLead,validNextRootBassApproaches:approachBass,indieLandingEvents:landed,legacyBitExactControls:legacy,peak,verdict:'PASS'},null,2));
 
 // H1: compare actual PCM and event traces, not merely metadata.
 const renderHybrid=(primary,secondary,blend)=>{const trace=[];const song=synth(1599,primary,1,'medium',null,trace,null,fixtures[0].plan,secondary,blend);return {song,trace};};
@@ -117,3 +125,25 @@ const primary=renderHybrid(14,-1,0),secondary=renderHybrid(1,-1,0),hybrid=render
 equalRender(primary,renderHybrid(14,1,0),'zero blend');equalRender(secondary,renderHybrid(14,1,100),'full blend');equalRender(hybrid,renderHybrid(14,1,30),'determinism');
 assert.notDeepEqual(hybrid.trace,primary.trace,'hybrid must change events');assert.notDeepEqual(hybrid.trace,secondary.trace,'hybrid must differ from pure Dub');assert.equal(hybrid.song.tempo,primary.song.tempo);assert.deepEqual(hybrid.song.sections,primary.song.sections);
 console.log('H1 hybrid determinism, C harmony and endpoint controls PASS');
+
+// I3: actual Indie trace — bass sustain, staggered accompaniment and a true reply window.
+const phraseFixture={genre:'Indie melodic',tonic:'C',totalBars:16,sections:['verse','chorus','break','verse'].map((type,j)=>({type,id:type+j,startBar:j*4+1,bars:4,chords:[[48,52,55],[53,57,60],[55,59,62],[57,60,64]].map((m,i)=>c(i+1,1,['C','F','G','Am'][i],m))}))};
+for(const seed of [1599,1600,1601]){
+ const trace=[],song=synth(seed,14,1,'medium',null,trace,null,phraseFixture),beat=song.rate*60/song.tempo;
+ const pitched=trace.filter(e=>e[5]!=='kit'),lead=pitched.filter(e=>e[5]==='lead'&&e[6]==='phrase'),comp=pitched.filter(e=>e[5]==='chord'||e[5]==='pad'),bass=pitched.filter(e=>e[5]==='bass');
+ const overlap=(a,b)=>a[0]+a[1]>b[0]+2&&b[0]+b[1]>a[0]+2;
+ assert.ok(lead.length>=30&&comp.length>=4,'audible lead and accompaniment both exist');
+ assert.ok(lead.every(a=>comp.every(b=>!overlap(a,b))),'counterline enters a real lead gap');
+ assert.ok(lead.every((a,i)=>lead.slice(i+1).every(b=>!overlap(a,b))),'lead is monophonic');
+ assert.ok(pitched.every((a,i)=>pitched.slice(i+1).every(b=>Math.abs(a[0]-b[0])>=beat*.065||a[5]!==b[5])),'no near-simultaneous same-role stack in Indie');
+ assert.ok(bass.filter(e=>e[1]>=beat*1.5).length>=13,'bass lets notes ring');
+ assert.ok(bass.filter(e=>Math.abs(e[0]/beat/4-Math.round(e[0]/beat/4))<.02).length<13,'not every bar starts with bass attack');
+}
+console.log('I3: three actual Indie arrangements — bass sustain, theme space and staggered pitched attacks PASS');
+
+// Direct renderer fallback (production UI still requires approved C harmony): all four melodic genres.
+for(const style of [7,8,9,14]){
+ const log=[],song=synth(456,style,.25,'medium',null,log);
+ assert.ok(log.some(e=>e[5]==='lead'),'fallback melodic lead '+style);
+ assert.ok(song.samples.some(x=>x!==0)&&song.samples.every(Number.isFinite),'fallback PCM '+style);
+}
