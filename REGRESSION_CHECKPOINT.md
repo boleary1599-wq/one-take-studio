@@ -1171,3 +1171,7 @@ Commit 1da7e9b0eaf34b88edfc7aed272df6240227eed5 changes Garage/Dub/soul bass and
 
 ### 2026-12-26 — Independent entrances
 User listening complaint: everything starts on beat one. Commit 1a56de86775606ae0e0702564a9c0b7b8015f5ca staggers selected bass/chord/pad/lead downbeat attacks by independently seeded quarter-to-one-beat delays before harmony fitting. Protects first/final bars, explicit lead landings, Motorik and Minimal pulse. Syntax and exact readback verified. Editor caveat: potential collision with subsequent attacks; audio/event overlap regression and deployment not verified. This is an incremental correction, not listening acceptance.
+
+
+### 2026-12-26 — 32-slot rhythm pilot integrated
+Commit 4f937102e37f846a4186ebb24f3c79e49ab7ef0d replaces Indie melodic bass and guitar attack patterns with independently seeded four-bar motif development on 32 slots per bar; removes previous arbitrary global entrance delay. 100 seeds x 32 bars x 2 roles planner test passed deterministic repeatability and in-bar positive durations; 16,804 odd thirty-second slot attacks and 21,256 off-quarter attacks. Renderer syntax and exact source readback passed. Editor caveats: finite motif vocabulary, no cross-bar ties/triplets yet, bass approach and other styles remain legacy, full rendered audio/overlap/deployment unverified.
