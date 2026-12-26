@@ -1159,3 +1159,7 @@ New hypothesis: coordinated phrase-level timing, dynamics and role-specific arti
 
 ### 2026-12-26 — Merl1n footer and owner arrangement feedback
 Merl1n yellow entrance moved from header to footer, preserving URL and styling; source commit 7a3a69b914c5f4130345a898b92c65b675f3c545 exact readback passed. Live deployment not verified. Owner reports predictable composition: instruments play the same way every bar. Prioritise phrase-level arrangement variation, not just timing humanisation. Preserve harmonic anchors and test actual renderer traces across bars before deployment. No arrangement engine change or new audio test yet.
+
+
+### 2026-12-26 — Drum variation incremental patch
+Commit 2a03583454e9165a9225ae9ad85f2d938ea566fe adds seeded per-bar kick displacement, hat omission and optional snare pickup independent of existing four-bar template. Preserves final/section-end bars, break/outro and Motorik. Patch syntax and exact source readback passed. Editor caveat: stochastic variation is not phrase-aware musicianship; altered drum rendering may change downstream shared RNG state. Full renderer regression, audio and live deployment unverified. Next test fixed composition traces and then bass/guitar variation separately.
