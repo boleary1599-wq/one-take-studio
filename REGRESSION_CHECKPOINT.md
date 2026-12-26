@@ -1167,3 +1167,7 @@ Commit 2a03583454e9165a9225ae9ad85f2d938ea566fe adds seeded per-bar kick displac
 
 ### 2026-12-26 — Bass/guitar pattern decoupling
 Commit 1da7e9b0eaf34b88edfc7aed272df6240227eed5 changes Garage/Dub/soul bass and Indie melodic bass, arpeggio and chorus stroke pattern selection to independently salted deterministic bar hashes rather than fixed cycles. Renderer script syntax and exact source readback passed. Editor: selection may still repeat by chance, not a full phrase-aware arranger; full audio, harmonic regression and deployment unverified. No listening acceptance.
+
+
+### 2026-12-26 — Independent entrances
+User listening complaint: everything starts on beat one. Commit 1a56de86775606ae0e0702564a9c0b7b8015f5ca staggers selected bass/chord/pad/lead downbeat attacks by independently seeded quarter-to-one-beat delays before harmony fitting. Protects first/final bars, explicit lead landings, Motorik and Minimal pulse. Syntax and exact readback verified. Editor caveat: potential collision with subsequent attacks; audio/event overlap regression and deployment not verified. This is an incremental correction, not listening acceptance.
