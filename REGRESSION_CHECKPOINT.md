@@ -1237,3 +1237,7 @@ Commit e3095dabdb336f87b9b6d27981f0996f353c9629 adds quiet lower chord-tone inne
 
 ### Round 3 — phrase transitions
 Commit 7d2e4d3da0004aec0c77eddf686789f7e0aa39b4 adds Indie melodic lead dynamics by section, shortened late notes at non-chorus four-bar phrase boundaries and optional next-chord root pickup in available space. Exact source readback verified. Editor: phrase boundary is a four-bar heuristic, not actual next-section detection; pickup may overlap other parts; rendered tests pending.
+
+
+### Round 4 — rhythm section interaction
+Commit 5babdcdf93738f7616670d6f4098773e167b2771 aligns selected Indie melodic bass entrances with nearby played kicks, shortens sustains before detected drum fills and suppresses replies that would overlap fill boundaries. Exact source readback verified. Editor: fill detection is limited to existing tracked hits; bass timing may receive further groove offset in tone; audible interaction and regressions pending.
