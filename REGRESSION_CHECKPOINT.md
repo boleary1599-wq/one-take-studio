@@ -1233,3 +1233,7 @@ Commit b22912d497a560672e6ac9ad98e78188c4bbd82e adds a contrasting chorus motif 
 
 ### Round 2 — harmonic voicing pilot
 Commit e3095dabdb336f87b9b6d27981f0996f353c9629 adds quiet lower chord-tone inner voices to selected Indie melodic chorus keyboard replies, constrained to MIDI 48–67 and intervals 3–9 semitones below the reply. Exact source readback verified. Editor: limited to indie choruses, candidate availability and audible balance unverified; no claim of full harmonic upgrade. Render tests pending.
+
+
+### Round 3 — phrase transitions
+Commit 7d2e4d3da0004aec0c77eddf686789f7e0aa39b4 adds Indie melodic lead dynamics by section, shortened late notes at non-chorus four-bar phrase boundaries and optional next-chord root pickup in available space. Exact source readback verified. Editor: phrase boundary is a four-bar heuristic, not actual next-section detection; pickup may overlap other parts; rendered tests pending.
