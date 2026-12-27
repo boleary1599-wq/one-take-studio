@@ -44,7 +44,7 @@ function presets(buffer){
   for(const [owner,choices] of Object.entries(palette))for(const [p] of choices)assert(bank.has((owner==='Bongo'?128:0)+':'+p),'Missing bank preset '+owner+' '+p);
   const result=await harness.evaluate(async plan=>{
    const spec={seed:1599,styleIndex:3,minutes:1,feel:'medium',composition:plan,secondaryStyle:-1,blendPercent:0};
-   const voices={Bongo:24,Jaco:38,Stephen:24,Elton:6,Rob:98},a=await studioSoundFont(spec),b=await studioSoundFont({...spec,surpriseVoices:voices});
+   const voices={Bongo:24,Jaco:38,Stephen:24,Elton:11,Rob:98},a=await studioSoundFont(spec),b=await studioSoundFont({...spec,surpriseVoices:voices});
    const stats=x=>{let peak=0,energy=0;for(const c of [x.samples,x.right])for(const v of c){if(!Number.isFinite(v))throw Error('Nonfinite PCM');peak=Math.max(peak,Math.abs(v));energy+=v*v;}return {peak,rms:Math.sqrt(energy/(2*x.samples.length)),frames:x.samples.length};};
    let diff=0;for(let i=0;i<a.samples.length;i++)diff+=Math.abs(a.samples[i]-b.samples[i])+Math.abs(a.right[i]-b.right[i]);
    if(Object.keys(voices).some(owner=>!b.surprisePlayers.includes(owner))||Object.entries(b.surprisePrograms).some(([name,p])=>voices[studioVoiceOwner(name)]!==p))throw Error('Actual patch routing '+JSON.stringify(b.surprisePrograms));
