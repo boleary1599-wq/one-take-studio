@@ -1265,3 +1265,7 @@ Commit ed9c6093a737546c65f59ecc2326f48d830b7a55 adds actual PCM processing after
 
 ### Round 10 — integrated regression results
 At ed9c6093a737546c65f59ecc2326f48d830b7a55: acoustic performance run 52107150457 and backing audio 52107150514 passed. C3 harmony 52107150493 failed composition-c3-authority.cjs line 58 recognizable rhythm throughout the form. Surprise Me 52107150466 passed UI/protected composition and variety but failed actual patch routing (kit24 bass38 rhythm24 organ4 trumpet98). Logs inspected. Do not mark release accepted. Repair rhythm coherence and investigate legacy GM6 expectation versus actual GM4 mapping; no repeated unchanged tests. Live deployment and listening acceptance unverified.
+
+
+### Post-round-10 repairs
+18fddbe49df549c4649aefc7cd07cb6fe09f5263 preserves opening motif onset rhythm while retaining pitch contrast. eb96e0ee0b430de4dff4b06122fea078b62e3d4d updates Surprise Me test fixture Elton GM6 retired harpsichord to current GM11 vibraphone, retaining routing assertions. Both exact readbacks passed. Editor: C3 I3 gap and same-role stack assertions may conflict with newly introduced pads and intentional voicings; do not weaken blindly. Legacy GM6 compatibility requires separate test. New regression run justified by changes; acceptance pending.
