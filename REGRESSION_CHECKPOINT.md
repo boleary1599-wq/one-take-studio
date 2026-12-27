@@ -1277,3 +1277,7 @@ Surprise Me run 52109041793 completed success. C3 run 52109035783 cleared motif 
 
 ### Acceptance testing round 1/5 — technical stability
 Commit 5a424abca53160880810861e14709155b0a5eefd: all four workflows completed success (Surprise Me 52109541950, C3 52109541901, acoustic 52109541853, backing 52109541912). Existing harmony assertions retained. Technical gate passed; musical quality, live deployment, microphone and export acceptance remain open. Next round composition evaluation.
+
+
+### Acceptance round 2/5 — composition evidence review
+Inspected existing C3 run 52109541901 logs rather than repeating unchanged tests: 48 renders, 15 genres, 11612 events, 83 distinct melodic signatures across 100 seeds, 700 repeated motifs, 773 resolved passing notes, H1 hybrid and I3 three Indie arrangement checks passed. Editor: structural validity is not evidence of memorable melodies, perceived complexity or artistic quality; independent listening remains mandatory. Structural gate passed, artistic acceptance open. Next instrumentation evidence review.
