@@ -1273,3 +1273,7 @@ At ed9c6093a737546c65f59ecc2326f48d830b7a55: acoustic performance run 5210715045
 
 ### Follow-up regression repair
 Surprise Me run 52109041793 completed success. C3 run 52109035783 cleared motif assertion but failed I3 counterline gap assertion line 136. Commit 5a424abca53160880810861e14709155b0a5eefd limits Rob glass texture to planned melodic gaps and staggers Elton inner voice by .16 beats; exact readback passed. Editor: pad/reply overlap and pickup/microtiming interactions may still violate I3; no assertion weakened. Retest justified; release and listening pending.
+
+
+### Acceptance testing round 1/5 — technical stability
+Commit 5a424abca53160880810861e14709155b0a5eefd: all four workflows completed success (Surprise Me 52109541950, C3 52109541901, acoustic 52109541853, backing 52109541912). Existing harmony assertions retained. Technical gate passed; musical quality, live deployment, microphone and export acceptance remain open. Next round composition evaluation.
