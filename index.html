@@ -681,7 +681,16 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
   }
   const nextSection=section!== 'chorus'&&bar+1<plannedChords.length&&phase===3;
   // Build a phrase boundary through a short release and a delayed chord-tone pickup.
-  for(const event of lead){const release=nextSection&&event.at>=2.5;const dur=release?Math.min(event.dur,.48):event.dur;tone(start+event.at*beat,beat*dur,hz(event.midi),event.level*(quiet?.82:chorus?1.08:1),1,'lead','guitar','phrase');}
+  for(const [i,event] of lead.entries()){
+   const prev=lead[i-1],next=lead[i+1],release=nextSection&&event.at>=2.5;
+   const gap=next?next.at-event.at:4-event.at;
+   const accent=prev&&Math.abs(event.midi-prev.midi)>=5?1.13:i===0?1.08:1;
+   const contour=1+.10*Math.sin(Math.PI*i/Math.max(1,lead.length-1));
+   const delay=i===0?0:((phrasePick(701+i,9)-4)*.003);
+   const at=Math.max(0,event.at+delay);
+   const dur=Math.max(.05,Math.min(release?.48:event.dur*(next?.94:.84),gap-.035,4-at));
+   tone(start+at*beat,beat*dur,hz(event.midi),event.level*accent*contour*(quiet?.82:chorus?1.08:1),1,'lead','guitar','phrase');
+  }
   if(nextSection&&!quiet&&lead.every(e=>e.at+e.dur<=3.25)){
    const target=plannedChords[bar+1].midi[0];const pickup=nearest(target,base+12);
    tone(start+3.5*beat,beat*.32,hz(pickup),.032,1,'lead','guitar','approach');
