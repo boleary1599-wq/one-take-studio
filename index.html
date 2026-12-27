@@ -830,7 +830,7 @@ async function studioSoundFont(spec){
   const channels=Array.from({length:16},(_,i)=>i).filter(i=>i!==9);
   for(const name of names){if(!channels.length)throw Error('Too many instrument channels');patches[name]=[channels.shift(),studioPatchProgram(name,programs,spec.surpriseVoices)];}
   // Conny production pilot: role-specific SoundFont channel treatment.
-  const conny={Bongo:{91:24,93:0},Jaco:{91:8,93:0},Stephen:{74:40,91:45,93:18},Elton:{74:43,91:42,93:10},Rob:{74:48,91:48,93:18}};
+  const conny={Bongo:{91:24,93:0},Jaco:{91:8,93:0},Stephen:{10:48,74:40,91:45,93:18},Elton:{10:80,74:43,91:42,93:10},Rob:{10:70,74:48,91:48,93:18}};
   for(const [name,[ch,p]] of Object.entries(patches)){
     if(p===6&&studioVoiceOwner(name)==='Elton')patches[name][1]=4;
     s.programChange(ch,patches[name][1]);
