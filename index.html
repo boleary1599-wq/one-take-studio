@@ -380,7 +380,8 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
    const development=Math.floor(themeNo/2)%4===1;
    const motif=rhythm.map(([at,dur],i)=>{
     const contrast=development&&i>=3&&!fragment;
-    return {at:contrast?at+(i===3?.25:i===4?-.125:0):at,dur:contrast?dur*(i===5?1.15:.85):dur,offset:contrast?shape[2]-(shape[i]-shape[2]):shape[i],i};
+    const secondary=section==='chorus'&&development&&!fragment&&i<3;
+    return {at:secondary?at*.85:contrast?at+(i===3?.25:i===4?-.125:0):at,dur:secondary?dur*.8:contrast?dur*(i===5?1.15:.85):dur,offset:secondary?([0,3,5][i]*((h&1)?1:-1)):contrast?shape[2]-(shape[i]-shape[2]):shape[i],i};
    });
    // The consequent repeats the motif's rhythm and contour verbatim, then resolves lower.
    // Breaks expose the same motif in half-empty texture, not a replacement theme.
