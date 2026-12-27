@@ -676,7 +676,13 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
    const k=Math.ceil(Math.max(reply[0]+.08,bassEnd+.09)*8)/8,d=Math.min(.88,reply[1]-k-.14);
    if(d>.27)tone(start+k*beat,beat*d,hz(nearest(chordMidi[phase%2===0?2:1]-12,base-10)),.073,2,'bass','bass');
   }
-  for(const event of lead)tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level,1,'lead','guitar','phrase');
+  const nextSection=section!== 'chorus'&&bar+1<plannedChords.length&&phase===3;
+  // Build a phrase boundary through a short release and a delayed chord-tone pickup.
+  for(const event of lead){const release=nextSection&&event.at>=2.5;const dur=release?Math.min(event.dur,.48):event.dur;tone(start+event.at*beat,beat*dur,hz(event.midi),event.level*(quiet?.82:chorus?1.08:1),1,'lead','guitar','phrase');}
+  if(nextSection&&!quiet&&lead.every(e=>e.at+e.dur<=3.25)){
+   const target=plannedChords[bar+1].midi[0];const pickup=nearest(target,base+12);
+   tone(start+3.5*beat,beat*.32,hz(pickup),.032,1,'lead','guitar','approach');
+  }
   const replies=daemonCounterline(phrasePlan,bar,chordMidi,root+10,indieCounterPitch,quiet);
   for(const event of replies){tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level*(chorus?1.10:1),1,'chord','electricPiano');indieCounterPitch=event.midi;}
   // Chorus harmony: quiet inner voice under selected keyboard replies, using approved chord tones only.
