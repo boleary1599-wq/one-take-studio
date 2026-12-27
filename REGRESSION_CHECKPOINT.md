@@ -1241,3 +1241,7 @@ Commit 7d2e4d3da0004aec0c77eddf686789f7e0aa39b4 adds Indie melodic lead dynamics
 
 ### Round 4 — rhythm section interaction
 Commit 5babdcdf93738f7616670d6f4098773e167b2771 aligns selected Indie melodic bass entrances with nearby played kicks, shortens sustains before detected drum fills and suppresses replies that would overlap fill boundaries. Exact source readback verified. Editor: fill detection is limited to existing tracked hits; bass timing may receive further groove offset in tone; audible interaction and regressions pending.
+
+
+### Round 5 — guitar/keyboard dialogue
+Commit 28b171b6b539be8fdeb1ebac79cc8b299c327ae1 adds optional chord-tone keyboard echo after guitar phrase ending on selected Indie melodic bars, avoiding existing keyboard replies. Exact source readback verified. Editor: narrow incremental change, echo may seldom trigger, no audible or runtime acceptance; verify event counts and audio before claiming improvement.
