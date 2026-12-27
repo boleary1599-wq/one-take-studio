@@ -1285,3 +1285,7 @@ Inspected existing C3 run 52109541901 logs rather than repeating unchanged tests
 
 ### Acceptance round 3/5 — instrumentation
 Reviewed existing runs 52109541950 and 52109541853. All 25 selectable presets exist in bank, actual override routing and finite nonclipping PCM passed across 15 genres; expressive acoustic A/B 675575 frames each, PCM difference 17701.1363, 127 events. Editor: preset availability and PCM differences do not establish realism; all-genre routing uses one override combination, not exhaustive audible validation of every preset. Stephen/Elton lead timbre remains listening priority. Technical instrumentation gate passed; artistic acceptance open.
+
+
+### 2026-12-27 — Acceptance round 4 production pilot
+Commit c68c7279c08839f0ea5cdb7317d93886cc3395a9 adds role-specific MIDI CC10 stereo positions (Stephen 48, Elton 80, Rob 70) in actual studioSoundFont path, preserving bass/drum settings, arrangement and existing bus treatment. Four nonempty inline scripts parsed; exact source readback passed. Editor challenge: pan is not independent EQ or amplifier treatment; bank response and stereo separation must be verified by PCM and listening; legacy worker unchanged. No new samples, no audio render or deployment verification yet. Fresh regression justified by changed controller settings; round 4 remains open.
