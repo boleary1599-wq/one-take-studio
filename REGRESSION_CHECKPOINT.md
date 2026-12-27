@@ -1269,3 +1269,7 @@ At ed9c6093a737546c65f59ecc2326f48d830b7a55: acoustic performance run 5210715045
 
 ### Post-round-10 repairs
 18fddbe49df549c4649aefc7cd07cb6fe09f5263 preserves opening motif onset rhythm while retaining pitch contrast. eb96e0ee0b430de4dff4b06122fea078b62e3d4d updates Surprise Me test fixture Elton GM6 retired harpsichord to current GM11 vibraphone, retaining routing assertions. Both exact readbacks passed. Editor: C3 I3 gap and same-role stack assertions may conflict with newly introduced pads and intentional voicings; do not weaken blindly. Legacy GM6 compatibility requires separate test. New regression run justified by changes; acceptance pending.
+
+
+### Follow-up regression repair
+Surprise Me run 52109041793 completed success. C3 run 52109035783 cleared motif assertion but failed I3 counterline gap assertion line 136. Commit 5a424abca53160880810861e14709155b0a5eefd limits Rob glass texture to planned melodic gaps and staggers Elton inner voice by .16 beats; exact readback passed. Editor: pad/reply overlap and pickup/microtiming interactions may still violate I3; no assertion weakened. Retest justified; release and listening pending.
