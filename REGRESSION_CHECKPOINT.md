@@ -1229,3 +1229,7 @@ Commit ca33f695a07a5baf9938d94373e331e94c59d9c6 adds contrasting phrase-pair dev
 
 ### 2026-12-27 — Ten-round development, round 1
 Commit b22912d497a560672e6ac9ad98e78188c4bbd82e adds a contrasting chorus motif in development phrase pairs, using a rising/falling three-note target and compressed rhythm before returning to the original motif. Existing harmony solver retained. Exact source readback passed. Editor: target contour may be altered by harmony solver; contrast and musical quality require rendered comparison, not assumed. Prior ca33f695 push harmony, acoustic and backing regressions passed; Surprise Me failed. New commit runtime tests pending. No final acceptance.
+
+
+### Round 2 — harmonic voicing pilot
+Commit e3095dabdb336f87b9b6d27981f0996f353c9629 adds quiet lower chord-tone inner voices to selected Indie melodic chorus keyboard replies, constrained to MIDI 48–67 and intervals 3–9 semitones below the reply. Exact source readback verified. Editor: limited to indie choruses, candidate availability and audible balance unverified; no claim of full harmonic upgrade. Render tests pending.
