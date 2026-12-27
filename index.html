@@ -830,7 +830,7 @@ async function studioSoundFont(spec){
   const channels=Array.from({length:16},(_,i)=>i).filter(i=>i!==9);
   for(const name of names){if(!channels.length)throw Error('Too many instrument channels');patches[name]=[channels.shift(),studioPatchProgram(name,programs,spec.surpriseVoices)];}
   // Conny production pilot: role-specific SoundFont channel treatment.
-  const conny={Bongo:{91:24,93:0},Jaco:{91:8,93:0},Stephen:{74:49,91:38,93:12},Elton:{74:43,91:42,93:10},Rob:{74:48,91:48,93:18}};
+  const conny={Bongo:{91:24,93:0},Jaco:{91:8,93:0},Stephen:{74:40,91:45,93:18},Elton:{74:43,91:42,93:10},Rob:{74:48,91:48,93:18}};
   for(const [name,[ch,p]] of Object.entries(patches)){
     if(p===6&&studioVoiceOwner(name)==='Elton')patches[name][1]=4;
     s.programChange(ch,patches[name][1]);
@@ -841,7 +841,8 @@ async function studioSoundFont(spec){
   for(const [off,len,inst,pitch,amp,role,intent,performanceVelocity] of performanceLog){
     const name=studioPatchName(inst,role,spec.surpriseVoices);
     if(!patches[name])throw Error('unknown '+name);
-    const ch=patches[name][0],note=Math.round(pitch),vel=performanceVelocity??Math.min(123,Math.max(1,Math.round(310*Math.sqrt(amp))));
+    const ch=patches[name][0],note=Math.round(pitch),rawVel=performanceVelocity??Math.min(123,Math.max(1,Math.round(310*Math.sqrt(amp))));
+    const vel=role==='lead'?Math.max(1,Math.min(94,Math.round(32+(rawVel-32)*.76))):rawVel;
     if(!Number.isFinite(vel)||off<0||off>=frames||len<=0||Math.abs(note-pitch)>.01)throw Error('event '+[off,len,inst,pitch]);
     counts[name]=(counts[name]||0)+1;
     queue.push([off,ch,note,vel],[Math.min(frames,off+len),ch,note,0]);
