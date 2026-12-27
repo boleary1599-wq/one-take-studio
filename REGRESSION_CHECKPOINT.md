@@ -1289,3 +1289,7 @@ Reviewed existing runs 52109541950 and 52109541853. All 25 selectable presets ex
 
 ### 2026-12-27 — Acceptance round 4 production pilot
 Commit c68c7279c08839f0ea5cdb7317d93886cc3395a9 adds role-specific MIDI CC10 stereo positions (Stephen 48, Elton 80, Rob 70) in actual studioSoundFont path, preserving bass/drum settings, arrangement and existing bus treatment. Four nonempty inline scripts parsed; exact source readback passed. Editor challenge: pan is not independent EQ or amplifier treatment; bank response and stereo separation must be verified by PCM and listening; legacy worker unchanged. No new samples, no audio render or deployment verification yet. Fresh regression justified by changed controller settings; round 4 remains open.
+
+
+### 2026-12-27 — Round 4 independent PCM treatment / round 5 verification initiated
+Commit 9de4e80f28359bb1c4c3d262aba1d1b0d6141ae6 renders Stephen and Elton in separate SoundFont passes with independent high-frequency attenuation, partial bass removal and soft saturation before summing with the remaining ensemble and existing stereo bus. Arrangement event queue preserved. Four inline scripts parsed and exact source readback passed. Editor challenge: additional synth instances increase CPU/memory and may alter shared reverb behavior; no new samples or full amp model; actual PCM, timing and listening unverified. Round 5 fresh workflows queued: Surprise Me 52114928488, C3 52114928575, acoustic 52114928554, backing 52114928463. No acceptance or deployment claim until results verified.
