@@ -1261,3 +1261,7 @@ Commit 95799d413c9972675d9be4c782d39c66b10b97b1 reduces Stephen channel brightne
 
 ### Round 9 — Conny stereo bus
 Commit ed9c6093a737546c65f59ecc2326f48d830b7a55 adds actual PCM processing after SoundFont render: 28 Hz one-pole high-pass, gentle high-frequency attenuation above 4.2 kHz, stereo-linked envelope compression (18 ms attack/180 ms release), soft saturation. Exact source readback verified. Editor: global bus not per-instrument EQ, may affect bass/drums despite gentle settings, no level-matched audition or runtime verification yet. Next integrated tests and Surprise Me failure investigation.
+
+
+### Round 10 — integrated regression results
+At ed9c6093a737546c65f59ecc2326f48d830b7a55: acoustic performance run 52107150457 and backing audio 52107150514 passed. C3 harmony 52107150493 failed composition-c3-authority.cjs line 58 recognizable rhythm throughout the form. Surprise Me 52107150466 passed UI/protected composition and variety but failed actual patch routing (kit24 bass38 rhythm24 organ4 trumpet98). Logs inspected. Do not mark release accepted. Repair rhythm coherence and investigate legacy GM6 expectation versus actual GM4 mapping; no repeated unchanged tests. Live deployment and listening acceptance unverified.
