@@ -686,6 +686,13 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
    const target=plannedChords[bar+1].midi[0];const pickup=nearest(target,base+12);
    tone(start+3.5*beat,beat*.32,hz(pickup),.032,1,'lead','guitar','approach');
   }
+  // Rob: a sparse, evolving upper chord-tone texture, leaving the guitar foreground clear.
+  if(!quiet&&(chorus||phase===2)){
+   const texture=nearest(chordMidi[phase%2===0?2:1]+12,root+24);
+   const entry=chorus?.75:1.5;
+   tone(start+entry*beat,beat*(3.8-entry),hz(texture),chorus?.018:.012,0,'pad','glass');
+   if(chorus&&phase===3)tone(start+2.5*beat,beat*1.15,hz(nearest(chordMidi[1]+12,texture-5)),.010,0,'pad','glass');
+  }
   const replies=daemonCounterline(phrasePlan,bar,chordMidi,root+10,indieCounterPitch,quiet);
   // Elton answers Stephen's phrase endings with a chord-tone echo, only in unused space.
   if(!quiet&&phase===2&&lead.length){
