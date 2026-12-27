@@ -1253,3 +1253,7 @@ Owner confirms incremental work acceptable toward a real band/Gorillaz-like hybr
 
 ### Round 7 — human guitar phrasing
 Commit 90cd0599ab24664f5c9e284365da1d826c027f81 adds deterministic small onset deviations, interval-sensitive accents, phrase dynamic contour and shortened releases to Indie melodic guitar events. Exact source readback verified. Editor: microtiming subtle, existing groove processing may interact, no bends or vibrato added; render and listening tests pending.
+
+
+### Round 8 — sampled lead treatment
+Commit 95799d413c9972675d9be4c782d39c66b10b97b1 reduces Stephen channel brightness CC74 from 49 to 40, raises reverb/chorus sends, and compresses lead MIDI velocity toward 32 with cap 94. Exact source readback verified. Editor: this is sample playback treatment, not new instrument samples; CC response depends on bank, velocity mapping may soften desirable accents; audio A/B and runtime tests pending. Existing bass/drum treatment unchanged.
