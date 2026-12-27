@@ -850,12 +850,42 @@ async function studioSoundFont(spec){
   }
   if(!Object.keys(patches).every(k=>counts[k]))throw Error(JSON.stringify(counts));
   const pcm=[new Float32Array(frames),new Float32Array(frames)];
-  let pos=0;
-  function advance(t){while(pos<t){const n=Math.min(128,t-pos);s.process(...pcm,pos,n);pos+=n}}
-  for(const [t,ch,key,v,pitch] of queue.sort((a,b)=>a[0]-b[0]||a[3]-b[3])){
-    advance(t);if(v===-1)s.pitchWheel(ch,pitch,key);else if(v)s.noteOn(ch,key,v);else s.noteOff(ch,key);
+  // Render the lead and keyboard separately so their tone treatment cannot dull the rhythm section.
+  const owners=new Map(Object.entries(patches).map(([name,[ch]])=>[ch,studioVoiceOwner(name)]));
+  const sorted=queue.sort((a,b)=>a[0]-b[0]||a[3]-b[3]);
+  for(const group of ['ensemble','Stephen','Elton']){
+    const events=sorted.filter(e=>group==='ensemble'?!['Stephen','Elton'].includes(owners.get(e[1])):owners.get(e[1])===group);
+    if(!events.length)continue;
+    const synth=group==='ensemble'?s:new SpessaSynthProcessor(rate,{eventsEnabled:false});
+    if(group!=='ensemble'){
+      synth.soundBankManager.addSoundBank(SoundBankLoader.fromArrayBuffer(data),'main');
+      await synth.ready;
+      for(const [name,[ch,p]] of Object.entries(patches))if(owners.get(ch)===group){
+        synth.programChange(ch,p);
+        for(const [cc,value] of Object.entries(conny[group]))synth.controllerChange(ch,Number(cc),value);
+      }
+    }
+    const stem=[new Float32Array(frames),new Float32Array(frames)];
+    let pos=0;
+    function advance(t){while(pos<t){const n=Math.min(128,t-pos);synth.process(...stem,pos,n);pos+=n}}
+    for(const [t,ch,key,v,pitch] of events){
+      advance(t);if(v===-1)synth.pitchWheel(ch,pitch,key);else if(v)synth.noteOn(ch,key,v);else synth.noteOff(ch,key);
+    }
+    advance(frames);
+    const cut=group==='Stephen'?3400:4800, a=1-Math.exp(-2*Math.PI*cut/rate), b=1-Math.exp(-2*Math.PI*100/rate);
+    for(let ch=0;ch<2;ch++){
+      let low=0,bass=0;
+      for(let i=0;i<frames;i++){
+        let x=stem[ch][i];
+        if(group!=='ensemble'){
+          low+=a*(x-low);bass+=b*(x-bass);
+          x=low+(x-low)*(group==='Stephen'?.55:.78)-bass*.32;
+          x=Math.tanh(x*(group==='Stephen'?1.65:1.18))/(group==='Stephen'?1.65:1.18);
+        }
+        pcm[ch][i]+=x;
+      }
+    }
   }
-  advance(frames);
  // Conny: gentle stereo-linked bus treatment, with low-frequency DC/rumble removal.
  const hp=Math.exp(-2*Math.PI*28/rate),lp=1-Math.exp(-2*Math.PI*4200/rate);
  const prev=[0,0],low=[0,0],highpass=[0,0],attack=Math.exp(-1/(rate*.018)),release=Math.exp(-1/(rate*.18));
