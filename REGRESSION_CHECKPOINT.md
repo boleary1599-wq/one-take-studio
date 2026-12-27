@@ -1281,3 +1281,7 @@ Commit 5a424abca53160880810861e14709155b0a5eefd: all four workflows completed su
 
 ### Acceptance round 2/5 — composition evidence review
 Inspected existing C3 run 52109541901 logs rather than repeating unchanged tests: 48 renders, 15 genres, 11612 events, 83 distinct melodic signatures across 100 seeds, 700 repeated motifs, 773 resolved passing notes, H1 hybrid and I3 three Indie arrangement checks passed. Editor: structural validity is not evidence of memorable melodies, perceived complexity or artistic quality; independent listening remains mandatory. Structural gate passed, artistic acceptance open. Next instrumentation evidence review.
+
+
+### Acceptance round 3/5 — instrumentation
+Reviewed existing runs 52109541950 and 52109541853. All 25 selectable presets exist in bank, actual override routing and finite nonclipping PCM passed across 15 genres; expressive acoustic A/B 675575 frames each, PCM difference 17701.1363, 127 events. Editor: preset availability and PCM differences do not establish realism; all-genre routing uses one override combination, not exhaustive audible validation of every preset. Stephen/Elton lead timbre remains listening priority. Technical instrumentation gate passed; artistic acceptance open.
