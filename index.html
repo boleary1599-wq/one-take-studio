@@ -687,6 +687,15 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
    tone(start+3.5*beat,beat*.32,hz(pickup),.032,1,'lead','guitar','approach');
   }
   const replies=daemonCounterline(phrasePlan,bar,chordMidi,root+10,indieCounterPitch,quiet);
+  // Elton answers Stephen's phrase endings with a chord-tone echo, only in unused space.
+  if(!quiet&&phase===2&&lead.length){
+   const last=lead[lead.length-1],at=Math.ceil((last.at+last.dur+.15)*8)/8;
+   const end=at+.45;
+   if(end<3.95&&!replies.some(e=>e.at<end&&e.at+e.dur>at)){
+    const pool=chordMidi.flatMap(n=>[n-12,n,n+12]).filter(n=>n>=55&&n<=76&&n!==last.midi);
+    if(pool.length){const target=last.midi-5,midi=pool.reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);replies.push({at,dur:.45,midi,level:.027});replies.sort((a,b)=>a.at-b.at);}
+   }
+  }
   for(const event of replies){tone(start+event.at*beat,beat*event.dur,hz(event.midi),event.level*(chorus?1.10:1),1,'chord','electricPiano');indieCounterPitch=event.midi;}
   // Chorus harmony: quiet inner voice under selected keyboard replies, using approved chord tones only.
   if(chorus&&phase%2===0)for(const event of replies){
