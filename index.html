@@ -376,7 +376,12 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
    const answer=themeNo%2===1,fragment=section==='intro'||section==='break'||section==='outro';
    const shift=section==='chorus'?2:section==='break'?-2:0;
    const available=Math.min(8,stop-origin);
-   const motif=rhythm.map(([at,dur],i)=>({at,dur,offset:shape[i],i}));
+   // Four-phrase form: statement, answer, contrasting bridge, return.
+   const development=Math.floor(themeNo/2)%4===1;
+   const motif=rhythm.map(([at,dur],i)=>{
+    const contrast=development&&i>=3&&!fragment;
+    return {at:contrast?at+(i===3?.25:i===4?-.125:0):at,dur:contrast?dur*(i===5?1.15:.85):dur,offset:contrast?shape[2]-(shape[i]-shape[2]):shape[i],i};
+   });
    // The consequent repeats the motif's rhythm and contour verbatim, then resolves lower.
    // Breaks expose the same motif in half-empty texture, not a replacement theme.
    let phrase=fragment?motif.filter(x=>[0,1,2,5].includes(x.i)):motif;
@@ -388,7 +393,7 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
     const beat=origin+x.at,next=phrase[j+1],room=available-x.at;
     let dur=Math.min(x.dur*(last?1.02:1),room-.08,next?next.at-x.at-.07:room-.08);
     if(dur<.14)continue;
-    const endingOffset=answer&&x.i>=3?[shape[2]-2,shape[0]-1,shape[0]-2][x.i-3]:x.offset;
+    const endingOffset=answer&&x.i>=3&&!development?[shape[2]-2,shape[0]-1,shape[0]-2][x.i-3]:x.offset;
     const target=clamp(base+shift+endingOffset,low,high);
     const level=(section==='chorus'?.112:section==='break'?.083:.096)*([.84,.65,1,.80,.70,.91][x.i])*(answer?.98:1);
     timeline.push({t:beat,dur,target,offset:endingOffset,level,landing:last,phrase:serial,motif:x.i<3,answer,first});
