@@ -784,7 +784,13 @@ async function studioSoundFont(spec){
   const names=[...new Set(log.map(e=>studioPatchName(e[2],e[5],spec.surpriseVoices)))].filter(x=>x!=='kit');
   const channels=Array.from({length:16},(_,i)=>i).filter(i=>i!==9);
   for(const name of names){if(!channels.length)throw Error('Too many instrument channels');patches[name]=[channels.shift(),studioPatchProgram(name,programs,spec.surpriseVoices)];}
-  for(const [ch,p] of Object.values(patches))s.programChange(ch,p);
+  // Conny production pilot: role-specific SoundFont channel treatment.
+  const conny={Bongo:{91:24,93:0},Jaco:{91:8,93:0},Stephen:{74:49,91:38,93:12},Elton:{74:43,91:42,93:10},Rob:{74:48,91:48,93:18}};
+  for(const [name,[ch,p]] of Object.entries(patches)){
+    if(p===6&&studioVoiceOwner(name)==='Elton')patches[name][1]=4;
+    s.programChange(ch,patches[name][1]);
+    for(const [cc,value] of Object.entries(conny[studioVoiceOwner(name)]))s.controllerChange(ch,Number(cc),value);
+  }
   const expressive=folkPerformanceEnabled(spec,pro),performanceLog=expressive?folkPerformance(log,pro).map(e=>[e.off,e.len,e.inst,e.pitch,e.amp,e.role,e.intent,e.vel]):log;
   const queue=[],counts={};
   for(const [off,len,inst,pitch,amp,role,intent,performanceVelocity] of performanceLog){
