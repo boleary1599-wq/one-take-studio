@@ -50,7 +50,13 @@ function presets(buffer){
    if(Object.keys(voices).some(owner=>!b.surprisePlayers.includes(owner))||Object.entries(b.surprisePrograms).some(([name,p])=>voices[studioVoiceOwner(name)]!==p))throw Error('Actual patch routing '+JSON.stringify(b.surprisePrograms));
    if(a.bars!==b.bars||a.tempo!==b.tempo||JSON.stringify(a.prog)!==JSON.stringify(b.prog)||a.samples.length!==b.samples.length)throw Error('Composition changed by instrument override');
    let A=stats(a),B=stats(b);if(A.peak<=.001||B.peak<=.001||A.peak>=1||B.peak>=1||diff<=1)throw Error('Invalid or unchanged PCM');
-   return {A,B,difference:diff,programs:b.surprisePrograms,players:b.surprisePlayers,bars:b.bars,tempo:b.tempo};
+   const genres=[];for(let styleIndex=0;styleIndex<15;styleIndex++){
+    const trace=[],pro=synthBacking(1599,styleIndex,1,'medium',null,trace,null,plan),song=await studioSoundFont({...spec,styleIndex,surpriseVoices:voices});
+    const measured=stats(song);if(song.bars!==8||song.tempo!==pro.tempo||measured.peak<=.001||measured.peak>=1)throw Error('Bad sampled genre '+styleIndex);
+    for(const e of trace){const key=studioPatchName(e[2],e[5],voices);if(song.surprisePrograms[key]!==voices[studioVoiceOwner(key)]||e[5]==='bass'&&studioVoiceOwner(key)!=='Jaco')throw Error('Wrong voice for '+e[2]+' '+e[5]);}
+    genres.push({style:song.style,programs:song.surprisePrograms,peak:measured.peak});
+   }
+   return {A,B,difference:diff,programs:b.surprisePrograms,players:b.surprisePlayers,bars:b.bars,tempo:b.tempo,genres};
   },plan);
   console.log('PASS 3 actual sampled routing',process.env.DAEMON_BANK_LABEL||'repository bank',JSON.stringify(result));
   // 4. Generate from the real button, decode ready audio, then reroll while retaining current backing and C.
@@ -60,6 +66,7 @@ function presets(buffer){
   const generated=await page.evaluate(()=>({ready:document.getElementById('backing').readyState,duration:document.getElementById('backing').duration,help:document.getElementById('sourceHelp').textContent,status:document.getElementById('backingStatus').textContent,src:document.getElementById('backing').src,bpm:Number(document.getElementById('sourceBpm').value)}));
   assert(generated.ready>=2&&generated.duration>0&&generated.help.includes('Surprise instruments')&&generated.help.includes('8 bars'),JSON.stringify(generated));
   assert(Math.abs(generated.duration-8*240/generated.bpm)<.01);assert(generated.src.startsWith('blob:'));
+  await page.evaluate(()=>{window.OTSApprovedComposition=null;});await page.locator('#generateSource').click();assert.equal((await read()).src,generated.src);assert.equal(await page.locator('#backingStatus').textContent(),'Generate chords in C first');await page.evaluate(p=>{window.OTSApprovedComposition=p;},plan);
   await page.locator('#surpriseMe').click();const next=await read();assert.equal(next.src,generated.src);assert.equal(next.bpm,String(generated.bpm));assert.equal(next.lyrics,words);assert.deepEqual(next.plan,plan);assert.notEqual(next.summary,selected.summary);
   console.log('PASS 4 actual Generate Backing and non-destructive reroll',JSON.stringify({seconds:generated.duration,bpm:generated.bpm}));
   // 5. Sleep on It roundtrip retains pending choices, composition and existing backing; reset is reversible.
