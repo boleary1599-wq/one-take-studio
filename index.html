@@ -856,6 +856,17 @@ async function studioSoundFont(spec){
     advance(t);if(v===-1)s.pitchWheel(ch,pitch,key);else if(v)s.noteOn(ch,key,v);else s.noteOff(ch,key);
   }
   advance(frames);
+ // Conny: gentle stereo-linked bus treatment, with low-frequency DC/rumble removal.
+ const hp=Math.exp(-2*Math.PI*28/rate),lp=1-Math.exp(-2*Math.PI*4200/rate);
+ const prev=[0,0],low=[0,0],highpass=[0,0],attack=Math.exp(-1/(rate*.018)),release=Math.exp(-1/(rate*.18));
+ let envelope=0;
+ for(let i=0;i<frames;i++){
+  for(let ch=0;ch<2;ch++){const x=pcm[ch][i];highpass[ch]=hp*(highpass[ch]+x-prev[ch]);prev[ch]=x;low[ch]+=lp*(highpass[ch]-low[ch]);pcm[ch][i]=low[ch]+.88*(highpass[ch]-low[ch]);}
+  const peak=Math.max(Math.abs(pcm[0][i]),Math.abs(pcm[1][i])),coef=peak>envelope?attack:release;
+  envelope=coef*envelope+(1-coef)*peak;
+  const gain=envelope>.32?Math.pow(.32/envelope,.25):1;
+  for(let ch=0;ch<2;ch++){const x=pcm[ch][i]*gain;pcm[ch][i]=Math.tanh(x*1.12)/1.12;}
+ }
 
  const again=[],song=synthBacking(spec.seed,spec.styleIndex,spec.minutes,spec.feel,null,again,pcm,spec.composition,spec.secondaryStyle,spec.blendPercent);
  if(JSON.stringify(log)!==JSON.stringify(again))throw Error('SoundFont arrangement changed');
