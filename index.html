@@ -472,7 +472,15 @@ function daemonCounterline(plan,bar,chordMidi,register,previous,quiet=false){
   if(dur<.26)continue;
   const prior=previous??register,target=prior+(bar%4===1?2:bar%4===3?-2:0);
   const midi=pitches.reduce((best,p)=>Math.abs(p-target)+(p===prior?.35:0)<Math.abs(best-target)+(best===prior?.35:0)?p:best,pitches[0]??register);
-  out.push({at,dur,midi,level:quiet?.022:.033});
+  const room=b-at-.16;
+  // A short chord-tone figure, with a quieter answering note.
+  // Keep the existing gap boundary and leave sparse passages alone.
+  const second=pitches.filter(p=>p!==midi&&Math.abs(p-midi)<=5).sort((p,q)=>Math.abs(p-(midi+(bar%2?3:-3)))-Math.abs(q-(midi+(bar%2?3:-3))))[0];
+  if(!quiet&&room>=1.15&&second!==undefined){
+   const step=room>=1.65?.75:.5;
+   out.push({at,dur:step-.12,midi,level:.033});
+   out.push({at:at+step,dur:Math.min(1.15,room-step),midi:second,level:.026});
+  }else out.push({at,dur:Math.min(2.25,room),midi,level:quiet?.022:.033});
  }
  return out;
 }
