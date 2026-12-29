@@ -1319,3 +1319,7 @@ GitHub C3 failure at tests/composition-c3-authority.cjs:57: three-note motif sur
 
 ### 2026-12-29 — Jaco bassline experiment
 Commit 460d226e54cce0180afeec543648ad1628ac569b replaces Indie melodic sustained root and guitar-gap reply with recurring chord-tone figures, next-chord-aware final pitch, opening kick alignment and fill boundary. Exact source readback passed. Inline implementation rather than separate helper; no chromatic passing notes or cross-bar sustain added. Check harmony, bass timing, fill boundaries, audio and independent audition before acceptance.
+
+
+### 2026-12-29 — Specialist doors
+Commit dbf734c3ce1459dfbf1a45f68f3f7b5f25c4fa0e adds REMIX and PEB in E and Rob MAX/MSP in A. REMIX placeholder, PEB local audio audition, Max external product link only; no desktop bridge. Deployment/browser verification pending.
