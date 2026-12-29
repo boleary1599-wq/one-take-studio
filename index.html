@@ -390,7 +390,7 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
    if(answer&&!fragment)phrase=phrase.map(x=>x.i===3?{...x,at:x.at+.125,dur:x.dur*.82}:x.i===4?{...x,at:x.at-.125,dur:x.dur*.86}:x.i===5?{...x,at:x.at-.25,dur:x.dur+.20}:x);
    if(fragment&&available>=5)phrase=phrase.map(x=>x.i===5?{...x,at:5.375,dur:1.45}:x);
    if(voice==='guitar'&&!fragment&&available>=12){
-    const extension=phrase.filter(x=>x.i<3).map((x,k)=>({...x,at:8+x.at,dur:k===2?Math.min(2.2,available-8-x.at-.1):x.dur,offset:x.offset+(answer?-2:2)}));
+    const extension=phrase.filter(x=>x.i<3).map((x,k)=>({...x,developed:true,at:8+x.at,dur:k===2?Math.min(2.2,available-8-x.at-.1):x.dur,offset:x.offset+(answer?-2:2)}));
     if(available>=16)extension.push({...phrase[phrase.length-1],at:13.5,dur:1.8,offset:shape[0]});
     phrase=phrase.concat(extension);
    }
@@ -403,7 +403,7 @@ function daemonMelody(seed,root,sections,chordBars,voice='guitar'){
     const endingOffset=answer&&x.i>=3&&!development?[shape[2]-2,shape[0]-1,shape[0]-2][x.i-3]:x.offset;
     const target=clamp(base+shift+endingOffset,low,high);
     const level=(section==='chorus'?.112:section==='break'?.083:.096)*([.84,.65,1,.80,.70,.91][x.i])*(answer?.98:1);
-    timeline.push({t:beat,dur,target,offset:endingOffset,level,landing:last,phrase:serial,motif:x.i<3,answer,first});
+    timeline.push({t:beat,dur,target,offset:endingOffset,level,landing:last,phrase:serial,motif:x.i<3&&!x.developed,answer,first});
    }
    serial++;themeNo++;
   }
