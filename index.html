@@ -739,12 +739,22 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
    const target=plannedChords[bar+1].midi[0];const pickup=nearest(target,base+12);
    tone(start+3.5*beat,beat*.32,hz(pickup),.032,1,'lead','guitar','approach');
   }
-  // Rob: a sparse, evolving upper chord-tone texture, leaving the guitar foreground clear.
-  if(!quiet&&(chorus||phase===2)){
-   const texture=nearest(chordMidi[phase%2===0?2:1]+12,root+24);
-   const space=gaps.find(([a,b])=>b-a>.65&&b<=3.4);
-   if(space){const entry=space[0]+.12,dur=Math.min(1.4,space[1]-entry-.12);
-    if(dur>.3)tone(start+entry*beat,beat*dur,hz(texture),chorus?.018:.012,0,'pad','glass');}
+  // Rob: seeded electronic motifs, evolving timbres and gap-aware phrasing.
+  if(!quiet){
+   const electronicMode=((seed>>>10)+Math.floor(localBar/4))%3;
+   const palette=['glass','electronic','drone'];
+   const spaces=gaps.filter(([a,b])=>b-a>.65);
+   const space=spaces[(localBar+electronicMode)%Math.max(1,spaces.length)];
+   if(space){
+    const entry=space[0]+.12,room=space[1]-entry-.16;
+    const degrees=[[2,1,0],[1,2,1],[0,2,1]][electronicMode];
+    const count=room>=1.55&&electronicMode!==2?2:1;
+    for(let j=0;j<count;j++){
+     const at=entry+j*room/count,dur=room/count-.08;
+     const texture=nearest(chordMidi[degrees[(localBar+j)%3]]+12,root+24);
+     if(dur>.3)tone(start+at*beat,beat*dur,hz(texture),(chorus?.018:.012)*(j?.8:1),0,'pad',palette[electronicMode]);
+    }
+   }
   }
   const replies=daemonCounterline(phrasePlan,bar,chordMidi,root+10,indieCounterPitch,quiet);
   // Elton answers Stephen's phrase endings with a chord-tone echo, only in unused space.
