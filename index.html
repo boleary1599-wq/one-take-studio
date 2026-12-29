@@ -711,7 +711,7 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
   const fillBoundary=playedFillHits.length?Math.min(...playedFillHits)/beat-.10:3.8;
   const bassEnd=Math.min(3.8,entrance+hold,Math.max(entrance+.25,fillBoundary));
   // Jaco: recurring chord-tone bass figures, independent of guitar gaps.
-  const bassMotifs=[[0,2,3],[0,1.5,2.75],[0,2.5],[0,1.25,3]];
+  const bassMotifs=[[0,2.5,3.25],[0,2.25],[0,3],[0,2.5,3.5]];
   const pattern=bassMotifs[(Math.floor(localBar/4)+(seed>>>0)%4)%4];
   const nextRoot=plannedChords[bar+1]?.midi[0]??base;
   const bassNotes=pattern.map((at,i)=>{
