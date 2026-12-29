@@ -1323,3 +1323,7 @@ Commit 460d226e54cce0180afeec543648ad1628ac569b replaces Indie melodic sustained
 
 ### 2026-12-29 — Specialist doors
 Commit dbf734c3ce1459dfbf1a45f68f3f7b5f25c4fa0e adds REMIX and PEB in E and Rob MAX/MSP in A. REMIX placeholder, PEB local audio audition, Max external product link only; no desktop bridge. Deployment/browser verification pending.
+
+
+### 2026-12-29 — Bongo groove experiment
+Commit fdc7925a30505dc5cbc51d911bd07831ac3674bf adds Indie melodic groove motif development, variable 3–5 bar cycles, harmonic-context fills and preserved kick/fill event tracking. Existing kit remains three voices; other genres unchanged. Source readback verified; regression and audition pending.
