@@ -1315,3 +1315,7 @@ Commit 15318b3b6a1ae8ab3fdc9b3bd75f6d8c919a5de0 adds two-note chord-tone figures
 
 ### 2026-12-29 — Stephen motif regression repair
 GitHub C3 failure at tests/composition-c3-authority.cjs:57: three-note motif survives phrase development. Commit d818487d89c1575c0af73c1948b12fdcf72cdb18 marks extended notes developed and excludes them from original motif flag. Exact source readback passed; unchanged regression must pass before acceptance. Elton retained. Runtime and independent listening review pending.
+
+
+### 2026-12-29 — Jaco bassline experiment
+Commit 460d226e54cce0180afeec543648ad1628ac569b replaces Indie melodic sustained root and guitar-gap reply with recurring chord-tone figures, next-chord-aware final pitch, opening kick alignment and fill boundary. Exact source readback passed. Inline implementation rather than separate helper; no chromatic passing notes or cross-bar sustain added. Check harmony, bass timing, fill boundaries, audio and independent audition before acceptance.
