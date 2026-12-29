@@ -1307,3 +1307,7 @@ Owner requested the current album cover in Editing. App commit 922e47cd563cb49e9
 
 ### 2026-12-29 — Variable guitar phrase experiment
 Commit 1437afdd0aff556607093bb26bd6cd761e1db48f changes guitar-voice daemonMelody phrase grid to 8/12/16 beats and extends longer nonfragment phrases with motif returns. Exact source readback passed. Section boundaries and harmonic solver retained; shared guitar-voice callers may also change. Independent Editor review and runtime/audio acceptance outstanding. Check motif recurrence regression, counterline gaps and deployment before acceptance; revert if necessary.
+
+
+### 2026-12-29 — Elton counterline experiment
+Commit 15318b3b6a1ae8ab3fdc9b3bd75f6d8c919a5de0 adds two-note chord-tone figures in sufficiently long guitar gaps and increases single-note sustain ceiling to 2.25 beats. Exact source readback passed. Shared counterline callers affected. Still bar-local and gap-driven; not independent multi-bar keyboard composition. Check downstream chorus voicing and gap assertions, runtime, deployment and audition. Independent Editor review outstanding.
