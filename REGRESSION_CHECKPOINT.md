@@ -1331,3 +1331,7 @@ Commit fdc7925a30505dc5cbc51d911bd07831ac3674bf adds Indie melodic groove motif 
 
 ### 2026-12-29 — Bongo expanded kit
 Commit 229688a7a9b3c0e8d9b55d7003a47d980ee7e43b adds six synthesized voices, MIDI mapping, contextual Indie melodic tom fills, open hat, crash and ride. Existing kick and fill tracking retained; source readback verified. Ghost-note dynamics, regression, deployment and audition pending.
+
+
+### 2026-12-29 — Jaco sustain regression repair
+C3 failed at tests/composition-c3-authority.cjs:139 (bass lets notes ring) on Jaco and both Bongo commits. Commit 6ae8326083a5ad3d6df18dcedf841fdc18f7a4fe lengthens opening bass motif intervals. Existing test unchanged; exact source readback checked. Regression and audition pending.
