@@ -687,11 +687,18 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
   const entrance=nearbyKick?Math.max(0,nearbyKick.time/beat):nominal;
   const fillBoundary=playedFillHits.length?Math.min(...playedFillHits)/beat-.10:3.8;
   const bassEnd=Math.min(3.8,entrance+hold,Math.max(entrance+.25,fillBoundary));
-  tone(start+entrance*beat,beat*(bassEnd-entrance),hz(base-12),quiet?.085:.108,2,'bass','bass');
-  const reply=gaps.find(([a,b])=>b-Math.max(a,bassEnd+.09)>.48);
-  if(reply&&!quiet){
-   const k=Math.ceil(Math.max(reply[0]+.08,bassEnd+.09)*8)/8,d=Math.min(.88,reply[1]-k-.14);
-   if(d>.27&&k+d<=fillBoundary)tone(start+k*beat,beat*d,hz(nearest(chordMidi[phase%2===0?2:1]-12,base-10)),.073,2,'bass','bass');
+  // Jaco: recurring chord-tone bass figures, independent of guitar gaps.
+  const bassMotifs=[[0,2,3],[0,1.5,2.75],[0,2.5],[0,1.25,3]];
+  const pattern=bassMotifs[(Math.floor(localBar/4)+(seed>>>0)%4)%4];
+  const nextRoot=plannedChords[bar+1]?.midi[0]??base;
+  const bassNotes=pattern.map((at,i)=>{
+   const pitch=i===0?base-12:i===pattern.length-1?nearest(chordMidi.reduce((best,p)=>Math.abs(nearest(p-12,nextRoot-12)-(nextRoot-12))<Math.abs(nearest(best-12,nextRoot-12)-(nextRoot-12))?p:best,chordMidi[0])-12,base-12):nearest(chordMidi[phase%2?1:2]-12,base-12);
+   return {at:i===0?entrance:at,midi:pitch};
+  }).filter((n,i)=>i===0||(!quiet&&n.at>entrance+.25&&n.at<fillBoundary-.28));
+  for(let i=0;i<bassNotes.length;i++){
+   const n=bassNotes[i],end=Math.min(bassNotes[i+1]?.at??(quiet?bassEnd:3.8),Math.max(entrance+.25,fillBoundary),3.8);
+   const dur=end-n.at-.08;
+   if(dur>.14)tone(start+n.at*beat,beat*dur,hz(n.midi),quiet?.085:i===0?.108:.086,2,'bass','bass');
   }
   const nextSection=section!== 'chorus'&&bar+1<plannedChords.length&&phase===3;
   // Build a phrase boundary through a short release and a delayed chord-tone pickup.
