@@ -887,22 +887,38 @@ function elasticIndiePerformance(log,pro,seed){
 }
 // CC0 multisampled FreePats electric guitar: use captured waveforms, not an oscillator or GM patch.
 // Leave note identity and approved harmony intact; release the note smoothly and keep the pickup attack.
+function recordedGuitarEligible(event,patches,voices){
+  const [,,inst,,,role]=event;
+  if(inst!=='guitar'||!['lead','chord'].includes(role))return false;
+  const program=patches[studioPatchName(inst,role,voices)]?.[1];
+  return program===27||program===28;
+}
 function recordedGuitarStem(events,regions,frames,rate){
- const stem=[new Float32Array(frames),new Float32Array(frames)];let rendered=0;
- for(const [off,len,inst,pitch,amp] of events){
-  const region=regions.find(z=>pitch>=z.lo-.001&&pitch<=z.hi+.001);
-  if(!region||!region.data?.length||!Number.isFinite(region.rate)||region.rate<=0)continue;
-  const step=region.rate/rate*Math.pow(2,(pitch-region.key)/12),limit=Math.min(len,frames-off,Math.floor((region.data.length-1)/step)),release=Math.min(Math.round(rate*.045),Math.max(1,Math.floor(limit*.35)));
-  if(limit<2)continue;
-  const gain=amp*2.0,pan=-.18;
-  for(let i=0;i<limit;i++){
-   const t=i*step,j=Math.floor(t),x=region.data[j]+(region.data[j+1]-region.data[j])*(t-j);
-   const env=Math.min(1,i/Math.max(1,rate*.0015),(limit-1-i)/release);
-   const v=x*gain*env;stem[0][off+i]+=v*Math.sqrt(1-pan);stem[1][off+i]+=v*Math.sqrt(1+pan);
+  const stem=[new Float32Array(frames),new Float32Array(frames)];let rendered=0;
+  const chords=new Map();
+  for(const e of events)if(e[5]==='chord'){if(!chords.has(e[0]))chords.set(e[0],[]);chords.get(e[0]).push(e);}
+  for(const group of chords.values())group.sort((a,b)=>a[3]-b[3]);
+  for(const event of events){
+   const [off,len,inst,pitch,amp,role]=event;
+   const region=regions.find(z=>pitch>=z.lo-.001&&pitch<=z.hi+.001);
+   if(!region||!region.data?.length||!Number.isFinite(region.rate)||region.rate<=0)continue;
+   const u=.5+.5*Math.sin(off*.00071+pitch*1.73),group=chords.get(off),rank=role==='chord'&&group?group.indexOf(event):0;
+   const delay=Math.max(0,Math.min(Math.round(rank*rate*.005),Math.floor(len*.18))),start=off+delay;
+   const step=region.rate/rate*Math.pow(2,(pitch-region.key)/12),limit=Math.min(len-delay,frames-start,Math.floor((region.data.length-1)/step)),release=Math.min(Math.round(rate*.045),Math.max(1,Math.floor(limit*.35)));
+   if(limit<2)continue;
+   const gain=amp*2*(.9+.18*u),pan=-.18,lead=role==='lead',bend=lead&&len/rate>.28&&u>.68;
+   let pos=0;
+   for(let i=0;i<limit&&pos<region.data.length-1;i++){
+    const t=i/rate,j=Math.floor(pos),x=region.data[j]+(region.data[j+1]-region.data[j])*(pos-j);
+    const tail=Math.min(1,(limit-1-i)/release),sampleTail=Math.min(1,(region.data.length-1-pos)/Math.max(1,step*release));
+    const env=Math.min(1,i/Math.max(1,rate*.0015),tail,sampleTail);
+    const v=x*gain*env;stem[0][start+i]+=v*Math.sqrt(1-pan);stem[1][start+i]+=v*Math.sqrt(1+pan);
+    const cents=(bend?-38*Math.max(0,1-t/.09):0)+(lead?Math.min(1,Math.max(0,(t-.12)/.20),Math.max(0,(limit/rate-t)/.05))*(9+10*u)*Math.sin(2*Math.PI*(4.6+u)*t):0);
+    pos+=step*Math.pow(2,cents/1200);
+   }
+   rendered++;
   }
-  rendered++;
- }
- return {stem,rendered};
+  return {stem,rendered};
 }
 async function studioSoundFont(spec){
  const {SpessaSynthProcessor,SoundBankLoader}=await import('./soundfont/engine.js');
@@ -927,17 +943,17 @@ async function studioSoundFont(spec){
   }
   const expressive=folkPerformanceEnabled(spec,pro),elastic=pro.style==='Indie melodic'&&!(spec.blendPercent>0&&spec.blendPercent<100)&&spec.elasticIndie!==false;
   const performanceLog=expressive?folkPerformance(log,pro).map(e=>[e.off,e.len,e.inst,e.pitch,e.amp,e.role,e.intent,e.vel]):elastic?elasticIndiePerformance(log,pro,spec.seed):log;
-  let guitar=null,guitarSource=null;const guitarEvents=performanceLog.filter(e=>e[2]==='guitar'&&e[5]==='lead');
-  if(elastic&&!spec.surpriseVoices&&spec.recordedGuitar!==false&&guitarEvents.length){try{const bank=await loadSampleBank('guitar');const result=recordedGuitarStem(guitarEvents,bank.guitar,frames,rate);if(result.rendered!==guitarEvents.length)throw Error('Incomplete sampled guitar coverage');guitar=result.stem;guitarSource='FreePats recorded electric guitar';}catch(e){guitarSource='SoundFont guitar (recorded sample bank unavailable)';}}
+  let guitar=null,guitarSource=null;const guitarEvents=performanceLog.filter(e=>recordedGuitarEligible(e,patches,spec.surpriseVoices)),guitarSet=new Set(guitarEvents);
+  if(spec.recordedGuitar!==false&&guitarEvents.length){try{const bank=await loadSampleBank('guitar');const result=recordedGuitarStem(guitarEvents,bank.guitar,frames,rate);if(result.rendered!==guitarEvents.length)throw Error('Incomplete sampled guitar coverage');guitar=result.stem;guitarSource='FreePats recorded electric guitar (clean/muted)';}catch(e){guitarSource='SoundFont guitar (recorded sample bank unavailable)';}}
   const queue=[],counts={};
-  for(const [off,len,inst,pitch,amp,role,intent,performanceVelocity] of performanceLog){
+  for(const event of performanceLog){const [off,len,inst,pitch,amp,role,intent,performanceVelocity]=event;
     const name=studioPatchName(inst,role,spec.surpriseVoices);
     if(!patches[name])throw Error('unknown '+name);
     const ch=patches[name][0],note=Math.round(pitch),rawVel=performanceVelocity??Math.min(123,Math.max(1,Math.round(310*Math.sqrt(amp))));
     const vel=role==='lead'?Math.max(1,Math.min(94,Math.round(32+(rawVel-32)*.76))):rawVel;
     if(!Number.isFinite(vel)||off<0||off>=frames||len<=0||Math.abs(note-pitch)>.01)throw Error('event '+[off,len,inst,pitch]);
     counts[name]=(counts[name]||0)+1;
-    if(guitar&&inst==='guitar'&&role==='lead')continue;
+    if(guitar&&guitarSet.has(event))continue;
     queue.push([off,ch,note,vel],[Math.min(frames,off+len),ch,note,0]);
     if(role==='lead'&&['strings','flute','brass','clarinet','trumpet','cello','steel','reed','electronic','guitar','acoustic'].includes(inst)&&len>rate*.22){const u=.5+.5*Math.sin(spec.seed*.001+off*.00071+note),delay=.10+.12*u,depth=240+340*u,speed=4.4+1.6*u;const bend=['steel','guitar','trumpet','electronic'].includes(inst)&&u>.65;for(let k=0;k<len;k+=Math.round(rate*.012)){const t=k/rate,remaining=(len-k)/rate,ramp=Math.min(1,Math.max(0,(t-delay)/.18),remaining/.04),slide=bend?-950*Math.max(0,1-t/.085):0;queue.push([off+k,ch,note,-1,Math.round(8192+slide+depth*ramp*Math.sin(2*Math.PI*speed*t))]);}queue.push([Math.min(frames,off+len),ch,note,-1,8192]);}
   }
