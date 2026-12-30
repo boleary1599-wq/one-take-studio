@@ -614,11 +614,10 @@ if(trio){
   }
   const phase=localBar%4,register=Math.max(60,Math.min(72,root+17)),previous=trioPrevious??register;
   const choose=(target,avoid=null)=>{const pool=notes.map(n=>near(n,target)).filter(n=>n!==avoid);return (pool.length?pool:notes.map(n=>near(n,target))).reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);};
-  const first=finalBar?near(base,previous):choose(previous+(phase===0?2:phase===2?-2:0));
-  if(finalBar){tone(start+.25*beat,beat*2.9,hz(first),.046,1,'lead','guitar','phrase');trioPrevious=first;}
-  else if(phase!==3){const at=[.5,1.25,.75][phase],dur=[.95,1.20,1.45][phase];tone(start+at*beat,beat*dur,hz(first),.048,1,'lead','guitar','phrase');trioPrevious=first;
-   if(phase===0||phase===2){const secondNote=choose(first+(phase===0?3:-3),first);tone(start+2.5*beat,beat*.82,hz(secondNote),.038,1,'lead','guitar','phrase');trioPrevious=secondNote;}
-  }
+  // Rehearsal 03: a two-note call, a full bar of silence, a single answer, another silent bar.
+  if(finalBar){const n=near(base,previous);tone(start+1.5*beat,beat*1.8,hz(n),.026,1,'lead','guitar','phrase');trioPrevious=n;}
+  else if(phase===0){const n=choose(register);const answer=choose(n+3,n);tone(start+1.5*beat,beat*.65,hz(n),.027,1,'lead','guitar','phrase');tone(start+2.5*beat,beat*1.05,hz(answer),.023,1,'lead','guitar','phrase');trioPrevious=answer;}
+  else if(phase===2){const n=choose(previous-3);tone(start+2*beat,beat*1.35,hz(n),.025,1,'lead','guitar','phrase');trioPrevious=n;}
   continue;
  }
  if(style.name==='Motorik'){
