@@ -578,7 +578,12 @@ if(style.name==='Indie melodic'&&!finalBar&&section!=='break'&&section!=='outro'
  groove[2]=section==='chorus'?[0,.5,1,1.5,2,2.5,3,3.5]:[0,1,1.5,2.5,3.5];
  const changes=plannedChords[bar+1]&&plannedChords[bar+1].midi[0]!==plannedChords[bar].midi[0];
  const fill=lastBar||((position===phraseSize-1||position===1&&changes)&&localBar%8!==7);
- if(fill){const fills=[[2.75,3.25,3.75],[3.25,3.5,3.75],[2.5,3.25],[3.75]];groove[1].push(...fills[((seed>>>12)+phraseIndex+position)%4]);groove[2]=groove[2].filter(k=>k<3);}
+ if(fill){
+    // Fill only after Stephen leaves real space; reserve the section pickup.
+    const endLimit=lastBar?3.36:3.9;
+    const reply=daemonPhraseGaps(phrasePlan,bar,.55).map(([a,b])=>[Math.max(3.05,a+.14),Math.min(endLimit,b-.13)]).filter(([a,b])=>b-a>=.25).at(-1);
+    if(reply){const at=Math.ceil(reply[0]*16)/16,finish=reply[1];const hits=finish-at>=.48?[at,at+.25]:[at];groove[1].push(...hits.filter(k=>k<=finish&&k>3));groove[2]=groove[2].filter(k=>k<at);}
+  }
  for(let d=0;d<3;d++)groove[d]=[...new Set(groove[d])].sort((a,b)=>a-b);
 }
 const phrasePick=(salt,count)=>{let x=(seed^Math.imul(bar+1,0x9e3779b1)^salt)>>>0;x=Math.imul(x^(x>>>16),0x85ebca6b);return ((x^(x>>>13))>>>0)%count;};
@@ -710,20 +715,22 @@ else if(bar%2===0)tone(start+beat,beat*2.8,hz(base+24+motif[bar%4]),.034,0,'lead
   const entrance=nearbyKick?Math.max(0,nearbyKick.time/beat):nominal;
   const fillBoundary=playedFillHits.length?Math.min(...playedFillHits)/beat-.10:3.8;
   const bassEnd=Math.min(3.8,entrance+hold,Math.max(entrance+.25,fillBoundary));
-  // Jaco: recurring chord-tone bass figures, independent of guitar gaps.
-  const bassMotifs=[[0,2.5,3.25],[0,2.25],[0,3],[0,2.5,3.5]];
-  const pattern=bassMotifs[(Math.floor(localBar/4)+(seed>>>0)%4)%4];
-  const nextRoot=plannedChords[bar+1]?.midi[0]??base;
-  const bassNotes=pattern.map((at,i)=>{
-   const pitch=i===0?base-12:i===pattern.length-1?nearest(chordMidi.reduce((best,p)=>Math.abs(nearest(p-12,nextRoot-12)-(nextRoot-12))<Math.abs(nearest(best-12,nextRoot-12)-(nextRoot-12))?p:best,chordMidi[0])-12,base-12):nearest(chordMidi[phase%2?1:2]-12,base-12);
-   return {at:i===0?entrance:at,midi:pitch};
-  }).filter((n,i)=>i===0||(!quiet&&n.at>entrance+.25&&n.at<fillBoundary-.28));
-  for(let i=0;i<bassNotes.length;i++){
-   const n=bassNotes[i],end=Math.min(bassNotes[i+1]?.at??(quiet?bassEnd:3.8),Math.max(entrance+.25,fillBoundary),3.8);
-   const dur=end-n.at-.08;
-   if(dur>.14)tone(start+n.at*beat,beat*dur,hz(n.midi),quiet?.085:i===0?.108:.086,2,'bass','bass');
-  }
-  const nextSection=section!=='chorus'&&lastBar&&bar+1<plannedChords.length;
+  // Jaco anchors a long chord tone, then answers an actual guitar phrase ending.
+   // Keep at least two beats for the anchor, and leave Bongo's fills alone.
+   const response=gaps.map(([a,b])=>[Math.max(a+.15,entrance+2.0),Math.min(b-.12,fillBoundary-.20,3.8)])
+     .filter(([a,b])=>b-a>=.40).sort((x,y)=>x[0]-y[0])[0];
+   const replyAt=response&&!quiet?Math.ceil(response[0]*8)/8:null;
+   const anchorEnd=Math.min(replyAt??(quiet?bassEnd:3.8),fillBoundary,3.8);
+   if(anchorEnd-entrance>.14)tone(start+entrance*beat,beat*(anchorEnd-entrance-.08),hz(base-12),quiet?.085:.108,2,'bass','bass');
+   if(replyAt!==null&&response[1]-replyAt>=.25){
+     const before=lead.filter(e=>e.at+e.dur<=replyAt).slice(-2);
+     const contour=before.length===2?Math.sign(before[1].midi-before[0].midi):0;
+     const target=base-12+(contour>0?-5:contour<0?5:(phase%2?4:-3));
+     const choices=Array.from({length:13},(_,i)=>base-18+i).filter(n=>n!==base-12&&chordMidi.some(p=>((p-n)%12+12)%12===0));
+     if(choices.length){const midi=choices.reduce((a,b)=>Math.abs(a-target)<=Math.abs(b-target)?a:b);
+       tone(start+replyAt*beat,beat*Math.min(.72,response[1]-replyAt),hz(midi),.085,2,'bass','bass');}
+   }
+   const nextSection=section!=='chorus'&&lastBar&&bar+1<plannedChords.length;
   // Build a phrase boundary through a short release and a delayed chord-tone pickup.
   for(const [i,event] of lead.entries()){
    const prev=lead[i-1],next=lead[i+1],release=nextSection&&event.at>=2.5;
